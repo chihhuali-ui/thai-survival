@@ -1,0 +1,2561 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>生存泰語分享版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f9;--surface:#ffffff;--surface2:#efeff5;--ink:#23213d;--muted:#5b5975;
+  --teal:#2d2a4a;--teal-d:#2d2a4a;--pink:#a51931;--pink-soft:#f8e7eb;
+  --gold:#d9a41f;--gold-soft:#fbf3dc;--gold-ink:#8f6d0e;--gold-line:#ecd28a;--orange:#c22a44;--sky:#4a4770;--purple:#2d2a4a;
+  --red:#a51931;--red-soft:#f8e7eb;--btn:#a51931;--navy:#2d2a4a;
+  --line:#dcdce8;--radius:16px;--shadow:0 8px 24px rgba(45,42,74,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14122a;--surface:#201d3d;--surface2:#2a2750;--ink:#f4f4f8;--muted:#bdbad4;
+  --teal:#a5a2d1;--teal-d:#c9c7e6;--pink:#ef8aa0;--pink-soft:#3d1c28;
+  --gold:#f2d47e;--gold-soft:#42381f;--gold-ink:#f6dd9a;--gold-line:#8a743a;--orange:#d6455f;--sky:#a5a2d1;--purple:#a5a2d1;
+  --red:#ef8aa0;--red-soft:#3d1c28;--btn:#b4233c;--navy:#2d2a4a;
+  --line:#3a3763;--shadow:0 8px 24px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background-color:var(--bg);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.thai{font-family:"Noto Sans Thai","Noto Sans TC",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;transition:transform .12s ease,box-shadow .12s ease,background .15s ease}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+/* top control bar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 86%,transparent);
+  backdrop-filter:blur(12px)}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:7px;background:linear-gradient(to bottom,#a51931 0 2px,#e0b83a 2px 3px,#2d2a4a 3px 100%)}
+.topbar-in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px 14px}
+.ctrl{display:flex;align-items:center;gap:6px}
+.ctrl .lbl{font-size:.8rem;font-weight:800;color:var(--teal);white-space:nowrap}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 13px;min-height:36px;
+  font-size:.86rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--btn);color:#fff;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.voice-note{margin-left:auto;font-size:.76rem;font-weight:700;color:var(--muted)}
+/* hero */
+.hero{position:relative;overflow:hidden;margin:20px 0 16px;color:#fff;border-radius:20px;
+  padding:26px 24px 34px;box-shadow:0 12px 28px rgba(45,42,74,.25);
+  background:var(--navy);border:1px solid #e0b83a;box-shadow:0 12px 28px rgba(45,42,74,.25),inset 0 0 0 3px rgba(224,184,58,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(to bottom,#a51931 0 2px,#e0b83a 2px 3px,#2d2a4a 3px 100%)}
+.hero>*{position:relative;z-index:1}
+.hero-sticker{position:absolute;top:18px;right:20px;z-index:2;background:linear-gradient(135deg,#f6d97c,#e0b83a);color:#2d2a4a;
+  font-weight:800;font-size:1.02rem;padding:7px 16px;border-radius:999px;
+  border:1px solid #c79a1e}
+@media(max-width:560px){.hero-sticker{top:14px;right:14px;font-size:.9rem;padding:5px 12px}}
+.hero h1{margin:0 0 8px;font-size:clamp(1.65rem,5.5vw,2.4rem);font-weight:900;letter-spacing:.01em;
+  padding-right:6.5em}
+@media(max-width:560px){.hero h1{padding-right:0;margin-top:34px}}
+.hero p{margin:0;opacity:.96;line-height:1.65;max-width:42em;font-weight:600}
+.weights{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:18px 0 8px;
+  background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.65)}
+.weights i{display:block;height:100%}
+.w-listen{background:#ffffff;width:70%}.w-read{background:#d6455f;width:20%}.w-write{background:#e0b83a;width:10%}
+.weight-lbls{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;font-weight:800}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 19px;
+  font-weight:800;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;min-height:46px;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.btn:active{box-shadow:none}
+.btn.primary{background:var(--btn);border-color:transparent;color:#fff;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.btn.gold{background:linear-gradient(135deg,#f6d97c,#e0b83a);border-color:#c79a1e;color:#2d2a4a;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.btn.danger{background:var(--btn);border-color:transparent;color:#fff;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn.small{padding:6px 14px;min-height:42px;font-size:.87rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.16)}
+.hero .btn.danger{background:#fff;color:#a51931}
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.stat{--accent:var(--teal);background:var(--surface);border:1px solid var(--line);
+  border-top:4px solid var(--accent);border-radius:16px;padding:13px 10px;text-align:center;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.stat:nth-child(2){--accent:var(--pink)}.stat:nth-child(3){--accent:var(--gold-ink)}.stat:nth-child(4){--accent:var(--pink)}
+.stat b{display:block;font-size:1.55rem;font-weight:900;color:var(--accent)}
+.stat span{font-size:.79rem;color:var(--muted);font-weight:800}
+button.stat{width:100%}
+.stat-link:hover{transform:translateY(-2px);border-color:var(--accent)}
+.stat .go{display:block;margin-top:5px;font-size:.74rem;font-weight:900;color:var(--accent)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* sections & cards */
+h2.sec{font-size:1.32rem;font-weight:900;margin:30px 0 4px;color:var(--ink);display:flex;align-items:center;gap:9px}
+h2.sec::before{content:"";flex:0 0 5px;width:5px;height:22px;border-radius:3px;background:linear-gradient(to bottom,#f6d97c,#b98a1c)}
+p.sec-sub{margin:0 0 15px;color:var(--muted);line-height:1.65;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{--accent:var(--teal);background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.grid>.card:nth-child(even){--accent:var(--pink)}
+.scen-card{text-align:left;width:100%;display:block;border-top:4px solid var(--accent)}
+.scen-card:hover{transform:translateY(-2px)}
+.scen-card .icon{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;
+  font-size:1.8rem;line-height:1;background:color-mix(in srgb,var(--accent) 16%,var(--surface));
+  border:1.5px solid var(--line);border-radius:14px}
+.scen-card h3{margin:11px 0 4px;font-size:1.12rem}
+.scen-card p{margin:0;color:var(--muted);font-size:.89rem;line-height:1.6;font-weight:600}
+.bar{height:11px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin-top:13px}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .3s;
+  background:linear-gradient(90deg,#e0b83a,#f6d97c)}
+.bar-lbl{font-size:.77rem;color:var(--muted);margin-top:6px;font-weight:800}
+/* sentence cards */
+.sent{border-top:4px solid var(--accent)}
+.sent .zh{font-weight:900;font-size:1.06rem;margin:0 0 6px}
+.sent .th{font-size:1.42rem;font-weight:700;line-height:1.5;margin:2px 0;color:var(--accent)}
+.sent .phon{color:var(--teal-d);font-weight:800;margin:2px 0 8px;font-size:.99rem}
+.sent .note{color:var(--muted);font-size:.86rem;line-height:1.65;margin:8px 0 0;font-weight:600}
+.kws{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.kw{background:var(--surface2);border:1.5px solid var(--line);color:var(--teal);
+  border-radius:999px;padding:4px 12px;font-size:.81rem;font-weight:800;min-height:34px}
+.sent-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.play{background:var(--navy);color:#fff;border:0;border-radius:12px;
+  padding:9px 18px;font-weight:900;min-height:46px;box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.play:active{box-shadow:none}
+@media (prefers-color-scheme:dark){.play{background:#3d3a63;color:#fff}}
+.play.slow{background:var(--surface2);color:var(--pink);border:1px solid var(--line);box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.fav{background:var(--surface);border:1px solid var(--line);border-radius:50%;width:46px;height:46px;
+  font-size:1.2rem;color:var(--muted);box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.fav[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+.tag{display:inline-block;font-size:.74rem;font-weight:900;letter-spacing:.03em;color:var(--gold-ink);
+  background:var(--gold-soft);border:1.5px solid var(--gold-line);border-radius:999px;padding:3px 11px;margin-bottom:9px}
+.tag.red{color:var(--red);background:var(--red-soft);border-color:var(--red)}
+/* views */
+.view{display:none}.view.active{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;
+  font-weight:800;min-height:44px;box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.chip[aria-pressed="true"]{background:var(--btn);color:#fff;border-color:transparent}
+#earScenes,#earModes{margin:8px 0 4px}
+.ear-count{font-weight:800;color:var(--teal);margin:8px 0 2px;line-height:1.6}
+.ear-count.empty{color:var(--red)}
+.ear-nav{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;margin-top:10px}
+.ear-nav .btn{justify-content:center;padding:10px 6px;min-height:52px}
+@media(max-width:420px){.ear-nav{gap:7px}.ear-nav .btn{font-size:.9rem;padding:10px 2px}}
+.search{width:100%;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--surface);font-size:1rem;min-height:54px;font-weight:600;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.search:focus{border-color:var(--pink);outline:none}
+.sos-hero{background:var(--red-soft);border:1.5px solid var(--red);border-radius:var(--radius);padding:17px;margin:15px 0}
+.sos-hero b{color:var(--red)}
+/* big card overlay */
+.overlay{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;
+  background:linear-gradient(to bottom,#a51931 0 2px,#e0b83a 2px 3px,#2d2a4a 3px 100%) top/100% 8px no-repeat,var(--surface);
+  padding:18px;padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+.overlay.open{display:flex}
+.overlay .big-th{font-size:clamp(2.4rem,11vw,5rem);font-weight:700;line-height:1.35;text-align:center;margin:auto 0 8px;color:var(--teal)}
+.overlay .big-phon{font-size:clamp(1.1rem,5vw,1.7rem);text-align:center;color:var(--pink);font-weight:800;margin:0}
+.overlay .big-zh{text-align:center;color:var(--muted);font-size:1.06rem;font-weight:700;margin:10px 0 auto}
+.overlay .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* quiz / tools */
+.tool{--accent:var(--teal);background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.tool:nth-of-type(odd){--accent:var(--pink)}
+.tool h3{margin:0 0 6px;font-size:1.14rem;display:flex;align-items:center;gap:8px}
+.tool p{color:var(--muted);line-height:1.65;margin:4px 0 12px;font-weight:600}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px;margin:13px 0}
+.choice{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 10px;
+  font-weight:900;font-size:1.06rem;min-height:58px;box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.choice:hover{border-color:var(--pink)}
+.choice.correct{border-color:var(--teal);background:#ececf4;color:#2d2a4a}
+.choice.wrong{border-color:var(--red);background:var(--red-soft)}
+@media (prefers-color-scheme:dark){.choice.correct{background:#23213f;color:#c9c7e6}}
+.feedback{border-radius:14px;padding:15px;line-height:1.75;display:none;margin-top:13px;font-weight:600}
+.feedback.show{display:block}
+.feedback.ok{background:#ececf4;border:1px solid var(--teal)}
+.feedback.no{background:var(--red-soft);border:1px solid var(--red)}
+@media (prefers-color-scheme:dark){.feedback.ok{background:#23213f}}
+.num-input{display:flex;gap:10px;flex-wrap:wrap}
+.num-input input{flex:1;min-width:160px;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--bg);font-size:1.15rem;font-weight:800;min-height:52px}
+.num-input input:focus{border-color:var(--pink);outline:none}
+.score-line{font-weight:900;color:var(--pink)}
+.tone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:13px 0}
+.tone-card{--accent:var(--teal);border:1px solid var(--line);border-top:4px solid var(--accent);
+  border-radius:14px;padding:13px;background:var(--surface);text-align:left;width:100%;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.tone-card:nth-child(even){--accent:var(--pink)}
+.tone-card .th{font-size:1.65rem;font-weight:700;color:var(--accent)}
+.tone-card small{color:var(--muted);display:block;line-height:1.55;font-weight:600}
+/* review */
+.review-card{text-align:center;padding:28px 18px}
+.review-card .zh{font-size:1.55rem;font-weight:900;margin:6px 0}
+.rate-row{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:17px}
+.rate{border-radius:14px;padding:14px 6px;font-weight:900;border:1.5px solid var(--line);
+  background:var(--surface);min-height:60px;box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.rate small{display:block;font-weight:700;color:var(--muted);font-size:.73rem;margin-top:3px}
+.rate.r1{border-color:var(--red);background:var(--red-soft)}
+.rate.r2{border-color:var(--line);background:var(--surface2)}
+.rate.r3{border-color:var(--teal);background:#ececf4}
+@media (prefers-color-scheme:dark){.rate.r3{background:#23213f}}
+input[type=range]{width:100%;min-height:40px;accent-color:var(--pink)}
+select,input[type=text],input[type=password],input[type=url],textarea{padding:11px 15px;border-radius:16px;
+  border:1.5px solid var(--line);background:var(--surface);min-height:50px;font-weight:600}
+select:focus,input[type=text]:focus,input[type=password]:focus,input[type=url]:focus,textarea:focus{border-color:var(--pink);outline:none}
+a{color:var(--pink);font-weight:800}
+.kw-hint{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.kw-hint span{background:var(--surface2);border:1.5px solid var(--line);color:var(--teal);
+  border-radius:999px;padding:4px 12px;font-size:.84rem;font-weight:800}
+label.f{display:block;font-weight:800;font-size:.87rem;margin:13px 0 6px;color:var(--teal)}
+/* roleplay */
+.chat{display:flex;flex-direction:column;gap:11px;margin:15px 0}
+.bubble{max-width:88%;border-radius:16px;padding:13px 17px;line-height:1.7;font-weight:600}
+.bubble.npc{background:var(--surface2);align-self:flex-start;border-bottom-left-radius:8px;
+  border:1px solid var(--line)}
+.bubble.me{background:var(--navy);color:#fff;align-self:flex-end;
+  border-bottom-right-radius:8px;box-shadow:0 2px 10px rgba(45,42,74,.10)}
+@media (prefers-color-scheme:dark){.bubble.me{background:#3d3a63;color:#fff}}
+.bubble .who{font-size:.73rem;font-weight:900;opacity:.78;display:block;margin-bottom:3px}
+.bubble .th{font-size:1.18rem;font-weight:700}
+.bubble .tr{font-size:.86rem;opacity:.88}
+.opt{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);
+  border-radius:14px;padding:14px 17px;margin:7px 0;line-height:1.65;min-height:54px;font-weight:600;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.opt:hover{border-color:var(--pink);transform:translateY(-2px)}
+.opt .th{font-weight:700;font-size:1.1rem;color:var(--pink)}
+/* reading / typing */
+.read-card{text-align:center;padding:24px 14px}
+.read-card .th{font-size:2.1rem;font-weight:700;line-height:1.4;color:var(--teal)}
+.kbd{display:flex;flex-direction:column;gap:7px;margin:13px 0}
+.kbd .krow{display:flex;gap:6px;flex-wrap:wrap}
+.key{flex:1 1 34px;max-width:56px;min-width:34px;min-height:48px;border:1px solid var(--line);
+  background:var(--surface);border-radius:14px;font-size:1.06rem;font-weight:700;padding:6px 2px;
+  box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.key:active{background:var(--surface2)}
+.key.wide{flex:2.2;max-width:none}
+details{margin:17px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+summary{font-weight:900;padding:12px 0;cursor:pointer;min-height:44px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;overflow-x:auto;
+  font-size:.8rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+@media(max-width:640px){
+  .topbar-in{flex-direction:column;align-items:stretch;gap:7px}
+  .ctrl{justify-content:space-between}
+  .seg button{padding:6px 10px;font-size:.81rem}
+  .voice-note{margin-left:0}
+  .bubble{max-width:94%}
+}
+ul.check{line-height:1.95;padding-left:1.2em;font-weight:600}
+details.legal{margin:30px 0 0}
+details.legal summary{font-size:.95rem;color:var(--muted);display:flex;align-items:center;gap:8px;list-style:none}
+details.legal summary::-webkit-details-marker{display:none}
+details.legal summary::after{content:"▸ 點按展開";font-size:.78rem;font-weight:700;color:var(--gold-ink)}
+details.legal[open] summary::after{content:"▾ 點按收合"}
+details.legal ul.check{font-size:.8rem;line-height:1.8;color:var(--muted);margin:2px 0 14px}
+footer{color:var(--muted);font-size:.83rem;line-height:1.75;margin:36px 0 10px;font-weight:600}
+/* bottom nav — floating bubble bar */
+.bottomnav{position:fixed;left:12px;right:12px;z-index:50;background:var(--surface);
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border:1.5px solid var(--line);border-radius:18px;display:flex;padding:5px;
+  box-shadow:0 10px 26px rgba(45,42,74,.16)}
+.bottomnav button{flex:1;border:0;background:transparent;padding:7px 2px 6px;font-size:.73rem;font-weight:800;
+  color:var(--muted);min-height:54px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px}
+.bottomnav button .ic{font-size:1.18rem;line-height:1}
+.bottomnav button[aria-current="page"]{color:#fff;background:var(--navy);
+  box-shadow:inset 0 2px 0 #e0b83a,0 2px 10px rgba(45,42,74,.10)}
+.bottomnav button.sos{color:var(--red)}
+.bottomnav button.sos[aria-current="page"]{color:#fff;background:var(--btn)}
+@media (prefers-color-scheme:dark){.bottomnav button[aria-current="page"]{background:#3d3a63}}
+@media(min-width:760px){.bottomnav{left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100% - 24px))}}
+
+/* pronunciation recording compare */
+.play.pron{background:var(--surface);color:var(--pink);border:1.5px solid var(--pink)}
+.pron-badge{font-size:.81rem;font-weight:800;color:var(--pink);margin-top:11px}
+.pron-overlay{align-items:center;justify-content:center}
+.pron-sheet{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);width:100%;max-width:680px;max-height:calc(100dvh - 36px);
+  overflow-y:auto;padding:22px;margin:auto}
+.pron-sheet h3{margin:4px 0 2px;font-size:1.22rem}
+.pron-zh{font-weight:900;font-size:1.09rem;margin:13px 0 2px;text-align:center}
+.pron-th{font-size:clamp(1.5rem,6vw,2rem);font-weight:700;line-height:1.45;text-align:center;margin:4px 0 2px;color:var(--teal)}
+.pron-phon{text-align:center;color:var(--teal-d);font-weight:800;margin:0 0 6px}
+.pron-best{text-align:center;color:var(--muted);font-size:.86rem;font-weight:700;min-height:1.2em}
+.pron-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:13px 0}
+.pron-modes{display:flex;justify-content:center;margin:15px 0 4px}
+.mic-btn{border:0;border-radius:14px;background:var(--btn);color:#fff;
+  font-weight:900;font-size:1.06rem;padding:15px 32px;min-height:58px;
+  display:inline-flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(45,42,74,.10)}
+.mic-btn:active{box-shadow:none}
+.mic-btn:disabled{opacity:.45;cursor:not-allowed}
+.mic-btn.listening{background:var(--navy)}
+@media (prefers-color-scheme:dark){.mic-btn.listening{background:#3d3a63}}
+.rec-dot{width:12px;height:12px;border-radius:50%;background:#fff;display:none}
+.mic-btn.listening .rec-dot{display:block;animation:recPulse 1s ease-in-out infinite}
+@keyframes recPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){
+  .mic-btn.listening .rec-dot{animation:none}
+  button,.scen-card:hover,.opt:hover{transition:none;transform:none}
+  html{scroll-behavior:auto}
+}
+.pron-status{text-align:center;color:var(--muted);line-height:1.7;min-height:1.7em;margin:8px 0;font-weight:600}
+.pron-heard{background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;line-height:1.7;display:none;margin:11px 0}
+.pron-heard.show{display:block}
+.pron-heard .lbl{font-size:.76rem;font-weight:900;color:var(--muted);display:block}
+.pron-heard .txt{font-size:1.28rem;font-weight:700}
+.pron-result{border-radius:14px;padding:17px;line-height:1.75;display:none;margin-top:13px;
+  background:#ececf4;border:1px solid var(--teal);font-weight:600}
+@media (prefers-color-scheme:dark){.pron-result{background:#23213f}}
+.pron-result.show{display:block}
+.pron-result.low{background:var(--red-soft);border-color:var(--red)}
+.score-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score-num{font-size:2.5rem;font-weight:900;color:var(--teal-d);line-height:1}
+.pron-result.low .score-num{color:var(--red)}
+.score-grade{font-weight:900;font-size:1.06rem}
+.score-bar{height:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;margin:11px 0}
+.score-bar i{display:block;height:100%;border-radius:999px;transition:width .4s;
+  background:linear-gradient(90deg,#e0b83a,#f6d97c)}
+.pron-result.low .score-bar i{background:var(--red)}
+.kw-check{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.kw-check span{border-radius:999px;padding:4px 12px;font-size:.84rem;font-weight:800;border:1px solid var(--line);background:var(--surface)}
+.kw-check span.ok{color:var(--teal-d);border-color:var(--teal)}
+.kw-check span.miss{color:var(--red);border-color:var(--red);text-decoration:line-through}
+.pron-sheet audio{width:100%;margin:10px 0}
+.pron-note{color:var(--muted);font-size:.81rem;line-height:1.7;margin:15px 0 0;font-weight:600}
+.mic-help{background:var(--red-soft);border:1.5px solid var(--red);border-radius:14px;
+  padding:15px 17px;line-height:1.75;margin:13px 0;text-align:left;font-weight:600}
+.mic-help b{color:var(--red)}
+.mic-help ol{margin:8px 0;padding-left:1.4em}
+.mic-help p{margin:8px 0 0;color:var(--ink)}
+.hidden{display:none!important}
+
+/* temple skyline strip */
+.temple-strip{margin:36px 0 0;text-align:center}
+.temple-strip svg{display:block;width:100%;height:72px;color:var(--gold);opacity:1}
+.temple-strip::after{content:"";display:block;height:7px;margin-top:2px;background:linear-gradient(to bottom,#a51931 0 2px,#e0b83a 2px 3px,#2d2a4a 3px 100%)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="templeSkyline" viewBox="0 0 640 200">
+<g fill="currentColor">
+<rect x="30" y="182" width="70" height="18"/><path d="M42 182c0-32 12-48 23-56 11 8 23 24 23 56z"/>
+<rect x="60" y="106" width="10" height="22"/><path d="M65 76l8 32H57z"/><circle cx="65" cy="71" r="3.5"/>
+<rect x="150" y="168" width="150" height="32"/>
+<path d="M138 170l30-32h114l30 32h-20l-20-20H178l-20 20z"/><path d="M138 170l-6-26 18 18zM312 170l6-26-18 18z"/>
+<path d="M168 140l22-24h70l22 24h-16l-16-14H200l-16 14z"/><rect x="222" y="94" width="6" height="24"/><path d="M225 80l7 16h-14z"/>
+<path d="M318 200l12-42h60l12 42zM328 158l10-34h44l10 34zM337 124l8-30h30l8 30zM345 94l6-26h18l6 26z"/>
+<path d="M360 28l10 40h-20z"/><circle cx="360" cy="23" r="3.5"/>
+<rect x="430" y="184" width="84" height="16"/><path d="M442 184c0-36 14-54 30-63 16 9 30 27 30 63z"/>
+<rect x="467" y="100" width="10" height="24"/><path d="M472 68l9 34h-18z"/><circle cx="472" cy="63" r="3.5"/>
+<rect x="540" y="176" width="92" height="24"/>
+<path d="M532 178l24-28h60l24 28h-18l-16-16h-40l-16 16z"/><rect x="583" y="128" width="6" height="24"/><path d="M586 114l7 16h-14z"/>
+<rect x="0" y="196" width="640" height="4"/>
+</g></symbol></defs></svg>
+
+<div class="topbar"><div class="wrap topbar-in">
+  <div class="ctrl"><span class="lbl">語氣</span>
+    <div class="seg" role="group" aria-label="性別語氣切換">
+      <button id="gMale" aria-pressed="true">男 ครับ</button>
+      <button id="gFemale" aria-pressed="false">女 ค่ะ</button>
+    </div></div>
+  <div class="ctrl"><span class="lbl">泰文顯示</span>
+    <div class="seg" role="group" aria-label="泰文顯示開關">
+      <button data-script="phon" aria-pressed="true">拼音</button>
+      <button data-script="both" aria-pressed="false">拼音＋泰文</button>
+      <button data-script="thai" aria-pressed="false">純泰文</button>
+    </div></div>
+  <span class="voice-note" id="voiceNote">語音：th-TH</span>
+</div></div>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <span class="hero-sticker thai" aria-hidden="true">สวัสดี!</span>
+    <h1>先聽懂，再開口。</h1>
+    <p>給在泰國生活、還不會泰語的人：先用耳朵和嘴巴解決每天的事，泰文字慢慢揭露，不用先背字母表。</p>
+    <p style="font-size:.82rem;font-weight:500;opacity:.85;margin-top:8px">分享版：進度不保存，重新整理會歸零；想留進度可用「每日複習」頁的「匯出進度 JSON」備份、之後匯入還原。</p>
+    <div class="weights" aria-hidden="true"><i class="w-listen"></i><i class="w-read"></i><i class="w-write"></i></div>
+    <div class="weight-lbls"><span>聽與說 70%</span><span>讀 20%</span><span>寫 10%</span></div>
+    <div class="hero-actions">
+      <button class="btn danger" data-go="sos">🆘 救命口袋</button>
+      <button class="btn gold" data-go="review">每日 5 分鐘複習</button>
+      <button class="btn ghost" data-go="train">數字聽力特訓</button>
+      <button class="btn ghost" data-go="train" data-anchor="pronTool">🎤 跟讀錄音比對</button>
+    </div>
+  </div>
+
+  <div class="stats" id="homeStats"></div>
+
+  <h2 class="sec">八大生存場景</h2>
+  <p class="sec-sub">每個場景精選 20 句必備萬用句（共 160 句），含醫院、警察、修繕等生活急用場景。點進去先聽 0.75x 跟讀，再按「🎤 跟讀比對」錄音，系統會辨識你說的泰語並與目標句比對給分；磨耳朵可以自選要播的場景區塊。</p>
+  <div class="grid" id="scenarioGrid"></div>
+
+  <h2 class="sec">今天先做這三件</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">聽說 70%</span><h3 style="margin:0 0 6px">磨耳朵連續播放</h3>
+      <p style="color:var(--muted);line-height:1.6;margin:0 0 12px">自選要播的場景區塊（可多選）：中文提示 → 停頓想一想 → 泰語慢速 → 泰語正常速度，通勤或走路時自動輪播。</p>
+      <button class="btn primary small" data-go="review" data-anchor="earLoop">開始磨耳朵</button></div>
+    <div class="card"><span class="tag">聽說 70%</span><h3 style="margin:0 0 6px">情境角色扮演</h3>
+      <p style="color:var(--muted);line-height:1.6;margin:0 0 12px">16 組腳本（含突發狀況）：你當主管／顧客／乘客／病人／住戶，對方回話後給你更道地的說法。</p>
+      <button class="btn primary small" data-go="role">進入對話</button></div>
+    <div class="card"><span class="tag">讀 20%・寫 10%</span><h3 style="margin:0 0 6px">關鍵字認讀＋打字</h3>
+      <p style="color:var(--muted);line-height:1.6;margin:0 0 12px">菜單、轉帳按鈕、泰文數字、便利商店標示先認得；打字只練關鍵字，不強求手寫。</p>
+      <button class="btn primary small" data-go="read">開始認讀</button></div>
+  </div>
+
+  <h2 class="sec">泰國禁忌小提醒</h2>
+  <p class="sec-sub">在泰國生活先記住這幾件小事，避開最常見的地雷；有些不只是禮貌，也是法律。</p>
+  <div class="card">
+    <ul class="check" style="margin:0">
+      <li><b>不要踩鈔票和硬幣</b>：上面有國王肖像，錢掉到地上用手撿，不要用腳踩住或跨過去。</li>
+      <li><b>聽到國歌請站立</b>：公共場所早上 8 點、下午 6 點播國歌時停下腳步站好；電影開演前若播王室頌歌，也要起立。</li>
+      <li><b>腳不要指人、指佛像</b>：腳被視為不潔，頭最神聖——不要摸別人的頭，也不要跨過別人或食物。</li>
+      <li><b>女性不要直接遞東西給僧侶</b>：供養時把物品放在布上，或請男性轉交；搭車時也避免與僧侶同座。</li>
+      <li><b>進寺廟注意衣著</b>：遮住肩膀和膝蓋、脫鞋進入；不要爬佛像，也不要背對佛像擺搞笑姿勢拍照。</li>
+      <li><b>談到國王與王室保持尊重</b>：不開玩笑、不批評。泰國有冒犯君主法，這是法律問題，不只是禮貌。</li>
+    </ul>
+  </div>
+
+  <div class="temple-strip" aria-hidden="true"><svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMax meet"><use href="#templeSkyline"/></svg></div>
+  <footer>拼音聲調標記：無記號＝中平調、à＝低調、â＝降調、á＝高調、ǎ＝升調。泰語語音使用裝置內建 th-TH 語音；若裝置沒有泰語語音包，播放可能無聲或以其他語言朗讀，建議在系統設定下載泰語語音。跟讀比對需要麥克風權限：錄音回放只在你的裝置上播放、不會上傳；語音辨識由瀏覽器提供（例如 Chrome 可能將語音送至其辨識服務處理），評分是辨識文字與目標句的比對，不是聲調的精密聲學分析。</footer>
+
+  <details class="legal">
+    <summary>素材授權與商標聲明</summary>
+    <ul class="check">
+      <li><b>字體</b>：Noto Sans TC 與 Noto Sans Thai，經 Google Fonts 載入，採 SIL Open Font License 1.1 授權，可免費使用、商用與內嵌散布（散布時保留授權文本）。</li>
+      <li><b>圖形</b>：寺廟剪影、聲調曲線等圖案皆為本 App 自行繪製的 SVG，未使用圖庫照片、插畫或圖示庫素材。</li>
+      <li><b>圖示</b>：場景圖示為裝置系統字型呈現的 emoji，圖案屬各平台（Apple、Google、Microsoft 等）所有，僅供介面顯示，不作為本 App 的商標或主視覺。</li>
+      <li><b>語音</b>：播放與辨識使用裝置內建的 th-TH 語音與瀏覽器語音辨識，未內嵌任何錄音檔或音樂；其使用依裝置與瀏覽器供應商的條款。</li>
+      <li><b>教材與程式</b>：句庫、對話腳本與練習內容為本 App 原創編寫；程式以原生 HTML／CSS／JavaScript 撰寫，未使用第三方函式庫。</li>
+      <li><b>商標</b>：內容中提及的 7-Eleven、LINE、PromptPay 等名稱，僅為描述使用情境，商標權屬各權利人所有；本 App 與上述公司或服務無隸屬、合作或背書關係，亦未使用其 Logo。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ SCENARIOS ============ -->
+<section class="view" id="view-scenarios">
+  <h2 class="sec">場景句卡</h2>
+  <p class="sec-sub">先聽、跟讀，再看泰文。點關鍵字可以單獨聽那個詞的發音；上方「★ 我的收藏」只看你收藏的句子。</p>
+  <div class="chips" id="scenarioChips"></div>
+  <div class="grid" id="sentenceGrid"></div>
+</section>
+
+<!-- ============ SOS ============ -->
+<section class="view" id="view-sos">
+  <h2 class="sec">救命口袋 Pocket SOS</h2>
+  <p class="sec-sub">溝通卡住時搜尋關鍵字（中文、泰文、拼音都可以），點句子放大成全螢幕大字卡，直接給對方看或按大聲播放。</p>
+  <input class="search" id="sosSearch" type="search" placeholder="搜尋：不辣、停車、救護車、報警、漏水…" aria-label="搜尋句庫">
+  <div class="sos-hero"><b>最急先用這幾句：</b><div class="chips" id="sosQuick" style="margin-bottom:0"></div></div>
+  <div class="grid" id="sosGrid"></div>
+  <p id="sosEmpty" class="hidden" style="color:var(--muted)">找不到符合的句子，換個關鍵字試試，例如「錢」「停」「辣」。</p>
+</section>
+
+<!-- ============ TRAINING ============ -->
+<section class="view" id="view-train">
+  <h2 class="sec">聽說強化特訓</h2>
+  <p class="sec-sub">先按播放聽泰語，再輸入或點選你聽到的數字；也可以錄下自己跟讀的聲音，和目標句比對發音是否正確。</p>
+
+  <div class="tool" id="pronTool">
+    <h3>🎤 錄音比對發音（跟讀評分）</h3>
+    <p>先聽示範，再按麥克風跟讀同一句。系統用泰語語音辨識把你說的轉成文字，與目標句比對給分，並指出漏掉的關鍵字與敬語尾；也可以切換成錄音回放，自己和示範音交替聽。</p>
+    <label class="f" for="pronSelect">選擇要練的句子</label>
+    <select id="pronSelect" style="width:100%"></select>
+    <div id="pronPreview" style="margin-top:12px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn primary" id="pronOpen">🎤 開始跟讀比對</button>
+      <button class="play slow" id="pronTrainSlow">▶ 示範 0.75x</button>
+      <button class="btn" id="pronRandom">隨機一句</button>
+    </div>
+  </div>
+
+  <div class="tool">
+    <h3>數字與金額聽力</h3>
+    <div class="chips" id="numModes">
+      <button class="chip" data-mode="money" aria-pressed="true">泰銖金額 20–5,000</button>
+      <button class="chip" data-mode="time" aria-pressed="false">時間</button>
+      <button class="chip" data-mode="phone" aria-pressed="false">電話號碼（分段）</button>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="play" id="numPlay">▶ 播放 1.0x</button>
+      <button class="play slow" id="numPlaySlow">▶ 慢速 0.75x</button>
+      <button class="btn small" id="numNew">換一題</button>
+      <span class="score-line" id="numScore"></span>
+    </div>
+    <p id="numHint" style="margin-top:12px"></p>
+    <div class="num-input">
+      <input id="numAnswer" inputmode="numeric" placeholder="輸入你聽到的數字" aria-label="輸入答案">
+      <button class="btn primary" id="numCheck">檢查答案</button>
+    </div>
+    <div class="choices" id="numChoices"></div>
+    <div class="feedback" id="numFeedback" role="status"></div>
+  </div>
+
+  <div class="tool">
+    <h3>五聲調辨識</h3>
+    <p>泰語同一個音節，聲調不同意思完全不同。先點下方五張卡聽對比（ปา 家族），再做快速測驗：播放後選出你聽到的聲調。</p>
+    <div class="tone-grid" id="toneGrid"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="play" id="tonePlay">▶ 播放測驗音</button>
+      <button class="play slow" id="tonePlaySlow">▶ 慢速 0.75x</button>
+      <span class="score-line" id="toneScore"></span>
+    </div>
+    <div class="choices" id="toneChoices"></div>
+    <div class="feedback" id="toneFeedback" role="status"></div>
+  </div>
+</section>
+
+<!-- ============ REVIEW / SRS / EAR LOOP ============ -->
+<section class="view" id="view-review">
+  <h2 class="sec">每日 5 分鐘複習</h2>
+  <p class="sec-sub">先看中文，在心裡說出泰語，再翻開答案評分。系統用簡化 SM-2 依你的熟悉度排下一次複習時間。</p>
+  <div class="stats" id="srsStats"></div>
+  <div class="tool review-card" id="reviewBox"></div>
+
+  <div class="tool" id="earLoop">
+    <h3>磨耳朵連續播放</h3>
+    <p>先選要播的場景區塊（可多選），再按開始：中文提示 → 停頓 → 泰語 0.75x → 泰語 1.0x，自動播下一句。播放中可隨時按「上一句／下一句」跳句，或「重聽這一句」從頭再聽，不必等全部播完。適合通勤、走路、做家事時背景跟讀。</p>
+    <label class="f">選擇播放區塊（可多選）</label>
+    <div class="chips" id="earScenes" role="group" aria-label="選擇要播放的場景區塊，可多選"></div>
+    <label class="f">播放範圍</label>
+    <div class="chips" id="earModes" role="group" aria-label="播放範圍">
+      <button type="button" class="chip" data-ear-mode="all" aria-pressed="true">全部句子</button>
+      <button type="button" class="chip" data-ear-mode="fav" aria-pressed="false">★ 只播收藏</button>
+      <button type="button" class="chip" data-ear-mode="due" aria-pressed="false">待複習</button>
+    </div>
+    <p class="ear-count" id="earCount" role="status"></p>
+    <label class="f" for="earGap">句間停頓：<span id="earGapLbl">2</span> 秒</label>
+    <input type="range" id="earGap" min="0" max="6" step="1" value="2">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn primary" id="earStart">▶ 開始播放</button>
+      <button class="btn" id="earStop" disabled>■ 停止</button>
+    </div>
+    <div class="ear-nav" role="group" aria-label="磨耳朵跳句控制">
+      <button type="button" class="btn" id="earPrev" disabled aria-label="上一句">◀◀ 上一句</button>
+      <button type="button" class="btn gold" id="earReplay" disabled aria-label="重聽這一句">↻ 重聽這一句</button>
+      <button type="button" class="btn" id="earNext" disabled aria-label="下一句">下一句 ▶▶</button>
+    </div>
+    <div class="feedback ok" id="earNow" role="status"></div>
+  </div>
+
+  <div class="tool" id="progressTool" style="scroll-margin-top:130px">
+    <h3>學習統計與進度備份</h3>
+    <div id="scenarioProgress"></div>
+    <p>分享版進度不保存：只存在目前這個頁面裡，重新整理或關閉頁面就會歸零。想保留進度，先匯出 JSON 備份，之後可在這裡匯入還原。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn small" id="exportBtn">匯出進度 JSON</button>
+      <label class="btn small" for="importFile" style="cursor:pointer">匯入進度 JSON</label>
+      <input type="file" id="importFile" accept="application/json" class="hidden">
+    </div>
+    <p id="backupMsg" role="status"></p>
+  </div>
+</section>
+
+<!-- ============ ROLEPLAY ============ -->
+<section class="view" id="view-role">
+  <h2 class="sec">情境對話角色扮演</h2>
+  <p class="sec-sub">八大場景各 2 組腳本，含突發狀況。你扮演主管／顧客／乘客／病人／住戶，選一句回覆（或自己打字、按麥克風說泰語），每輪都會給更道地的說法與禮貌度建議。</p>
+  <div class="chips" id="roleChips"></div>
+  <div class="tool" id="roleBox"></div>
+
+</section>
+
+<!-- ============ READING / TYPING ============ -->
+<section class="view" id="view-read">
+  <h2 class="sec">讀與寫輕量補強</h2>
+  <p class="sec-sub">讀佔 20%：先認得生活裡真的會看到的字。寫佔 10%：只練鍵盤打關鍵字，不做手寫。</p>
+
+  <div class="tool">
+    <h3>關鍵字認讀卡</h3>
+    <div class="chips" id="readCats"></div>
+    <div class="read-card" id="readCard"></div>
+    <div class="choices" id="readChoices"></div>
+    <div class="feedback" id="readFeedback" role="status"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn small" id="readNext">下一張</button>
+      <span class="score-line" id="readScore" style="align-self:center"></span>
+    </div>
+  </div>
+
+  <div class="tool">
+    <h3>泰語打字練習</h3>
+    <p>模擬兩個真實情境：在叫車 App 備註上車點、在公司 LINE 簡單指派任務。用下方虛擬鍵盤或自己的泰語鍵盤輸入，系統只檢查關鍵字拼字。</p>
+    <div class="chips" id="typeTasks"></div>
+    <div id="typePrompt"></div>
+    <div class="num-input" style="margin-top:10px">
+      <input id="typeInput" class="thai" placeholder="在這裡打泰文…" aria-label="泰文輸入" autocomplete="off">
+      <button class="btn primary" id="typeCheck">檢查</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn small" id="typeHint">提示一個字</button>
+      <button class="btn small" id="typeCopy">複製正確句</button>
+      <button class="btn small" id="typePlay">▶ 聽正確句</button>
+    </div>
+    <div class="kbd" id="thaiKbd" aria-label="泰文虛擬鍵盤"></div>
+    <div class="feedback" id="typeFeedback" role="status"></div>
+  </div>
+</section>
+</main>
+
+<!-- fullscreen SOS card -->
+<div class="overlay" id="bigCard" role="dialog" aria-modal="true" aria-label="全螢幕大字卡">
+  <div class="row" style="justify-content:space-between">
+    <span class="tag" id="bigTag"></span>
+    <button class="btn small" id="bigClose">✕ 關閉</button>
+  </div>
+  <p class="big-th thai" id="bigThai"></p>
+  <p class="big-phon" id="bigPhon"></p>
+  <p class="big-zh" id="bigZh"></p>
+  <div class="row">
+    <button class="btn danger" id="bigPlay" style="font-size:1.1rem;padding:14px 28px">🔊 大聲播放</button>
+    <button class="btn" id="bigPlaySlow">慢速 0.75x</button>
+  </div>
+</div>
+
+
+<!-- pronunciation recording compare -->
+<div class="overlay pron-overlay" id="pronOverlay" role="dialog" aria-modal="true" aria-label="跟讀錄音比對">
+  <div class="pron-sheet">
+    <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <span class="tag" id="pronTag">跟讀比對</span>
+      <button class="btn small" id="pronClose">✕ 關閉</button>
+    </div>
+    <h3>聽示範，再開口跟讀</h3>
+    <p class="pron-zh" id="pronZh"></p>
+    <p class="pron-th thai" id="pronThai"></p>
+    <p class="pron-phon" id="pronPhon"></p>
+    <p class="pron-best" id="pronBest"></p>
+    <div class="pron-row">
+      <button class="play slow" id="pronPlaySlow">▶ 示範 0.75x</button>
+      <button class="play" id="pronPlay">▶ 示範 1.0x</button>
+    </div>
+    <div class="pron-modes"><div class="seg" role="group" aria-label="比對方式">
+      <button data-pron-mode="score" aria-pressed="true">辨識評分</button>
+      <button data-pron-mode="record" aria-pressed="false">錄音回放</button>
+    </div></div>
+
+    <div id="pronScorePane">
+      <div class="pron-row">
+        <button class="mic-btn" id="pronMic"><span class="rec-dot" aria-hidden="true"></span><span id="pronMicLbl">🎤 錄音並比對</span></button>
+      </div>
+      <p class="pron-status" id="pronStatus" role="status">按麥克風後慢慢說完整句，中途停頓不會中斷；說完按「說完，按這裡比對」，或停頓 6 秒會自動比對。</p>
+      <div class="pron-heard" id="pronHeardBox"><span class="lbl">辨識到你說的是</span>
+        <span class="txt thai" id="pronHeard"></span></div>
+      <div class="pron-result" id="pronResult" role="status"></div>
+    </div>
+
+    <div id="pronRecordPane" class="hidden">
+      <div class="pron-row">
+        <button class="mic-btn" id="pronRecBtn"><span class="rec-dot" aria-hidden="true"></span><span id="pronRecLbl">● 開始錄音</span></button>
+      </div>
+      <p class="pron-status" id="pronRecStatus" role="status">錄下你跟讀的聲音，播回來和上方示範音交替聽，自己對照聲調與節奏。</p>
+      <audio id="pronAudio" controls playsinline class="hidden"></audio>
+    </div>
+    <div class="mic-help hidden" id="pronMicHelp" role="alert"></div>
+    <p class="pron-note">評分方式：泰語語音辨識（th-TH）轉文字後，與目標句逐字比對並檢查關鍵字。辨識聽得懂、給高分，通常代表泰國人也聽得懂；但這不是聲調的精密聲學分析，環境噪音與麥克風距離都會影響結果。錄音回放只在你的裝置播放、不上傳；辨識服務由瀏覽器提供。iPhone／iPad 若顯示「瀏覽器沒有錄音權限」：若本頁嵌在外層框架內（例如 muse.ai 公開連結的檢視器），麥克風會被外層擋住、Safari 不會跳出權限詢問，改任何設定都無效，需改用能直接在 Safari 開啟的版本；若是直接在 Safari 分頁開啟仍被拒，到「設定」→「App」→「Safari」→「麥克風」改為「允許」或「詢問」，重新整理頁面後再按錄音。</p>
+  </div>
+</div>
+
+<nav class="bottomnav" aria-label="主導覽">
+  <button data-go="home" aria-current="page"><span class="ic">⌂</span>首頁</button>
+  <button data-go="scenarios"><span class="ic">▦</span>句卡</button>
+  <button data-go="sos" class="sos"><span class="ic">✚</span>救命</button>
+  <button data-go="train"><span class="ic">♪</span>特訓</button>
+  <button data-go="review"><span class="ic">↻</span>複習</button>
+  <button data-go="role"><span class="ic">💬</span>對話</button>
+  <button data-go="read"><span class="ic">ก</span>讀寫</button>
+</nav>
+
+<script>
+"use strict";
+/* ================= 資料層（對應 src/data/seedScenarios.json + types.ts） =================
+   Sentence: {id, scenarioId, chinese, phonetic, thaiMale, thaiFemale, keywords[], usageNote}
+   下方以精簡陣列撰寫，載入時展開成完整型別物件。 */
+var SCENARIOS=[
+ {id:"work",icon:"💼",title:"公司工作與指派下屬",desc:"指令與期限、進度與負責人、會議準備、交期、安全與感謝。"},
+ {id:"food",icon:"🍜",title:"市場、便利商店與餐廳點餐",desc:"價格找零、不辣少糖、外帶內用、殺價、掃碼付款與結帳問句。"},
+ {id:"ride",icon:"🚗",title:"搭車",desc:"上車確認、左右轉與停車、塞車改道、高速公路、付款找零。"},
+ {id:"phone",icon:"📱",title:"繳交電話費與加值",desc:"報號碼、查餘額、選方案、SIM 註冊、自動扣款與漫遊。"},
+ {id:"bank",icon:"🏦",title:"銀行存匯與轉帳",desc:"存款匯款、開戶更新存摺、匯率手續費、限額、凍結與異常處理。"},
+ {id:"hospital",icon:"🏥",title:"醫院看病與藥局",desc:"症狀描述、掛號、過敏與用藥、驗血打針、保險證明、急診與叫救護車。"},
+ {id:"police",icon:"👮",title:"警察與報案",desc:"遺失被偷、車禍處理、做筆錄、報案證明、求助與緊急聯絡。"},
+ {id:"repair",icon:"🔧",title:"居家修繕與叫修",desc:"冷氣水電、漏水停電、叫師傅、報價保固、預約時間與完工確認。"}
+];
+/* [chinese, phonetic(不含敬語尾), thaiMale, thaiFemale, [[kwThai,kwZh,kwPhon]...], usageNote] */
+var RAW={
+work:[
+["請幫我檢查這份報告。","gà-rú-naa chûai trùat raai-ngaan níi hâi nòi","กรุณาช่วยตรวจรายงานนี้ให้หน่อยครับ","กรุณาช่วยตรวจรายงานนี้ให้หน่อยค่ะ",[["รายงาน","報告","raai-ngaan"],["ตรวจ","檢查","trùat"]],"กรุณา（請）＋หน่อย（一下）是對下屬最穩妥的禮貌指令開頭。"],
+["這個工作今天下午五點前可以完成嗎？","ngaan níi sèt kòn hâa moong yen wan-níi dâi mǎi","งานนี้เสร็จก่อนห้าโมงเย็นวันนี้ได้ไหมครับ","งานนี้เสร็จก่อนห้าโมงเย็นวันนี้ได้ไหมคะ",[["เสร็จ","完成","sèt"],["ก่อน","在…之前","kòn"]],"ได้ไหม 是「可以嗎」，比直接命令更容易得到真實回覆。"],
+["現在進度到哪裡了？","ton-níi khwaam khûep-nâa pai thǔeng nǎi láew","ตอนนี้ความคืบหน้าไปถึงไหนแล้วครับ","ตอนนี้ความคืบหน้าไปถึงไหนแล้วคะ",[["ความคืบหน้า","進度","khwaam khûep-nâa"],["ตอนนี้","現在","ton-níi"]],"問進度用 แล้ว 結尾，表示「已經到哪了」，語氣自然。"],
+["請先做這件比較急的。","gà-rú-naa tham ngaan dùan chín níi kòn","กรุณาทำงานด่วนชิ้นนี้ก่อนครับ","กรุณาทำงานด่วนชิ้นนี้ก่อนค่ะ",[["ด่วน","緊急","dùan"],["ก่อน","先","kòn"]],"ก่อน 放句尾＝先做這件，排優先順序很好用。"],
+["這裡有錯誤，請修正。","trong níi mii khâw phìt-phlàat gà-rú-naa kâe-khǎi","ตรงนี้มีข้อผิดพลาด กรุณาแก้ไขครับ","ตรงนี้มีข้อผิดพลาด กรุณาแก้ไขค่ะ",[["ข้อผิดพลาด","錯誤","khâw phìt-phlàat"],["แก้ไข","修正","kâe-khǎi"]],"先指出位置再說修正，對事不對人，泰國職場很吃這一套。"],
+["為什麼會延遲？","tham-mai thǔeng lâa-cháa","ทำไมถึงล่าช้าครับ","ทำไมถึงล่าช้าคะ",[["ทำไม","為什麼","tham-mai"],["ล่าช้า","延遲","lâa-cháa"]],"問原因時放慢速度、加敬語，避免聽起來像責備。"],
+["如果有問題，請馬上告訴我。","thâa mii pan-hǎa gà-rú-naa jâeng than-thii","ถ้ามีปัญหา กรุณาแจ้งทันทีครับ","ถ้ามีปัญหา กรุณาแจ้งทันทีค่ะ",[["ปัญหา","問題","pan-hǎa"],["ทันที","馬上","than-thii"]],"แจ้ง 是正式的「通知」，比 บอก 更適合工作場合。"],
+["請把檔案用 email 寄給我。","gà-rú-naa sòng fai thaang ii-meo","กรุณาส่งไฟล์ทางอีเมลครับ","กรุณาส่งไฟล์ทางอีเมลค่ะ",[["ส่ง","寄送","sòng"],["ไฟล์","檔案","fai"]],"ทาง＝透過…（管道），ทางอีเมล／ทางไลน์ 都可套用。"],
+["我們明天早上九點開會。","phrûng-níi rao prà-chum ton kâo moong cháo","พรุ่งนี้เราประชุมตอนเก้าโมงเช้าครับ","พรุ่งนี้เราประชุมตอนเก้าโมงเช้าค่ะ",[["ประชุม","開會","prà-chum"],["พรุ่งนี้","明天","phrûng-níi"]],"泰語口語時間：เก้าโมงเช้า＝早上九點，โมง 是小時的口語單位。"],
+["謝謝你，做得很好，辛苦了。","khòp-khun mâak tham-ngaan dâi dii mâak","ขอบคุณมากครับ ทำงานได้ดีมากครับ","ขอบคุณมากค่ะ ทำงานได้ดีมากค่ะ",[["ขอบคุณ","謝謝","khòp-khun"],["ดีมาก","很好","dii mâak"]],"泰國人很重視被肯定，一句 ขอบคุณมาก 能大幅拉近距離。"],
+["請在會議前準備好資料。","gà-rú-naa triam khâw-muun kòn prà-chum","กรุณาเตรียมข้อมูลก่อนประชุมครับ","กรุณาเตรียมข้อมูลก่อนประชุมค่ะ",[["เตรียม","準備","triam"],["ข้อมูล","資料","khâw-muun"]],"ก่อนประชุม＝會議前，ก่อน＋事件是很好用的時間句型。"],
+["請把結果整理成表格。","gà-rú-naa sà-rùp phǒn pen taa-raang","กรุณาสรุปผลเป็นตารางครับ","กรุณาสรุปผลเป็นตารางค่ะ",[["สรุป","整理／總結","sà-rùp"],["ตาราง","表格","taa-raang"]],"สรุปผล 是彙報場合的固定說法，報告、會議都常用。"],
+["請再確認一次數量。","gà-rú-naa trùat-sàwp jam-nuan ìik khráng","กรุณาตรวจสอบจำนวนอีกครั้งครับ","กรุณาตรวจสอบจำนวนอีกครั้งค่ะ",[["จำนวน","數量","jam-nuan"],["อีกครั้ง","再一次","ìik khráng"]],"數量、金額這類關鍵數字，值得多確認一次再送出。"],
+["請今天下班前回覆我。","gà-rú-naa tàwp-klàp kòn lôek-ngaan wan-níi","กรุณาตอบกลับก่อนเลิกงานวันนี้ครับ","กรุณาตอบกลับก่อนเลิกงานวันนี้ค่ะ",[["ตอบกลับ","回覆","tàwp-klàp"],["เลิกงาน","下班","lôek-ngaan"]],"給明確期限（下班前）比說「盡快」有效得多。"],
+["這件工作誰負責？","ngaan níi khrai ráp-phìt-châwp","งานนี้ใครรับผิดชอบครับ","งานนี้ใครรับผิดชอบคะ",[["ใคร","誰","khrai"],["รับผิดชอบ","負責","ráp-phìt-châwp"]],"先確認負責人再追進度，避免問錯人、白等一場。"],
+["請跟團隊說明一下。","gà-rú-naa à-thí-baai hâi thiim fang","กรุณาอธิบายให้ทีมฟังครับ","กรุณาอธิบายให้ทีมฟังค่ะ",[["อธิบาย","說明","à-thí-baai"],["ทีม","團隊","thiim"]],"ให้…ฟัง＝說給…聽，會議、簡報場合都適用。"],
+["請注意安全。","gà-rú-naa rá-wang khwaam plàwt-phai","กรุณาระวังความปลอดภัยครับ","กรุณาระวังความปลอดภัยค่ะ",[["ระวัง","注意／小心","rá-wang"],["ความปลอดภัย","安全","khwaam plàwt-phai"]],"進產線前講這句，是主管的基本功。"],
+["機器有問題，請停下來檢查。","khrûeang mii pan-hǎa gà-rú-naa yùt láe trùat-sàwp","เครื่องมีปัญหาครับ กรุณาหยุดและตรวจสอบครับ","เครื่องมีปัญหาค่ะ กรุณาหยุดและตรวจสอบค่ะ",[["เครื่อง","機器","khrûeang"],["หยุด","停下來","yùt"]],"異常先停機再檢查，順序講清楚才不會亂。"],
+["請把樣品送到品管部門。","gà-rú-naa sòng tua-yàang pai thîi phà-nàek khûap-khum khun-ná-phâap","กรุณาส่งตัวอย่างไปที่แผนกควบคุมคุณภาพครับ","กรุณาส่งตัวอย่างไปที่แผนกควบคุมคุณภาพค่ะ",[["ตัวอย่าง","樣品","tua-yàang"],["แผนก","部門","phà-nàek"]],"แผนกควบคุมคุณภาพ＝品管部門，QC 場合的正式說法。"],
+["明天可以交貨嗎？","phrûng-níi sòng khǎwng dâi mǎi","พรุ่งนี้ส่งของได้ไหมครับ","พรุ่งนี้ส่งของได้ไหมคะ",[["ส่งของ","交貨／送貨","sòng khǎwng"],["พรุ่งนี้","明天","phrûng-níi"]],"問交期用 ได้ไหม，讓對方有空間說實話。"]],
+food:[
+["這個多少錢？","an níi raa-khaa thâo-rài","อันนี้ราคาเท่าไหร่ครับ","อันนี้ราคาเท่าไหร่คะ",[["ราคา","價格","raa-khaa"],["เท่าไหร่","多少","thâo-rài"]],"市場殺價前先問價，อันนี้＝這個，手指著講最清楚。"],
+["請不要辣。","khǎw mâi phèt","ขอไม่เผ็ดครับ","ขอไม่เผ็ดค่ะ",[["ไม่เผ็ด","不辣","mâi phèt"],["เผ็ด","辣","phèt"]],"生存金句。怕還是有辣可補 ไม่ใส่พริก（不要放辣椒）。"],
+["少糖，謝謝。","khǎw wǎan nói","ขอหวานน้อยครับ","ขอหวานน้อยค่ะ",[["หวานน้อย","少糖","wǎan nói"],["หวาน","甜","wǎan"]],"泰國飲料預設很甜，หวานน้อย 是日常必備。"],
+["外帶。","ao klàp bâan","เอากลับบ้านครับ","เอากลับบ้านค่ะ",[["กลับบ้าน","回家／外帶","klàp bâan"]],"字面是「拿回家」，店員一聽就懂。"],
+["在這裡吃。","thaan thîi nîi","ทานที่นี่ครับ","ทานที่นี่ค่ะ",[["ที่นี่","這裡","thîi nîi"],["ทาน","吃（禮貌）","thaan"]],"ทาน 比 กิน 禮貌，點餐時用ทาน更得體。"],
+["（店員問）要袋子嗎？","ráp thǔng mǎi","รับถุงไหมครับ","รับถุงไหมคะ",[["ถุง","袋子","thǔng"],["รับ","要／接受","ráp"]],"7-Eleven 結帳三連問之一，聽到 ถุง 就是問袋子；要就回 รับครับ，不要回 ไม่รับครับ。"],
+["（店員問）要加熱嗎？","ùn mǎi","อุ่นไหมครับ","อุ่นไหมคะ",[["อุ่น","加熱","ùn"]],"買便當三明治時聽到 อุ่นไหม，回 อุ่นครับ／ไม่อุ่นครับ。"],
+["（店員問）有會員嗎？","mii sà-maa-chík mǎi","มีสมาชิกไหมครับ","มีสมาชิกไหมคะ",[["สมาชิก","會員","sà-maa-chík"]],"沒有就回 ไม่มีครับ（mâi mii），店員就會繼續結帳。"],
+["找零不對，請再確認一次。","ngoen thon mâi thùuk-tâwng gà-rú-naa trùat-sàwp ìik khráng","เงินทอนไม่ถูกต้อง กรุณาตรวจสอบอีกครั้งครับ","เงินทอนไม่ถูกต้อง กรุณาตรวจสอบอีกครั้งค่ะ",[["เงินทอน","找零","ngoen thon"],["อีกครั้ง","再一次","ìik khráng"]],"語氣保持平穩，先說事實再請對方確認，避免衝突。"],
+["有菜單嗎？","mii mee-nuu mǎi","มีเมนูไหมครับ","มีเมนูไหมคะ",[["เมนู","菜單","mee-nuu"]],"路邊攤常沒菜單，問了沒有就指著鍋裡的菜點。"],
+["我要一碗豬肉麵。","khǎw kǔai-tǐao mǔu nùeng chaam","ขอก๋วยเตี๋ยวหมูหนึ่งชามครับ","ขอก๋วยเตี๋ยวหมูหนึ่งชามค่ะ",[["ก๋วยเตี๋ยว","麵／粿條","kǔai-tǐao"],["ชาม","碗","chaam"]],"麵的量詞是 ชาม，หมู 豬、ไก่ 雞、เนื้อ 牛可替換。"],
+["不要香菜。","mâi sài phàk-chii","ไม่ใส่ผักชีครับ","ไม่ใส่ผักชีค่ะ",[["ผักชี","香菜","phàk-chii"],["ใส่","放／加","sài"]],"ไม่ใส่＋食材＝不要放…，忌口萬用句型。"],
+["少辣一點點就好。","phèt nói nòi","เผ็ดน้อยหน่อยครับ","เผ็ดน้อยหน่อยค่ะ",[["เผ็ดน้อย","少辣","phèt nói"]],"想吃一點辣味又怕太辣，用這句比 ไม่เผ็ด 更貼近泰國口味。"],
+["不要冰。","mâi sài nám-khǎeng","ไม่ใส่น้ำแข็งครับ","ไม่ใส่น้ำแข็งค่ะ",[["น้ำแข็ง","冰塊","nám-khǎeng"]],"泰國飲料冰塊給很多，不想喝太冰先講這句。"],
+["請給我一杯水。","khǎw nám nùeng kâeo","ขอน้ำหนึ่งแก้วครับ","ขอน้ำหนึ่งแก้วค่ะ",[["น้ำ","水","nám"],["แก้ว","杯","kâeo"]],"ขอ＋飲料＋จำนวน＋แก้ว，點飲料的標準句型。"],
+["可以刷卡嗎？","jàai dûai bàt khree-dìt dâi mǎi","จ่ายด้วยบัตรเครดิตได้ไหมครับ","จ่ายด้วยบัตรเครดิตได้ไหมคะ",[["บัตรเครดิต","信用卡","bàt khree-dìt"]],"小店多半只收現金或掃碼，先問再點比較保險。"],
+["可以掃碼付款嗎？","sà-keen jàai dâi mǎi","สแกนจ่ายได้ไหมครับ","สแกนจ่ายได้ไหมคะ",[["สแกน","掃碼","sà-keen"],["จ่าย","付款","jàai"]],"PromptPay 掃碼在泰國幾乎到處都能用。"],
+["可以便宜一點嗎？","lót nòi dâi mǎi","ลดหน่อยได้ไหมครับ","ลดหน่อยได้ไหมคะ",[["ลด","降價／折扣","lót"]],"市場殺價用這句開頭，笑著講效果最好。"],
+["（店員問）內用還是外帶？","thaan thîi nîi rǔe klàp bâan","ทานที่นี่หรือกลับบ้านครับ","ทานที่นี่หรือกลับบ้านคะ",[["หรือ","還是","rǔe"]],"聽到 หรือ 就是二選一，回答 ทานที่นี่ 或 กลับบ้าน 即可。"],
+["結帳，謝謝。","khít ngoen dûai","คิดเงินด้วยครับ","คิดเงินด้วยค่ะ",[["คิดเงิน","結帳／算錢","khít ngoen"]],"吃完舉手講這句，店員就會拿帳單來。"]],
+ride:[
+["是預約的這台車嗎？","châi rót thîi jawng wái mǎi","ใช่รถที่จองไว้ไหมครับ","ใช่รถที่จองไว้ไหมคะ",[["จอง","預約","jawng"],["รถ","車","rót"]],"上車前核對車牌再問這句，安全又不失禮。"],
+["請直走。","trong pai","ตรงไปครับ","ตรงไปค่ะ",[["ตรงไป","直走","trong pai"]],"短句＋敬語尾，司機最容易聽懂。"],
+["前面左轉。","khâang nâa líao sáai","ข้างหน้าเลี้ยวซ้ายครับ","ข้างหน้าเลี้ยวซ้ายค่ะ",[["เลี้ยวซ้าย","左轉","líao sáai"],["ข้างหน้า","前面","khâang nâa"]],"ซ้าย 左、ขวา 右，兩個一起背最不會混。"],
+["前面右轉。","khâang nâa líao khwǎa","ข้างหน้าเลี้ยวขวาครับ","ข้างหน้าเลี้ยวขวาค่ะ",[["เลี้ยวขวา","右轉","líao khwǎa"]],"提前一點講，給司機反應時間。"],
+["請停在這裡。","jàwt trong níi","จอดตรงนี้ครับ","จอดตรงนี้ค่ะ",[["จอด","停車","jàwt"],["ตรงนี้","這裡","trong níi"]],"下車金句，配合手勢指位置更清楚。"],
+["請靠邊停。","gà-rú-naa jàwt chít khàwp thaang","กรุณาจอดชิดขอบทางครับ","กรุณาจอดชิดขอบทางค่ะ",[["ชิด","靠緊","chít"],["ขอบทาง","路邊","khàwp thaang"]],"在車流大的路段，靠邊停再下車比較安全。"],
+["我在門口等。","yùu nâa prà-tuu","อยู่หน้าประตูครับ","อยู่หน้าประตูค่ะ",[["หน้าประตู","門口","nâa prà-tuu"],["รอ","等","raw"]],"叫車訊息或電話裡講這句，司機就知道往門口找。"],
+["我穿藍色衣服。","sài sûea sǐi nám-ngoen","ใส่เสื้อสีน้ำเงินครับ","ใส่เสื้อสีน้ำเงินค่ะ",[["เสื้อ","上衣","sûea"],["สีน้ำเงิน","藍色","sǐi nám-ngoen"]],"顏色可替換：แดง 紅、ขาว 白、ดำ 黑、เหลือง 黃。"],
+["車資多少錢？","khâa doi-sǎan thâo-rài","ค่าโดยสารเท่าไหร่ครับ","ค่าโดยสารเท่าไหร่คะ",[["ค่าโดยสาร","車資","khâa doi-sǎan"]],"計程車先確認跳表：เปิดมิเตอร์ไหม（有開表嗎）。"],
+["我付現金，請找零。","jàai ngoen sòt gà-rú-naa thon ngoen","จ่ายเงินสด กรุณาทอนเงินครับ","จ่ายเงินสด กรุณาทอนเงินค่ะ",[["เงินสด","現金","ngoen sòt"],["ทอน","找零","thon"]],"先準備小鈔，司機常沒大鈔可找。"],
+["請走最快的路線，我趕時間。","gà-rú-naa chái sên-thaang thîi reo thîi-sùt rîip yùu","กรุณาใช้เส้นทางที่เร็วที่สุดครับ รีบอยู่ครับ","กรุณาใช้เส้นทางที่เร็วที่สุดค่ะ รีบอยู่ค่ะ",[["เส้นทาง","路線","sên-thaang"],["เร็วที่สุด","最快","reo thîi-sùt"],["รีบ","趕時間","rîip"]],"趕時間時請司機選最快路線，而不是催他超速；安全第一。"],
+["請開慢一點，安全第一。","khàp cháa cháa nòi plàwt-phai wái kòn","ขับช้าๆ หน่อยครับ ปลอดภัยไว้ก่อนครับ","ขับช้าๆ หน่อยค่ะ ปลอดภัยไว้ก่อนค่ะ",[["ปลอดภัย","安全","plàwt-phai"]],"ไว้ก่อน＝先顧著，ปลอดภัยไว้ก่อน 是常用口頭禪。"],
+["還要多久才到？","ìik naan mǎi gwàa jà thǔeng","อีกนานไหมกว่าจะถึงครับ","อีกนานไหมกว่าจะถึงคะ",[["ถึง","到達","thǔeng"],["นาน","久","naan"]],"塞車時問這句，心裡先有個底。"],
+["我在這裡下車。","long trong níi","ลงตรงนี้ครับ","ลงตรงนี้ค่ะ",[["ลง","下車","long"]],"ลงตรงนี้ 比 จอดตรงนี้ 更明確是「我要下車」。"],
+["請等我五分鐘。","raw hâa naa-thii nòi","รอห้านาทีหน่อยครับ","รอห้านาทีหน่อยค่ะ",[["รอ","等","raw"],["นาที","分鐘","naa-thii"]],"臨停買東西先講清楚時間，司機比較安心。"],
+["我找不到車，你在哪裡？","hǎa rót mâi joe yùu trong nǎi","หารถไม่เจอครับ อยู่ตรงไหนครับ","หารถไม่เจอค่ะ อยู่ตรงไหนคะ",[["หา…ไม่เจอ","找不到…","hǎa mâi joe"]],"找不到車時打電話講這句，再報你的位置。"],
+["車牌號碼是多少？","thá-bian rót lêek à-rai","ทะเบียนรถเลขอะไรครับ","ทะเบียนรถเลขอะไรคะ",[["ทะเบียนรถ","車牌","thá-bian rót"]],"上車前核對車牌，和 App 上顯示的一致再上車。"],
+["可以走高速公路嗎？","khûen thaang-dùan dâi mǎi","ขึ้นทางด่วนได้ไหมครับ","ขึ้นทางด่วนได้ไหมคะ",[["ทางด่วน","高速公路","thaang-dùan"]],"ขึ้นทางด่วน＝上高速公路，趕時間時先問。"],
+["這裡塞車，有別的路嗎？","trong níi rót tìt mii thaang ùen mǎi","ตรงนี้รถติดครับ มีทางอื่นไหมครับ","ตรงนี้รถติดค่ะ มีทางอื่นไหมคะ",[["รถติด","塞車","rót tìt"],["ทางอื่น","別的路","thaang ùen"]],"รถติด 是曼谷日常，這句使用率很高。"],
+["我用 App 付款了。","jàai phàan àep láew","จ่ายผ่านแอปแล้วครับ","จ่ายผ่านแอปแล้วค่ะ",[["ผ่าน","透過","phàan"],["แล้ว","已經","láew"]],"用 App 綁卡付款後講這句，司機就不會再收現金。"]],
+phone:[
+["我想繳電話費。","tâwng-kaan jàai khâa thoo-rá-sàp","ต้องการจ่ายค่าโทรศัพท์ครับ","ต้องการจ่ายค่าโทรศัพท์ค่ะ",[["ค่าโทรศัพท์","電話費","khâa thoo-rá-sàp"],["จ่าย","繳付","jàai"]],"ต้องการ＝想要／需要，正式場合的萬用開頭。"],
+["我的號碼是 081 開頭。","boe thoo khue sǔun pàet nùeng","เบอร์โทรคือศูนย์แปดหนึ่งครับ","เบอร์โทรคือศูนย์แปดหนึ่งค่ะ",[["เบอร์โทร","電話號碼","boe thoo"],["ศูนย์","零","sǔun"]],"報號碼分段唸：3-3-4，每段停一下，對方比較好記。"],
+["請查詢餘額。","gà-rú-naa trùat-sàwp yâwt khong lǔea","กรุณาตรวจสอบยอดคงเหลือครับ","กรุณาตรวจสอบยอดคงเหลือค่ะ",[["ยอดคงเหลือ","餘額","yâwt khong lǔea"]],"ยอด 是金額總數，帳單、餘額都用這個字。"],
+["我要儲值一百銖。","toem ngoen nùeng rói bàat","เติมเงินหนึ่งร้อยบาทครับ","เติมเงินหนึ่งร้อยบาทค่ะ",[["เติมเงิน","儲值","toem ngoen"],["บาท","銖","bàat"]],"เติม 是「補充」，เติมเงิน、เติมน้ำมัน（加油）同一個字。"],
+["有每月 30GB 的方案嗎？","mii phék-kèt sǎam-sìp kì-kà-bai tàw duean mǎi","มีแพ็กเกจสามสิบกิกะไบต์ต่อเดือนไหมครับ","มีแพ็กเกจสามสิบกิกะไบต์ต่อเดือนไหมคะ",[["แพ็กเกจ","方案","phék-kèt"],["ต่อเดือน","每月","tàw duean"]],"ต่อ＝每，ต่อเดือน 每月、ต่อวัน 每天。"],
+["這個方案每月多少錢？","phék-kèt níi duean lá thâo-rài","แพ็กเกจนี้เดือนละเท่าไหร่ครับ","แพ็กเกจนี้เดือนละเท่าไหร่คะ",[["เดือนละ","每月（價格）","duean lá"]],"ละ 用在價格：เดือนละ 399＝每月 399 銖。"],
+["網路突然不能用了。","in-thoe-nét chái mâi dâi gà-than-hǎn","อินเทอร์เน็ตใช้ไม่ได้กะทันหันครับ","อินเทอร์เน็ตใช้ไม่ได้กะทันหันค่ะ",[["ใช้ไม่ได้","不能用","chái mâi dâi"],["กะทันหัน","突然","gà-than-hǎn"]],"ใช้ไม่ได้ 是萬用故障句：เครื่องใช้ไม่ได้ 機器不能用。"],
+["請慢慢唸號碼。","gà-rú-naa àan mǎai-lêek cháa cháa","กรุณาอ่านหมายเลขช้าๆ ครับ","กรุณาอ่านหมายเลขช้าๆ ค่ะ",[["ช้าๆ","慢慢地","cháa cháa"],["หมายเลข","號碼","mǎai-lêek"]],"ช้าๆ 疊字表示程度，聽不懂時最實用的一句。"],
+["請給我收據。","khǎw bai-sèt","ขอใบเสร็จครับ","ขอใบเสร็จค่ะ",[["ใบเสร็จ","收據","bai-sèt"]],"ขอ＋名詞＝請給我…，ขอใบเสร็จ、ขอน้ำ 都可套。"],
+["我想買新的 SIM 卡。","tâwng-kaan súe sim mài","ต้องการซื้อซิมใหม่ครับ","ต้องการซื้อซิมใหม่ค่ะ",[["ซิม","SIM 卡","sim"],["ใหม่","新的","mài"]],"到電信門市第一句，店員會接著問方案。"],
+["請幫我註冊 SIM 卡。","chûai long-thá-bian sim hâi nòi","ช่วยลงทะเบียนซิมให้หน่อยครับ","ช่วยลงทะเบียนซิมให้หน่อยค่ะ",[["ลงทะเบียน","註冊／登記","long-thá-bian"]],"泰國 SIM 卡必須實名註冊，帶護照去辦。"],
+["需要護照嗎？","tâwng chái pháat-sà-pàwt mǎi","ต้องใช้พาสปอร์ตไหมครับ","ต้องใช้พาสปอร์ตไหมคะ",[["พาสปอร์ต","護照","pháat-sà-pàwt"]],"辦門號、開戶前先問要帶什麼證件。"],
+["流量用完了。","nét mòt láew","เน็ตหมดแล้วครับ","เน็ตหมดแล้วค่ะ",[["เน็ต","網路流量","nét"],["หมด","用完","mòt"]],"หมดแล้ว＝沒了，錢、流量、電池都能用。"],
+["帳單到期日是哪天？","bin khróp gam-nòt wan nǎi","บิลครบกำหนดวันไหนครับ","บิลครบกำหนดวันไหนคะ",[["บิล","帳單","bin"],["ครบกำหนด","到期","khróp gam-nòt"]],"月租制先確認繳費期限，避免被停話。"],
+["可以用信用卡自動扣款嗎？","tàt bàt khree-dìt àt-ta-noo-mát dâi mǎi","ตัดบัตรเครดิตอัตโนมัติได้ไหมครับ","ตัดบัตรเครดิตอัตโนมัติได้ไหมคะ",[["อัตโนมัติ","自動","àt-ta-noo-mát"]],"長住泰國建議設自動扣款，不怕忘記繳費。"],
+["我想取消這個方案。","tâwng-kaan yók-lôek phék-kèt níi","ต้องการยกเลิกแพ็กเกจนี้ครับ","ต้องการยกเลิกแพ็กเกจนี้ค่ะ",[["ยกเลิก","取消","yók-lôek"]],"ยกเลิก 是取消的正式說法，訂閱、預約都用它。"],
+["訊號很差。","sǎn-yaan mâi dii","สัญญาณไม่ดีครับ","สัญญาณไม่ดีค่ะ",[["สัญญาณ","訊號","sǎn-yaan"]],"工廠、郊區訊號差時，跟客服反映用這句。"],
+["有會說中文的客服嗎？","mii jâo-nâa-thîi phûut jiin mǎi","มีเจ้าหน้าที่พูดจีนไหมครับ","มีเจ้าหน้าที่พูดจีนไหมคะ",[["เจ้าหน้าที่","客服／承辦人員","jâo-nâa-thîi"]],"大電信商通常有中文客服，先問一句不吃虧。"],
+["我繳錯號碼了。","jàai phìt boe","จ่ายผิดเบอร์ครับ","จ่ายผิดเบอร์ค่ะ",[["ผิด","錯","phìt"]],"ผิด＋名詞＝弄錯…，ผิดเบอร์ 繳錯號、ผิดคน 找錯人。"],
+["請查一下這筆扣款。","chûai trùat-sàwp yâwt hàk níi nòi","ช่วยตรวจสอบยอดหักนี้หน่อยครับ","ช่วยตรวจสอบยอดหักนี้หน่อยค่ะ",[["ยอดหัก","扣款金額","yâwt hàk"]],"帳單有不明扣款時，拿著帳單講這句。"]],
+bank:[
+["請問抽號碼牌在哪裡？","ráp bàt khiu thîi nǎi","รับบัตรคิวที่ไหนครับ","รับบัตรคิวที่ไหนคะ",[["บัตรคิว","號碼牌","bàt khiu"],["ที่ไหน","哪裡","thîi nǎi"]],"進銀行先抽號碼牌，บัตรคิว 是關鍵字。"],
+["我想存款。","tâwng-kaan fàak ngoen","ต้องการฝากเงินครับ","ต้องการฝากเงินค่ะ",[["ฝากเงิน","存款","fàak ngoen"]],"ฝาก＝寄放，ฝากเงิน 存款、ฝากของ 寄放東西。"],
+["我想匯款到台灣。","tâwng-kaan oon ngoen pai tai-wǎn","ต้องการโอนเงินไปไต้หวันครับ","ต้องการโอนเงินไปไต้หวันค่ะ",[["โอนเงิน","匯款／轉帳","oon ngoen"],["ไต้หวัน","台灣","tai-wǎn"]],"โอน 是轉帳總稱，App 轉帳也用這個字。"],
+["我想開戶。","tâwng-kaan pòet ban-chii","ต้องการเปิดบัญชีครับ","ต้องการเปิดบัญชีค่ะ",[["เปิดบัญชี","開戶","pòet ban-chii"],["บัญชี","帳戶","ban-chii"]],"เปิด＝開，เปิดบัญชี 開戶、เปิดไฟ 開燈。"],
+["請幫我更新存摺。","gà-rú-naa pràp sà-mùt ban-chii hâi nòi","กรุณาปรับสมุดบัญชีให้หน่อยครับ","กรุณาปรับสมุดบัญชีให้หน่อยค่ะ",[["สมุดบัญชี","存摺","sà-mùt ban-chii"],["ปรับ","更新／調整","pràp"]],"刷存摺叫 ปรับสมุด，櫃檯或機器都可辦。"],
+["匯率是多少？","àt-traa lâek-plìan thâo-rài","อัตราแลกเปลี่ยนเท่าไหร่ครับ","อัตราแลกเปลี่ยนเท่าไหร่คะ",[["อัตราแลกเปลี่ยน","匯率","àt-traa lâek-plìan"]],"換匯前先問匯率，再決定金額。"],
+["手續費多少？","khâa tham-níam thâo-rài","ค่าธรรมเนียมเท่าไหร่ครับ","ค่าธรรมเนียมเท่าไหร่คะ",[["ค่าธรรมเนียม","手續費","khâa tham-níam"]],"ค่า＋名詞＝費用，ค่าธรรมเนียม 是銀行固定用語。"],
+["請核對金額和姓名。","gà-rú-naa trùat-sàwp jam-nuan ngoen láe chûe","กรุณาตรวจสอบจำนวนเงินและชื่อครับ","กรุณาตรวจสอบจำนวนเงินและชื่อค่ะ",[["จำนวนเงิน","金額","jam-nuan ngoen"],["ชื่อ","姓名","chûe"]],"簽名前核對金額與姓名拼寫，錯了當場改最省事。"],
+["PromptPay 轉帳失敗了。","oon phráwm-phee mâi sǎm-rèt","โอนพร้อมเพย์ไม่สำเร็จครับ","โอนพร้อมเพย์ไม่สำเร็จค่ะ",[["พร้อมเพย์","PromptPay","phráwm-phee"],["ไม่สำเร็จ","失敗","mâi sǎm-rèt"]],"保留失敗畫面截圖，給櫃檯看最快。"],
+["App 登入不了，請幫忙。","khâo àep mâi dâi gà-rú-naa chûai nòi","เข้าแอปไม่ได้ กรุณาช่วยหน่อยครับ","เข้าแอปไม่ได้ กรุณาช่วยหน่อยค่ะ",[["เข้าไม่ได้","進不去／登入不了","khâo mâi dâi"],["ช่วย","幫忙","chûai"]],"เข้าไม่ได้ 可用在 App、網站、房間，萬用故障句。"],
+["我想領錢。","tâwng-kaan thǎwn ngoen","ต้องการถอนเงินครับ","ต้องการถอนเงินค่ะ",[["ถอนเงิน","領錢／提款","thǎwn ngoen"]],"ฝากเงิน 存款、ถอนเงิน 提款，成對記最快。"],
+["金融卡卡在 ATM 裡了。","bàt tìt yùu nai tùu ee-thii-em","บัตรติดอยู่ในตู้ ATM ครับ","บัตรติดอยู่ในตู้ ATM ค่ะ",[["ติดอยู่","卡住","tìt yùu"],["ตู้ ATM","ATM 機台","tùu ee-thii-em"]],"卡被吞先打銀行客服電話，記下機台位置。"],
+["我忘記密碼了。","luem rá-hàt phàan","ลืมรหัสผ่านครับ","ลืมรหัสผ่านค่ะ",[["รหัสผ่าน","密碼","rá-hàt phàan"],["ลืม","忘記","luem"]],"รหัสผ่าน 是 App、ATM 密碼的正式說法。"],
+["我想換泰銖。","tâwng-kaan lâek ngoen bàat","ต้องการแลกเงินบาทครับ","ต้องการแลกเงินบาทค่ะ",[["แลกเงิน","換匯","lâek ngoen"]],"แลก 是兌換，แลกเงินบาท＝換成泰銖。"],
+["匯款多久會到？","oon ngoen gìi wan thǔeng","โอนเงินกี่วันถึงครับ","โอนเงินกี่วันถึงคะ",[["กี่วัน","幾天","gìi wan"]],"國際匯款先問到帳時間，再安排付款。"],
+["每日轉帳限額多少？","wong-ngoen oon tàw wan thâo-rài","วงเงินโอนต่อวันเท่าไหร่ครับ","วงเงินโอนต่อวันเท่าไหร่คะ",[["วงเงิน","限額","wong-ngoen"],["ต่อวัน","每日","tàw wan"]],"大額轉帳前先確認限額，免得被擋。"],
+["這筆交易不是我做的。","raai-kaan níi mâi dâi tham eeng","รายการนี้ไม่ได้ทำเองครับ","รายการนี้ไม่ได้ทำเองค่ะ",[["รายการ","交易紀錄","raai-kaan"]],"發現不明交易立刻打客服，先凍結再調查。"],
+["請凍結我的帳戶。","gà-rú-naa aa-yát ban-chii","กรุณาอายัดบัญชีครับ","กรุณาอายัดบัญชีค่ะ",[["อายัด","凍結（帳戶）","aa-yát"]],"อายัด 是銀行凍結帳戶的專用詞，客服一聽就懂。"],
+["我要更新手機號碼。","tâwng-kaan plìan boe thoo","ต้องการเปลี่ยนเบอร์โทรครับ","ต้องการเปลี่ยนเบอร์โทรค่ะ",[["เปลี่ยน","更換","plìan"]],"換號碼要同步更新銀行資料，OTP 才收得到。"],
+["需要什麼文件？","tâwng chái èek-gà-sǎan à-rai bâang","ต้องใช้เอกสารอะไรบ้างครับ","ต้องใช้เอกสารอะไรบ้างคะ",[["เอกสาร","文件","èek-gà-sǎan"]],"跑銀行前先問清楚文件，少跑一趟。"]],
+hospital:[
+["我不舒服，想看醫生。","mâi sà-baai yàak phóp mǎw","ไม่สบายครับ อยากพบหมอครับ","ไม่สบายค่ะ อยากพบหมอค่ะ",[["ไม่สบาย","不舒服","mâi sà-baai"],["หมอ","醫生","mǎw"]],"進醫院先講這句，櫃檯就知道要安排看診。"],
+["請幫我掛號。","chûai long-thá-bian phóp mǎw hâi nòi","ช่วยลงทะเบียนพบหมอให้หน่อยครับ","ช่วยลงทะเบียนพบหมอให้หน่อยค่ะ",[["ลงทะเบียน","掛號／登記","long-thá-bian"]],"掛號叫 ลงทะเบียน，和 SIM 卡註冊是同一個字。"],
+["我發燒了。","mii khâi","มีไข้ครับ","มีไข้ค่ะ",[["ไข้","發燒","khâi"]],"ไข้（khâi）是發燒，和 ไข่（khài，蛋）聲調不同，別混。"],
+["我頭痛。","pùat hǔa","ปวดหัวครับ","ปวดหัวค่ะ",[["ปวด","痛","pùat"],["หัว","頭","hǔa"]],"ปวด＋部位＝…痛：ปวดท้อง 肚子痛、ปวดฟัน 牙痛。"],
+["我肚子痛，還拉肚子。","pùat thóng láe thâai thóng","ปวดท้องและถ่ายท้องครับ","ปวดท้องและถ่ายท้องค่ะ",[["ท้อง","肚子","thóng"],["ถ่ายท้อง","拉肚子","thâai thóng"]],"在泰國吃壞肚子很常見，這句能快速說明症狀。"],
+["我咳嗽、流鼻水。","ai láe mii nám-mûuk","ไอและมีน้ำมูกครับ","ไอและมีน้ำมูกค่ะ",[["ไอ","咳嗽","ai"],["น้ำมูก","鼻水","nám-mûuk"]],"感冒症狀一次講完，醫生比較好判斷。"],
+["我對海鮮過敏。","pháe aa-hǎan thá-lee","แพ้อาหารทะเลครับ","แพ้อาหารทะเลค่ะ",[["แพ้","過敏","pháe"],["อาหารทะเล","海鮮","aa-hǎan thá-lee"]],"แพ้＋食物＝對…過敏；แพ้ยา 是藥物過敏，就醫點餐都要先講。"],
+["我有在吃慢性病藥。","kin yaa prà-jam yùu","กินยาประจำอยู่ครับ","กินยาประจำอยู่ค่ะ",[["ยาประจำ","常規藥物","yaa prà-jam"]],"把藥袋帶來給醫生看，比口頭說明更準確。"],
+["從昨天開始不舒服。","mâi sà-baai tâng-tàe mûea-waan","ไม่สบายตั้งแต่เมื่อวานครับ","ไม่สบายตั้งแต่เมื่อวานค่ะ",[["ตั้งแต่","從…開始","tâng-tàe"],["เมื่อวาน","昨天","mûea-waan"]],"醫生一定問多久了，ตั้งแต่＋時間直接回答。"],
+["痛得很厲害。","pùat mâak","ปวดมากครับ","ปวดมากค่ะ",[["มาก","很／非常","mâak"]],"加 มาก 表程度；痛到受不了可說 ปวดมาก ทนไม่ไหว（痛到忍不住）。"],
+["我被狗咬了。","thùuk mǎa kàt","ถูกหมากัดครับ","ถูกหมากัดค่ะ",[["ถูก","被","thùuk"],["กัด","咬","kàt"]],"被狗咬務必當天就醫打疫苗，不要等；ถูก＋動詞＝被…。"],
+["藥要怎麼吃？","yaa kin yang-ngai","ยากินยังไงครับ","ยากินยังไงคะ",[["ยา","藥","yaa"],["ยังไง","怎麼","yang-ngai"]],"泰國藥袋有泰文說明，聽不懂請藥師指給你看或寫下來。"],
+["一天吃幾次？","wan lá gìi khráng","วันละกี่ครั้งครับ","วันละกี่ครั้งคะ",[["วันละ","一天…","wan lá"],["ครั้ง","次","khráng"]],"再確認 ก่อนอาหาร（飯前）或 หลังอาหาร（飯後），時機別吃錯。"],
+["我有保險。","mii prà-kan","มีประกันครับ","มีประกันค่ะ",[["ประกัน","保險","prà-kan"]],"先出示保險卡，櫃檯會確認能不能直接理賠。"],
+["可以開醫療證明嗎？","khǎw bai ráp-rong phàet dâi mǎi","ขอใบรับรองแพทย์ได้ไหมครับ","ขอใบรับรองแพทย์ได้ไหมคะ",[["ใบรับรองแพทย์","醫療證明","bai ráp-rong phàet"]],"請病假、保險理賠都要這張，離院前先開好。"],
+["費用總共多少？","khâa chái-jàai tháng-mòt thâo-rài","ค่าใช้จ่ายทั้งหมดเท่าไหร่ครับ","ค่าใช้จ่ายทั้งหมดเท่าไหร่คะ",[["ค่าใช้จ่าย","費用","khâa chái-jàai"]],"結帳前先問總額，和保險理賠範圍對照。"],
+["急診室在哪裡？","hông chùk-chǒen yùu thîi nǎi","ห้องฉุกเฉินอยู่ที่ไหนครับ","ห้องฉุกเฉินอยู่ที่ไหนคะ",[["ห้องฉุกเฉิน","急診室","hông chùk-chǒen"],["ฉุกเฉิน","緊急","chùk-chǒen"]],"ฉุกเฉิน 是「緊急」，急診、緊急聯絡都用這個字。"],
+["請叫救護車！","chûai rîak rót phá-yaa-baan hâi nòi","ช่วยเรียกรถพยาบาลให้หน่อยครับ","ช่วยเรียกรถพยาบาลให้หน่อยค่ะ",[["รถพยาบาล","救護車","rót phá-yaa-baan"],["เรียก","叫","rîak"]],"緊急時大聲講這句再補地點；泰國救護車電話 1669。"],
+["有人昏倒了！","mii khon pen lom","มีคนเป็นลมครับ","มีคนเป็นลมค่ะ",[["เป็นลม","昏倒","pen lom"]],"先喊這句找人幫忙，再打 1669 叫救護車。"],
+["我胸口悶、呼吸困難。","nâen nâa-òk hǎai-jai mâi sà-dùak","แน่นหน้าอก หายใจไม่สะดวกครับ","แน่นหน้าอก หายใจไม่สะดวกค่ะ",[["หน้าอก","胸口","nâa-òk"],["หายใจ","呼吸","hǎai-jai"]],"胸悶呼吸困難不要自己開車，立刻叫救護車。"]],
+police:[
+["請幫我報警。","chûai jâeng tam-rùat hâi nòi","ช่วยแจ้งตำรวจให้หน่อยครับ","ช่วยแจ้งตำรวจให้หน่อยค่ะ",[["แจ้งตำรวจ","報警","jâeng tam-rùat"],["ตำรวจ","警察","tam-rùat"]],"緊急先打 191，再講這句請旁人幫忙。"],
+["我的錢包不見了。","grà-pǎo ngoen hǎai","กระเป๋าเงินหายครับ","กระเป๋าเงินหายค่ะ",[["กระเป๋าเงิน","錢包","grà-pǎo ngoen"],["หาย","不見","hǎai"]],"先講不見了什麼，警察會接著問時間地點。"],
+["我的護照被偷了。","pháat-sà-pàwt thùuk khà-mooi","พาสปอร์ตถูกขโมยครับ","พาสปอร์ตถูกขโมยค่ะ",[["ขโมย","偷／小偷","khà-mooi"],["ถูก","被","thùuk"]],"護照被偷先報案拿證明，再聯絡台灣駐泰辦事處補辦。"],
+["我要報案。","tâwng-kaan jâeng khwaam","ต้องการแจ้งความครับ","ต้องการแจ้งความค่ะ",[["แจ้งความ","報案","jâeng khwaam"]],"แจ้งความ 是正式報案用語，進警局第一句。"],
+["警察局在哪裡？","sà-thǎa-nii tam-rùat yùu thîi nǎi","สถานีตำรวจอยู่ที่ไหนครับ","สถานีตำรวจอยู่ที่ไหนคะ",[["สถานีตำรวจ","警察局","sà-thǎa-nii tam-rùat"]],"問路時講完整名稱，對方比較好指方向。"],
+["發生車禍了。","gòet ù-bàt-tì-hèet thaang rót","เกิดอุบัติเหตุทางรถครับ","เกิดอุบัติเหตุทางรถค่ะ",[["อุบัติเหตุ","事故","ù-bàt-tì-hèet"],["เกิด","發生","gòet"]],"先講發生車禍，再補地點和有沒有人受傷。"],
+["有人受傷了。","mii khon bàat-jèp","มีคนบาดเจ็บครับ","มีคนบาดเจ็บค่ะ",[["บาดเจ็บ","受傷","bàat-jèp"]],"有人受傷先叫救護車 1669，再報警 191。"],
+["我是台灣人。","pen khon tai-wǎn","เป็นคนไต้หวันครับ","เป็นคนไต้หวันค่ะ",[["คนไต้หวัน","台灣人","khon tai-wǎn"]],"先表明身分，對方可能找會中文的人協助。"],
+["我不太會說泰語。","phûut thai dâi nít-diao","พูดไทยได้นิดเดียวครับ","พูดไทยได้นิดเดียวค่ะ",[["นิดเดียว","一點點","nít-diao"]],"講這句對方會放慢速度、用簡單的字。"],
+["有會說中文的警察嗎？","mii tam-rùat thîi phûut jiin mǎi","มีตำรวจที่พูดจีนไหมครับ","มีตำรวจที่พูดจีนไหมคะ",[["ตำรวจ","警察","tam-rùat"],["จีน","中文","jiin"]],"觀光區警局常有中文協助，先問一句。"],
+["我的手機被搶了。","thoo-rá-sàp thùuk chíng","โทรศัพท์ถูกชิงครับ","โทรศัพท์ถูกชิงค่ะ",[["ชิง","搶","chíng"],["โทรศัพท์","手機","thoo-rá-sàp"]],"被搶先記時間地點，報案時講得越具體越好。"],
+["請幫我做筆錄。","chûai long ban-thúek prà-jam wan hâi nòi","ช่วยลงบันทึกประจำวันให้หน่อยครับ","ช่วยลงบันทึกประจำวันให้หน่อยค่ะ",[["บันทึกประจำวัน","筆錄／報案紀錄","ban-thúek prà-jam wan"]],"ลงบันทึกประจำวัน 是報案紀錄，保險、補證件都要這份文件。"],
+["我需要報案證明。","tâwng-kaan èek-gà-sǎan jâeng khwaam","ต้องการเอกสารแจ้งความครับ","ต้องการเอกสารแจ้งความค่ะ",[["เอกสาร","文件","èek-gà-sǎan"],["แจ้งความ","報案","jâeng khwaam"]],"離開警局前確認文件拿到手，補辦護照、保險理賠都要用。"],
+["對方闖紅燈。","khûu-gà-ra-nii fàa fai-daeng","คู่กรณีฝ่าไฟแดงครับ","คู่กรณีฝ่าไฟแดงค่ะ",[["ฝ่าไฟแดง","闖紅燈","fàa fai-daeng"],["คู่กรณี","對方（事故）","khûu-gà-ra-nii"]],"คู่กรณี 是事故對方的正式說法，做筆錄時常用。"],
+["我有車險。","mii prà-kan rót","มีประกันรถครับ","มีประกันรถค่ะ",[["ประกันรถ","車險","prà-kan rót"]],"車禍先打保險公司電話，他們會派人到場處理。"],
+["有人一直跟著我。","mii khon taam maa tà-làwt","มีคนตามมาตลอดครับ","มีคนตามมาตลอดค่ะ",[["ตาม","跟","taam"],["ตลอด","一直","tà-làwt"]],"往人多的地方走，進便利商店請店員幫忙報警。"],
+["我被詐騙了。","thùuk lòk","ถูกหลอกครับ","ถูกหลอกค่ะ",[["หลอก","騙","lòk"]],"保留轉帳紀錄和對話截圖，報案時一起給警察。"],
+["請聯絡我的家人。","chûai tìt-tàw khrâwp-khrua hâi nòi","ช่วยติดต่อครอบครัวให้หน่อยครับ","ช่วยติดต่อครอบครัวให้หน่อยค่ะ",[["ติดต่อ","聯絡","tìt-tàw"],["ครอบครัว","家人","khrâwp-khrua"]],"把家人電話存在手機緊急聯絡人，必要時出示。"],
+["我需要翻譯。","tâwng-kaan lâam","ต้องการล่ามครับ","ต้องการล่ามค่ะ",[["ล่าม","口譯／翻譯","lâam"]],"做筆錄前先要求翻譯，內容確認無誤再簽名。"],
+["我看不懂這份文件。","àan èek-gà-sǎan níi mâi khâo-jai","อ่านเอกสารนี้ไม่เข้าใจครับ","อ่านเอกสารนี้ไม่เข้าใจค่ะ",[["เข้าใจ","懂／理解","khâo-jai"],["เอกสาร","文件","èek-gà-sǎan"]],"看不懂的文件不要簽，請對方逐項說明或找翻譯。"]],
+repair:[
+["冷氣不冷了。","ae mâi yen","แอร์ไม่เย็นครับ","แอร์ไม่เย็นค่ะ",[["แอร์","冷氣","ae"],["เย็น","冷","yen"]],"叫修時先講症狀，師傅會帶對工具和零件。"],
+["冷氣漏水。","ae nám yòt","แอร์น้ำหยดครับ","แอร์น้ำหยดค่ะ",[["หยด","滴","yòt"]],"先關冷氣、接水盆，再叫修，避免泡壞地板。"],
+["水管漏水了。","thàw nám rûa","ท่อน้ำรั่วครับ","ท่อน้ำรั่วค่ะ",[["ท่อน้ำ","水管","thàw nám"],["รั่ว","漏","rûa"]],"先關總水閥，再拍照傳給師傅看位置。"],
+["馬桶堵住了。","chák-khrook tan","ชักโครกตันครับ","ชักโครกตันค่ะ",[["ชักโครก","馬桶","chák-khrook"],["ตัน","堵住","tan"]],"ตัน 是堵住，排水孔堵住也用這個字。"],
+["停電了。","fai dàp","ไฟดับครับ","ไฟดับค่ะ",[["ไฟดับ","停電","fai dàp"]],"先看整棟還是只有自己家，整棟停電找管理室。"],
+["熱水器沒有熱水。","khrûeang tham nám-ùn mâi mii nám-ùn","เครื่องทำน้ำอุ่นไม่มีน้ำอุ่นครับ","เครื่องทำน้ำอุ่นไม่มีน้ำอุ่นค่ะ",[["เครื่องทำน้ำอุ่น","熱水器","khrûeang tham nám-ùn"],["น้ำอุ่น","熱水","nám-ùn"]],"先檢查電源和水壓，再決定要不要叫修。"],
+["門鎖壞了。","glawn prà-tuu sǐa","กลอนประตูเสียครับ","กลอนประตูเสียค่ะ",[["กลอน","門鎖／門閂","glawn"],["ประตู","門","prà-tuu"]],"門鎖問題優先處理，安全不能等。"],
+["我把鑰匙忘在房間裡了。","luem gun-jae wái nai hông","ลืมกุญแจไว้ในห้องครับ","ลืมกุญแจไว้ในห้องค่ะ",[["กุญแจ","鑰匙","gun-jae"],["ลืม","忘記","luem"]],"先找管理室或房東，通常有備用鑰匙。"],
+["網路斷了。","in-thoe-nét lùt","อินเทอร์เน็ตหลุดครับ","อินเทอร์เน็ตหลุดค่ะ",[["หลุด","斷線","lùt"]],"先重開路由器，還不行再打客服報修。"],
+["請派師傅來修理。","chûai sòng châng maa sâwm hâi nòi","ช่วยส่งช่างมาซ่อมให้หน่อยครับ","ช่วยส่งช่างมาซ่อมให้หน่อยค่ะ",[["ช่าง","師傅","châng"],["ซ่อม","修理","sâwm"]],"ช่าง 是師傅總稱，ช่างแอร์ 冷氣師傅、ช่างไฟ 水電師傅。"],
+["什麼時候可以來？","maa dâi mûea-rài","มาได้เมื่อไหร่ครับ","มาได้เมื่อไหร่คะ",[["เมื่อไหร่","什麼時候","mûea-rài"]],"約時間先問對方何時能到，再配合你的行程。"],
+["修理費多少錢？","khâa sâwm thâo-rài","ค่าซ่อมเท่าไหร่ครับ","ค่าซ่อมเท่าไหร่คะ",[["ค่าซ่อม","修理費","khâa sâwm"]],"先問價再修，避免修完才發現天價。"],
+["請先報價再修理。","gà-rú-naa prà-moen raa-khaa kòn sâwm","กรุณาประเมินราคาก่อนซ่อมครับ","กรุณาประเมินราคาก่อนซ่อมค่ะ",[["ประเมินราคา","報價／估價","prà-moen raa-khaa"],["ก่อน","先","kòn"]],"報價確認後再動工，是叫修的基本原則。"],
+["零件要另外付錢嗎？","à-lài tâwng jàai phôem mǎi","อะไหล่ต้องจ่ายเพิ่มไหมครับ","อะไหล่ต้องจ่ายเพิ่มไหมคะ",[["อะไหล่","零件","à-lài"],["เพิ่ม","另外加","phôem"]],"工錢和零件費分開問清楚，總額才不會爆。"],
+["有保固嗎？","mii prà-kan ngaan sâwm mǎi","มีประกันงานซ่อมไหมครับ","มีประกันงานซ่อมไหมคะ",[["ประกัน","保固／保險","prà-kan"]],"修完問保固多久，同樣問題再發生不用再付錢。"],
+["我在家等你。","yùu bâan raw","อยู่บ้านรอครับ","อยู่บ้านรอค่ะ",[["บ้าน","家","bâan"],["รอ","等","raw"]],"約好時間在家等，師傅到前通常會先打電話。"],
+["這裡是地址。","nîi khue thîi-yùu","นี่คือที่อยู่ครับ","นี่คือที่อยู่ค่ะ",[["ที่อยู่","地址","thîi-yùu"]],"把泰文地址用訊息傳給師傅，比口頭唸準確。"],
+["到了請打電話給我。","thǔeng láew thoo maa nòi","ถึงแล้วโทรมาหน่อยครับ","ถึงแล้วโทรมาหน่อยค่ะ",[["โทร","打電話","thoo"],["ถึง","到","thǔeng"]],"大樓門禁嚴格時，師傅到樓下打給你最方便。"],
+["還是有問題。","yang mii pan-hǎa yùu","ยังมีปัญหาอยู่ครับ","ยังมีปัญหาอยู่ค่ะ",[["ปัญหา","問題","pan-hǎa"],["ยัง","還","yang"]],"當場測試給師傅看，問題沒解決不要急著付錢。"],
+["請給我修理費收據。","khǎw bai-sèt khâa sâwm","ขอใบเสร็จค่าซ่อมครับ","ขอใบเสร็จค่าซ่อมค่ะ",[["ใบเสร็จ","收據","bai-sèt"]],"租屋修繕留收據，之後跟房東請款才有依據。"]]
+};
+/* 每場景精簡為 20 句（共 160 句）；編號沿用原 30 句版的原始編號，
+   已收藏／已複習的進度不會錯位到別的句子。 */
+var RAW_IDS={
+ work:[1,2,3,4,5,6,7,8,9,10,12,13,15,17,18,19,24,25,26,27],
+ food:[1,2,3,5,6,7,8,9,10,11,13,14,15,16,17,19,20,24,27,29],
+ ride:[1,2,3,4,5,6,7,8,9,10,13,14,15,18,19,20,21,23,25,28],
+ phone:[1,2,3,4,5,6,8,9,10,11,12,13,14,16,17,18,19,23,26,27],
+ bank:[1,2,3,4,5,6,7,8,9,10,11,12,13,16,18,21,23,24,25,26],
+ hospital:[1,2,3,4,5,6,8,9,10,11,13,16,17,19,20,21,23,24,25,26],
+ police:[1,2,3,4,5,6,7,8,9,10,13,15,16,17,18,22,23,25,27,28],
+ repair:[1,2,3,4,5,7,10,11,12,13,14,16,17,18,19,21,22,23,27,29]
+};
+var SENTENCES=[];
+SCENARIOS.forEach(function(sc){RAW[sc.id].forEach(function(r,i){
+  SENTENCES.push({id:sc.id+"-"+RAW_IDS[sc.id][i],scenarioId:sc.id,chinese:r[0],phonetic:r[1],
+    thaiMale:r[2],thaiFemale:r[3],keywords:r[4].map(function(k){return{thai:k[0],zh:k[1],phonetic:k[2]}}),
+    usageNote:r[5]});
+});});
+function byId(id){return SENTENCES.filter(function(s){return s.id===id})[0]}
+function scenTitle(id){return SCENARIOS.filter(function(s){return s.id===id})[0].title}
+
+/* ================= 狀態層（分享版：僅頁面記憶體） =================
+   分享版進度只存在目前頁面，重新整理即歸零；需要保留時用 JSON 匯出／匯入。 */
+var state={gender:"male",script:"phon",favs:{},srs:{},reviewed:0,pron:{},
+  earScenes:SCENARIOS.map(function(sc){return sc.id}),earMode:"all",earGap:2};
+var ProgressState={
+  snapshot:function(){return{gender:state.gender,script:state.script,
+    favs:state.favs,srs:state.srs,reviewed:state.reviewed,pron:state.pron,
+    earScenes:state.earScenes,earMode:state.earMode,earGap:state.earGap}},
+  apply:function(d){
+    if(!d||typeof d!=="object")throw new Error("格式不正確");
+    if(d.gender==="male"||d.gender==="female")state.gender=d.gender;
+    if(d.script==="phon"||d.script==="both"||d.script==="thai")state.script=d.script;
+    state.favs=(d.favs&&typeof d.favs==="object")?d.favs:{};
+    state.srs=(d.srs&&typeof d.srs==="object")?d.srs:{};
+    state.reviewed=(typeof d.reviewed==="number"&&d.reviewed>=0)?d.reviewed:0;
+    state.pron=(d.pron&&typeof d.pron==="object")?d.pron:{};
+    /* 句庫精簡後，清掉已移除句子的收藏／複習／跟讀紀錄，避免數字對不上 */
+    var validIds={};SENTENCES.forEach(function(s){validIds[s.id]=1});
+    [state.favs,state.srs,state.pron].forEach(function(o){
+      Object.keys(o).forEach(function(id){if(!validIds[id])delete o[id]});});
+    if(Array.isArray(d.earScenes)){var saved=d.earScenes.slice();
+      /* 舊版存檔選了全部五個場景時，新場景一併加入播放清單 */
+      if(["work","food","ride","phone","bank"].every(function(id){return saved.indexOf(id)>=0}))
+        ["hospital","police","repair"].forEach(function(id){if(saved.indexOf(id)<0)saved.push(id)});
+      state.earScenes=SCENARIOS.map(function(sc){return sc.id})
+        .filter(function(id){return saved.indexOf(id)>=0});}
+    if(d.earMode==="all"||d.earMode==="fav"||d.earMode==="due")state.earMode=d.earMode;
+    if(typeof d.earGap==="number"&&d.earGap>=0&&d.earGap<=6)state.earGap=Math.round(d.earGap);},
+  save:function(){/* 分享版：進度僅存頁面記憶體 */},
+  load:function(){/* 分享版：開啟時從零開始 */},
+  exportData:function(){return JSON.stringify(this.snapshot(),null,2)},
+  importData:function(json){this.apply(JSON.parse(json));this.save();}
+};
+ProgressState.load();
+
+/* ================= TTS Service（Web Speech th-TH，可替換雲端 TTS） ================= */
+/* 中文朗讀修正：裝置 TTS 會把多音字念錯聲調（例如「少糖、少冰、少辣」的少
+   是三聲 shǎo，常被念成四聲 shào）。畫面文字不變，只把送進 TTS 的中文
+   換成聲調不會被誤判的說法：「減少」固定念 jiǎn-shǎo，「重新設定」固定
+   念 chóng，「扣好安全帶」避開繫 jì／xì 的誤讀。 */
+var ZH_TTS_FIXES=[
+  ["少辣一點點","辣減少一點點"],
+  ["少糖","糖減少一點"],["少冰","冰減少一點"],["少辣","辣減少一點"],
+  ["少鹽","鹽減少一點"],["少油","油減少一點"],
+  ["重設","重新設定"],["繫安全帶","扣好安全帶"]
+];
+function zhTtsText(text){
+  var t=String(text);
+  ZH_TTS_FIXES.forEach(function(p){t=t.split(p[0]).join(p[1])});
+  return t;
+}
+var TTS={
+  voice:null,zhVoice:null,
+  init:function(){
+    if(!("speechSynthesis" in window))return;
+    var pick=function(){var vs=speechSynthesis.getVoices();
+      TTS.voice=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("th")===0})[0]||null;
+      var zh=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("zh")===0});
+      TTS.zhVoice=zh.filter(function(v){var l=v.lang.toLowerCase();
+        return l==="zh-tw"||l.indexOf("hant")>=0})[0]||zh[0]||null;
+      document.getElementById("voiceNote").textContent=TTS.voice?("語音："+TTS.voice.name):"語音：未偵測到泰語語音包";};
+    pick();speechSynthesis.onvoiceschanged=pick;
+  },
+  speak:function(text,lang,rate,onend){
+    if(!("speechSynthesis" in window)){if(onend)onend();return}
+    lang=lang||"th-TH";
+    if(lang.indexOf("zh")===0)text=zhTtsText(text);
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang=lang;u.rate=rate||1;u.volume=1;
+    if(lang==="th-TH"&&TTS.voice)u.voice=TTS.voice;
+    if(lang.indexOf("zh")===0&&TTS.zhVoice)u.voice=TTS.zhVoice;
+    if(onend){u.onend=onend;u.onerror=onend}
+    speechSynthesis.speak(u);
+  },
+  stop:function(){if("speechSynthesis" in window)speechSynthesis.cancel()}
+};
+function thaiOf(s){return state.gender==="male"?s.thaiMale:s.thaiFemale}
+function phonOf(s){
+  var q=/ไหม|เท่าไหร่|ที่ไหน/.test(thaiOf(s));
+  var tail=state.gender==="male"?" khráp":(q?" khá":" khâ");
+  return s.phonetic+tail;
+}
+function speakSentence(s,rate){TTS.stop();TTS.speak(thaiOf(s),"th-TH",rate||1)}
+
+/* ================= 導覽 ================= */
+var currentView="home";
+function go(view,anchor){
+  currentView=view;
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+view)});
+  document.querySelectorAll(".bottomnav button").forEach(function(b){
+    if(b.dataset.go===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(view!=="review")stopEar();
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(anchor)setTimeout(function(){var el=document.getElementById(anchor);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},80);
+}
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click",function(){go(b.dataset.go,b.dataset.anchor)})});
+
+/* ================= 全域控制 ================= */
+function syncControls(){
+  document.getElementById("gMale").setAttribute("aria-pressed",state.gender==="male");
+  document.getElementById("gFemale").setAttribute("aria-pressed",state.gender==="female");
+  document.querySelectorAll("[data-script]").forEach(function(x){
+    x.setAttribute("aria-pressed",x.dataset.script===state.script)});}
+function setGender(g){state.gender=g;ProgressState.save();syncControls();renderAll();}
+document.getElementById("gMale").addEventListener("click",function(){setGender("male")});
+document.getElementById("gFemale").addEventListener("click",function(){setGender("female")});
+document.querySelectorAll("[data-script]").forEach(function(b){
+  b.addEventListener("click",function(){state.script=b.dataset.script;
+    ProgressState.save();syncControls();renderAll();})});
+
+/* ================= 句卡渲染 ================= */
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sentenceCard(s,opts){
+  opts=opts||{};
+  var showThai=state.script!=="phon",showPhon=state.script!=="thai";
+  var fav=!!state.favs[s.id];
+  var html='<article class="card sent">';
+  if(opts.tag)html+='<span class="tag">'+esc(scenTitle(s.scenarioId))+'</span>';
+  html+='<p class="zh">'+esc(s.chinese)+'</p>';
+  if(showThai)html+='<p class="th thai">'+esc(thaiOf(s))+'</p>';
+  if(showPhon)html+='<p class="phon">'+esc(phonOf(s))+'</p>';
+  html+='<div class="sent-actions">'
+    +'<button class="play" data-act="play" data-id="'+s.id+'">▶ 1.0x</button>'
+    +'<button class="play slow" data-act="slow" data-id="'+s.id+'">▶ 0.75x</button>'
+    +'<button class="fav" data-act="fav" data-id="'+s.id+'" aria-pressed="'+fav+'" aria-label="收藏這句">'+(fav?"★":"☆")+'</button>'
+    +'<button class="play pron" data-act="pron" data-id="'+s.id+'">🎤 跟讀比對</button>';
+  if(opts.big)html+='<button class="btn small" data-act="big" data-id="'+s.id+'">放大給對方看</button>';
+  html+='</div>';
+  var pr=state.pron[s.id];
+  if(pr)html+='<p class="pron-badge">🎤 跟讀最佳 '+pr.best+' 分・已練 '+pr.attempts+' 次</p>';
+  html+='<div class="kws">';
+  s.keywords.forEach(function(k){
+    html+='<button class="kw" data-act="kw" data-thai="'+esc(k.thai)+'" title="點按聽發音">'
+      +'<span class="thai">'+esc(k.thai)+'</span> '+esc(k.zh)+' · '+esc(k.phonetic)+'</button>';});
+  html+='</div><p class="note">'+esc(s.usageNote)+'</p></article>';
+  return html;
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;
+  var act=b.dataset.act;
+  if(act==="kw"){TTS.stop();TTS.speak(b.dataset.thai,"th-TH",0.85);return}
+  var s=byId(b.dataset.id);if(!s)return;
+  if(act==="play")speakSentence(s,1);
+  else if(act==="slow")speakSentence(s,0.75);
+  else if(act==="fav"){state.favs[s.id]=!state.favs[s.id];if(!state.favs[s.id])delete state.favs[s.id];ProgressState.save();renderAll()}
+  else if(act==="big")openBig(s);
+  else if(act==="pron")openPron(s);
+});
+
+/* 首頁 */
+function srsOf(id){return state.srs[id]||null}
+function dueCount(){var now=Date.now();
+  return SENTENCES.filter(function(s){var r=srsOf(s.id);return r&&r.dueAt<=now}).length}
+function masteredCount(){return SENTENCES.filter(function(s){
+  var r=srsOf(s.id);return r&&r.familiarity==="mastered"}).length}
+function renderHome(){
+  var favN=Object.keys(state.favs).length;
+  document.getElementById("homeStats").innerHTML=
+    '<button type="button" class="stat stat-link" data-stat="mastered" aria-label="已熟練句子 '+masteredCount()+' 句，點按查看已熟練句卡"><b>'+masteredCount()+' / '+SENTENCES.length+'</b><span>已熟練句子</span><span class="go">查看句卡 ›</span></button>'
+    +'<button type="button" class="stat stat-link" data-stat="due" aria-label="今天待複習 '+dueCount()+' 句，點按開始每日複習"><b>'+dueCount()+'</b><span>今天待複習</span><span class="go">開始複習 ›</span></button>'
+    +'<button type="button" class="stat stat-link" data-stat="fav" aria-label="收藏句子 '+favN+' 句，點按練習收藏句"><b>'+favN+'</b><span>收藏句子</span><span class="go">練習收藏 ›</span></button>'
+    +'<button type="button" class="stat stat-link" data-stat="reviewed" aria-label="累計複習次數 '+state.reviewed+' 次，點按查看學習統計"><b>'+state.reviewed+'</b><span>累計複習次數</span><span class="go">查看統計 ›</span></button>';
+  document.querySelectorAll("[data-stat]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.dataset.stat;
+      if(k==="fav"||k==="mastered"){curScenario=k;renderScenarios();go("scenarios")}
+      else if(k==="due")go("review");
+      else go("review","progressTool");
+    })});
+  document.getElementById("scenarioGrid").innerHTML=SCENARIOS.map(function(sc){
+    var list=SENTENCES.filter(function(s){return s.scenarioId===sc.id});
+    var done=list.filter(function(s){var r=srsOf(s.id);return r&&r.familiarity==="mastered"}).length;
+    var pct=Math.round(done/list.length*100);
+    return '<button class="card scen-card" data-scen="'+sc.id+'">'
+      +'<span class="icon" aria-hidden="true">'+sc.icon+'</span><h3>'+esc(sc.title)+'</h3><p>'+esc(sc.desc)+'</p>'
+      +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="bar-lbl">熟練 '+done+' / '+list.length+' 句（'+pct+'%）</div></button>';
+  }).join("");
+  document.querySelectorAll("[data-scen]").forEach(function(b){
+    b.addEventListener("click",function(){curScenario=b.dataset.scen;renderScenarios();go("scenarios")})});
+}
+/* 場景頁 */
+var curScenario="work";
+function renderScenarios(){
+  var favN=Object.keys(state.favs).length;
+  var special='<button class="chip" data-chip="fav" aria-pressed="'+(curScenario==="fav")+'">★ 我的收藏（'+favN+'）</button>'
+    +'<button class="chip" data-chip="mastered" aria-pressed="'+(curScenario==="mastered")+'">✓ 已熟練（'+masteredCount()+'）</button>';
+  document.getElementById("scenarioChips").innerHTML=special+SCENARIOS.map(function(sc){
+    return '<button class="chip" data-chip="'+sc.id+'" aria-pressed="'+(sc.id===curScenario)+'">'
+      +sc.icon+' '+esc(sc.title.split("與")[0])+'</button>'}).join("");
+  document.querySelectorAll("[data-chip]").forEach(function(b){
+    b.addEventListener("click",function(){curScenario=b.dataset.chip;renderScenarios()})});
+  var list;
+  if(curScenario==="fav")list=SENTENCES.filter(function(s){return state.favs[s.id]});
+  else if(curScenario==="mastered")list=SENTENCES.filter(function(s){
+    var r=srsOf(s.id);return r&&r.familiarity==="mastered"});
+  else list=SENTENCES.filter(function(s){return s.scenarioId===curScenario});
+  var grid=document.getElementById("sentenceGrid");
+  if(!list.length){
+    var isFav=curScenario==="fav";
+    grid.innerHTML='<div class="card"><h3 style="margin:0 0 6px">'
+      +(isFav?"還沒有收藏句子":"還沒有已熟練句子")+'</h3>'
+      +'<p style="color:var(--muted);line-height:1.65;margin:0 0 12px">'
+      +(isFav?"在句卡按 ☆ 收藏想練的句子，之後點首頁「收藏句子」卡片就能直接回來練習。"
+             :"在每日複習把句子評為「熟練」後，會出現在這裡，方便隨時回來複習。")
+      +'</p><button class="btn primary small" id="emptyGo">'
+      +(isFav?"去句卡挑句子":"去每日複習")+'</button></div>';
+    document.getElementById("emptyGo").addEventListener("click",function(){
+      if(isFav){curScenario="work";renderScenarios()}else go("review")});
+    return;
+  }
+  grid.innerHTML=list.map(function(s){
+    return sentenceCard(s,{tag:curScenario==="fav"||curScenario==="mastered"})}).join("");
+}
+/* SOS */
+var SOS_QUICK=["hospital-24","police-1","food-2","ride-5","phone-9"];
+function renderSos(){
+  document.getElementById("sosQuick").innerHTML=SOS_QUICK.map(function(id){
+    var s=byId(id);return '<button class="chip" data-act="big" data-id="'+id+'">'+esc(s.chinese)+'</button>'}).join("");
+  var q=(document.getElementById("sosSearch").value||"").trim().toLowerCase();
+  var list=SENTENCES.filter(function(s){
+    if(!q)return true;
+    var hay=(s.chinese+" "+s.thaiMale+" "+s.thaiFemale+" "+s.phonetic+" "
+      +s.keywords.map(function(k){return k.thai+k.zh}).join(" ")).toLowerCase();
+    return hay.indexOf(q)>=0;});
+  document.getElementById("sosGrid").innerHTML=list.map(function(s){
+    return sentenceCard(s,{tag:true,big:true})}).join("");
+  document.getElementById("sosEmpty").classList.toggle("hidden",list.length>0);
+}
+document.getElementById("sosSearch").addEventListener("input",renderSos);
+/* 大字卡 */
+var bigSentence=null;
+function openBig(s){bigSentence=s;
+  document.getElementById("bigTag").textContent=scenTitle(s.scenarioId);
+  document.getElementById("bigThai").textContent=thaiOf(s);
+  document.getElementById("bigPhon").textContent=phonOf(s);
+  document.getElementById("bigZh").textContent=s.chinese;
+  document.getElementById("bigCard").classList.add("open");}
+function closeBig(){TTS.stop();document.getElementById("bigCard").classList.remove("open")}
+document.getElementById("bigClose").addEventListener("click",closeBig);
+document.getElementById("bigPlay").addEventListener("click",function(){
+  if(bigSentence)speakSentence(bigSentence,0.95)});
+document.getElementById("bigPlaySlow").addEventListener("click",function(){
+  if(bigSentence)speakSentence(bigSentence,0.75)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeBig();closePron()}});
+
+/* ================= Phase 2：數字與金額聽力 ================= */
+var DIGITS=[["ศูนย์","sǔun"],["หนึ่ง","nùeng"],["สอง","sǎwng"],["สาม","sǎam"],["สี่","sìi"],
+ ["ห้า","hâa"],["หก","hòk"],["เจ็ด","jèt"],["แปด","pàet"],["เก้า","kâo"]];
+var THAI_NUM="๐๑๒๓๔๕๖๗๘๙";
+function toThaiNum(str){return String(str).split("").map(function(c){
+  return /\d/.test(c)?THAI_NUM[+c]:c}).join("")}
+function thaiWords(n){ /* 0–9999 → {thai, phon} */
+  if(n===0)return{thai:"ศูนย์",phon:"sǔun"};
+  var units=[["",""],["สิบ","sìp"],["ร้อย","rói"],["พัน","phan"]];
+  var digits=String(n).split("").map(Number),len=digits.length,thai="",phon="";
+  digits.forEach(function(d,i){
+    var pos=len-1-i;if(d===0)return;
+    if(pos===1){ /* 十位 */
+      if(d===1){thai+="สิบ";phon+="sìp "}
+      else if(d===2){thai+="ยี่สิบ";phon+="yîi sìp "}
+      else{thai+=DIGITS[d][0]+"สิบ";phon+=DIGITS[d][1]+" sìp "}
+    }else if(pos===0&&d===1&&len>1){thai+="เอ็ด";phon+="èt "}
+    else{thai+=DIGITS[d][0]+units[pos][0];phon+=DIGITS[d][1]+(units[pos][1]?" "+units[pos][1]:"")+" "}
+  });
+  return{thai:thai,phon:phon.trim()};
+}
+var numMode="money",numQ=null,numScore={ok:0,total:0};
+function newNumQuestion(){
+  var answer,thai,phon,hint,display;
+  if(numMode==="money"){
+    var n=20+Math.floor(Math.random()*4981);
+    var w=thaiWords(n);
+    answer=String(n);thai=w.thai+"บาท";phon=w.phon+" bàat";
+    display=n.toLocaleString()+" 銖";hint="聽到的金額是多少泰銖？直接輸入數字（例如 350）。";
+  }else if(numMode==="time"){
+    var h=1+Math.floor(Math.random()*12);
+    var mins=[0,15,30,45],m=mins[Math.floor(Math.random()*mins.length)];
+    var hw=thaiWords(h);
+    thai=hw.thai+"โมง"+(m===0?"":m===30?"ครึ่ง":thaiWords(m).thai+"นาที");
+    phon=hw.phon+" moong"+(m===0?"":m===30?" khrûeng":" "+thaiWords(m).phon+" naa-thii");
+    answer=h+":"+(m===0?"00":m);display=answer;hint="聽到的時間是幾點幾分？輸入如 9:30（12 小時制）。";
+  }else{
+    var ds="08";for(var i=0;i<8;i++)ds+=Math.floor(Math.random()*10);
+    var groups=[ds.slice(0,3),ds.slice(3,6),ds.slice(6)];
+    thai=groups.map(function(g){return g.split("").map(function(c){return DIGITS[+c][0]}).join(" ")}).join(", ");
+    phon=groups.map(function(g){return g.split("").map(function(c){return DIGITS[+c][1]}).join(" ")}).join(" – ");
+    answer=ds;display=groups.join("-");hint="電話號碼分三段唸（3-3-4），輸入完整 10 位數字。";
+  }
+  numQ={answer:answer,thai:thai,phon:phon,display:display,done:false};
+  document.getElementById("numHint").textContent=hint;
+  document.getElementById("numAnswer").value="";
+  document.getElementById("numFeedback").className="feedback";
+  renderNumChoices();renderNumScore();
+}
+function renderNumScore(){
+  document.getElementById("numScore").textContent=
+    numScore.total?("答對 "+numScore.ok+" / "+numScore.total):"";
+}
+function numChoicesList(){
+  var a=numQ.answer,set=[a];
+  while(set.length<4){
+    var v;
+    if(numMode==="money"){var d=[10,20,50,100,-10,-20,-50,-100][Math.floor(Math.random()*8)];
+      v=String(Math.max(20,+a+d));}
+    else if(numMode==="time"){var p=a.split(":");
+      v=(1+Math.floor(Math.random()*12))+":"+p[1];}
+    else{var arr=a.split("");var i=3+Math.floor(Math.random()*7);
+      arr[i]=String(Math.floor(Math.random()*10));v=arr.join("");}
+    if(set.indexOf(v)<0)set.push(v);
+  }
+  return set.sort(function(){return Math.random()-0.5});
+}
+function renderNumChoices(){
+  document.getElementById("numChoices").innerHTML=numChoicesList().map(function(v){
+    var label=numMode==="phone"?v.slice(0,3)+"-"+v.slice(3,6)+"-"+v.slice(6):v;
+    return '<button class="choice" data-numchoice="'+v+'">'+label+'</button>'}).join("");
+  document.querySelectorAll("[data-numchoice]").forEach(function(b){
+    b.addEventListener("click",function(){checkNum(b.dataset.numchoice,b)})});
+}
+function checkNum(given,btn){
+  if(!numQ||numQ.done)return;
+  var norm=function(x){return String(x).replace(/[\s,\-]/g,"").replace(/:0$/ ,":00")};
+  var ok=norm(given)===norm(numQ.answer);
+  numQ.done=true;numScore.total++;if(ok)numScore.ok++;
+  document.querySelectorAll("[data-numchoice]").forEach(function(b){
+    if(b.dataset.numchoice===numQ.answer)b.classList.add("correct");
+    else if(b===btn&&!ok)b.classList.add("wrong");});
+  var fb=document.getElementById("numFeedback");
+  fb.className="feedback show "+(ok?"ok":"no");
+  fb.innerHTML="<b>"+(ok?"答對了！":"不對，正確答案是 "+esc(numQ.display))+"</b><br>"
+    +"泰文：<span class='thai' style='font-size:1.2rem;font-weight:800'>"+esc(numQ.thai)+"</span><br>"
+    +"泰文數字：<span class='thai' style='font-size:1.2rem;font-weight:800'>"+esc(toThaiNum(numQ.display))+"</span>"
+    +"　阿拉伯數字：<b>"+esc(numQ.display)+"</b><br>拼音："+esc(numQ.phon);
+  renderNumScore();
+}
+document.querySelectorAll("#numModes .chip").forEach(function(b){
+  b.addEventListener("click",function(){numMode=b.dataset.mode;
+    document.querySelectorAll("#numModes .chip").forEach(function(x){
+      x.setAttribute("aria-pressed",x===b)});newNumQuestion();})});
+document.getElementById("numPlay").addEventListener("click",function(){
+  if(numQ){TTS.stop();TTS.speak(numQ.thai.replace(/,/g," "),"th-TH",1)}});
+document.getElementById("numPlaySlow").addEventListener("click",function(){
+  if(numQ){TTS.stop();TTS.speak(numQ.thai.replace(/,/g," "),"th-TH",0.75)}});
+document.getElementById("numNew").addEventListener("click",newNumQuestion);
+document.getElementById("numCheck").addEventListener("click",function(){
+  checkNum(document.getElementById("numAnswer").value,null)});
+document.getElementById("numAnswer").addEventListener("keydown",function(e){
+  if(e.key==="Enter")checkNum(e.target.value,null)});
+
+/* ================= Phase 2：五聲調 ================= */
+var TONES=[
+ {name:"中平調",thai:"ปา",phon:"paa",mean:"丟、投擲",curve:"M4 18 L56 18",desc:"平平的，中間高度不變"},
+ {name:"低調",thai:"ป่า",phon:"pàa",mean:"森林",curve:"M4 26 L56 30",desc:"低低的，輕輕往下"},
+ {name:"降調",thai:"ป้า",phon:"pâa",mean:"阿姨（大伯母）",curve:"M4 8 Q30 10 56 30",desc:"高起往下掉，像中文第四聲"},
+ {name:"高調",thai:"ป๊า",phon:"páa",mean:"爸爸（口語）",curve:"M4 16 Q30 4 56 8",desc:"高高的，尾巴微微上揚"},
+ {name:"升調",thai:"ป๋า",phon:"pǎa",mean:"乾爹（口語）",curve:"M4 28 Q30 26 56 8",desc:"低起往上爬，像中文第二聲"}];
+var toneQ=null,toneScore={ok:0,total:0};
+function renderTones(){
+  document.getElementById("toneGrid").innerHTML=TONES.map(function(t,i){
+    return '<button class="tone-card" data-tone="'+i+'" aria-label="聽'+t.name+'">'
+      +'<svg width="60" height="36" viewBox="0 0 60 36" aria-hidden="true">'
+      +'<path d="'+t.curve+'" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/></svg>'
+      +'<div class="th thai">'+t.thai+' <span style="font-size:.95rem">'+t.phon+'</span></div>'
+      +'<b>'+t.name+'</b><small>'+t.desc+'<br>意思：'+t.mean+'（點按聽）</small></button>'}).join("");
+  document.querySelectorAll("[data-tone]").forEach(function(b){
+    b.addEventListener("click",function(){TTS.stop();
+      TTS.speak(TONES[+b.dataset.tone].thai,"th-TH",0.8)})});
+  renderToneChoices();
+}
+function newToneQuestion(){toneQ=Math.floor(Math.random()*5);
+  document.getElementById("toneFeedback").className="feedback";
+  document.querySelectorAll("#toneChoices .choice").forEach(function(b){
+    b.classList.remove("correct","wrong")});}
+function renderToneChoices(){
+  document.getElementById("toneChoices").innerHTML=TONES.map(function(t,i){
+    return '<button class="choice" data-tonechoice="'+i+'">'+t.name+'</button>'}).join("");
+  document.querySelectorAll("[data-tonechoice]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(toneQ===null)newToneQuestion();
+      var pick=+b.dataset.tonechoice,ok=pick===toneQ;
+      toneScore.total++;if(ok)toneScore.ok++;
+      document.querySelectorAll("#toneChoices .choice").forEach(function(x){
+        if(+x.dataset.tonechoice===toneQ)x.classList.add("correct");
+        else if(x===b&&!ok)x.classList.add("wrong");});
+      var t=TONES[toneQ],fb=document.getElementById("toneFeedback");
+      fb.className="feedback show "+(ok?"ok":"no");
+      fb.innerHTML="<b>"+(ok?"答對了！":"是「"+t.name+"」")+"</b> "
+        +"<span class='thai' style='font-size:1.25rem;font-weight:800'>"+t.thai+"</span> "+t.phon
+        +"＝"+t.mean+"。"+t.desc+"。按播放再聽一次，或直接下一題。";
+      document.getElementById("toneScore").textContent="答對 "+toneScore.ok+" / "+toneScore.total;
+      toneQ=null; /* 下次播放出新題 */
+    })});
+}
+function playTone(rate){
+  if(toneQ===null)newToneQuestion();
+  TTS.stop();TTS.speak(TONES[toneQ].thai,"th-TH",rate);
+}
+document.getElementById("tonePlay").addEventListener("click",function(){playTone(1)});
+document.getElementById("tonePlaySlow").addEventListener("click",function(){playTone(0.75)});
+
+/* ================= Phase 2：SRS（簡化 SM-2） ================= */
+var reviewQueue=[],reviewIdx=0,reviewRevealed=false,reviewDone=0;
+function buildQueue(){
+  var now=Date.now();
+  var due=SENTENCES.filter(function(s){var r=srsOf(s.id);return r&&r.dueAt<=now});
+  var fresh=SENTENCES.filter(function(s){return !srsOf(s.id)});
+  var later=SENTENCES.filter(function(s){var r=srsOf(s.id);return r&&r.dueAt>now})
+    .sort(function(a,b){return srsOf(a.id).dueAt-srsOf(b.id).dueAt});
+  reviewQueue=due.concat(fresh).concat(later).slice(0,10);
+  reviewIdx=0;reviewRevealed=false;reviewDone=0;
+}
+function gradeSentence(id,quality){ /* quality: 2 陌生 / 3 有點印象 / 5 熟練 */
+  var r=srsOf(id)||{ef:2.5,intervalDays:0,reps:0,dueAt:0,familiarity:"new"};
+  r.ef=Math.max(1.3,r.ef+(0.1-(5-quality)*(0.08+(5-quality)*0.02)));
+  if(quality<3){r.reps=0;r.intervalDays=0.01;r.familiarity="new"}       /* 約 15 分鐘後 */
+  else if(quality===3){r.reps+=1;r.intervalDays=r.reps===1?1:Math.round(r.intervalDays*r.ef)||2;r.familiarity="fuzzy"}
+  else{r.reps+=1;r.intervalDays=r.reps===1?2:r.reps===2?6:Math.round(r.intervalDays*r.ef);r.familiarity="mastered"}
+  r.dueAt=Date.now()+r.intervalDays*86400000;
+  state.srs[id]=r;state.reviewed++;
+  ProgressState.save();
+  return r;
+}
+function fmtDue(ts){
+  var d=new Date(ts),now=new Date();
+  var sameDay=d.toDateString()===now.toDateString();
+  var tomorrow=new Date(now.getTime()+86400000).toDateString()===d.toDateString();
+  var hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  if(sameDay)return"今天 "+hm;if(tomorrow)return"明天 "+hm;
+  return (d.getMonth()+1)+"/"+d.getDate()+" "+hm;
+}
+function renderReview(){
+  document.getElementById("srsStats").innerHTML=
+    '<div class="stat"><b>'+dueCount()+'</b><span>到期待複習</span></div>'
+    +'<div class="stat"><b>'+SENTENCES.filter(function(s){return !srsOf(s.id)}).length+'</b><span>尚未學過</span></div>'
+    +'<div class="stat"><b>'+masteredCount()+'</b><span>已熟練</span></div>'
+    +'<div class="stat"><b>'+reviewDone+'</b><span>本輪已完成</span></div>';
+  var box=document.getElementById("reviewBox");
+  if(reviewIdx>=reviewQueue.length){
+    box.innerHTML='<p class="zh">本輪完成，做得好！</p>'
+      +'<p style="color:var(--muted);line-height:1.7">今天的 5 分鐘到了。明天到期句子會自動排進來，'
+      +'也可以現在再練一輪新的。</p>'
+      +'<button class="btn primary" id="reviewAgain">再來一輪</button>';
+    document.getElementById("reviewAgain").addEventListener("click",function(){
+      buildQueue();renderReview()});
+    return;
+  }
+  var s=reviewQueue[reviewIdx];
+  var r=srsOf(s.id);
+  var html='<span class="tag">'+esc(scenTitle(s.scenarioId))+'・第 '+(reviewIdx+1)+' / '+reviewQueue.length+' 句</span>'
+    +'<p class="zh">'+esc(s.chinese)+'</p>'
+    +'<p style="color:var(--muted)">先在心裡（或出聲）說出泰語，再翻開答案。</p>';
+  if(reviewRevealed){
+    html+='<p class="th thai" style="font-size:1.6rem;font-weight:800;margin:10px 0 2px">'+esc(thaiOf(s))+'</p>'
+      +'<p style="color:var(--teal-d);font-weight:800;margin:0 0 6px">'+esc(phonOf(s))+'</p>'
+      +'<p style="color:var(--muted);line-height:1.6">'+esc(s.usageNote)+'</p>'
+      +'<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
+      +'<button class="play" id="rvPlay">▶ 1.0x</button>'
+      +'<button class="play slow" id="rvSlow">▶ 0.75x</button>'
+      +'<button class="play pron" id="rvPron">🎤 跟讀比對</button></div>'
+      +'<div class="rate-row">'
+      +'<button class="rate r1" data-grade="2">陌生<small>15 分鐘後再來</small></button>'
+      +'<button class="rate r2" data-grade="3">有點印象<small>明天再複習</small></button>'
+      +'<button class="rate r3" data-grade="5">熟練<small>拉長間隔</small></button></div>';
+    if(r)html+='<p style="color:var(--muted);font-size:.82rem;margin-top:10px">上次排程：下次複習 '
+      +fmtDue(r.dueAt)+'（間隔 '+r.intervalDays+' 天，EF '+r.ef.toFixed(2)+'）</p>';
+  }else{
+    html+='<button class="btn primary" id="rvReveal" style="margin-top:10px">翻開答案</button>';
+  }
+  box.innerHTML=html;
+  var reveal=document.getElementById("rvReveal");
+  if(reveal)reveal.addEventListener("click",function(){reviewRevealed=true;renderReview()});
+  var p=document.getElementById("rvPlay"),sl=document.getElementById("rvSlow");
+  if(p)p.addEventListener("click",function(){speakSentence(s,1)});
+  if(sl)sl.addEventListener("click",function(){speakSentence(s,0.75)});
+  var rp=document.getElementById("rvPron");
+  if(rp)rp.addEventListener("click",function(){openPron(s)});
+  box.querySelectorAll("[data-grade]").forEach(function(b){
+    b.addEventListener("click",function(){
+      gradeSentence(s.id,+b.dataset.grade);
+      reviewIdx++;reviewDone++;reviewRevealed=false;
+      renderReview();renderHome();renderProgress();})});
+}
+function renderProgress(){
+  document.getElementById("scenarioProgress").innerHTML=SCENARIOS.map(function(sc){
+    var list=SENTENCES.filter(function(s){return s.scenarioId===sc.id});
+    var done=list.filter(function(s){var r=srsOf(s.id);return r&&r.familiarity==="mastered"}).length;
+    var seen=list.filter(function(s){return srsOf(s.id)}).length;
+    var pct=Math.round(done/list.length*100);
+    return '<div style="margin:10px 0"><b>'+sc.icon+' '+esc(sc.title)+'</b>'
+      +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="bar-lbl">熟練 '+done+' / '+list.length+'・已接觸 '+seen+' 句</div></div>';
+  }).join("");
+}
+/* 進度匯出 / 匯入 */
+document.getElementById("exportBtn").addEventListener("click",function(){
+  var blob=new Blob([ProgressState.exportData()],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="thai-survival-progress.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  document.getElementById("backupMsg").textContent="已匯出進度 JSON。";
+});
+document.getElementById("importFile").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  f.text().then(function(t){ProgressState.importData(t);
+    syncControls();buildQueue();renderAll();updateEarUI();
+    document.getElementById("backupMsg").textContent="進度已匯入還原。";
+  }).catch(function(){document.getElementById("backupMsg").textContent="匯入失敗：檔案格式不正確。";});
+});
+
+/* ================= Phase 2：磨耳朵連續播放（自選場景區塊，可多選） =================
+   earQueue／earIndex 記住這輪播放清單與目前句序，播放中或停止後都能用
+   「上一句／重聽這一句／下一句」跳句，不必等全部播完再重聽。 */
+var earToken=0,earPlaying=false,earQueue=[],earIndex=0;
+function earNavEnabled(on){
+  ["earPrev","earReplay","earNext"].forEach(function(id){
+    document.getElementById(id).disabled=!on});
+}
+function renderEarNow(status){
+  if(!earQueue.length)return;
+  var s=earQueue[earIndex],now=document.getElementById("earNow");
+  now.className="feedback show ok";
+  now.innerHTML="<b>"+status+"・第 "+(earIndex+1)+" / "+earQueue.length+" 句</b>・"
+    +esc(scenTitle(s.scenarioId))+"・"+esc(s.chinese)
+    +"<br><span class='thai' style='font-size:1.2rem;font-weight:800'>"+esc(thaiOf(s))+"</span>"
+    +"　"+esc(phonOf(s))
+    +(status==="已停止"
+      ?"<br>按「上一句／下一句／重聽這一句」會從該句繼續播放；按「開始播放」從第一句重來。":"");
+}
+function earBaseList(){
+  return SENTENCES.filter(function(s){return state.earScenes.indexOf(s.scenarioId)>=0});
+}
+function earList(){
+  var base=earBaseList(),now=Date.now();
+  if(state.earMode==="fav")return base.filter(function(s){return state.favs[s.id]});
+  if(state.earMode==="due")return base.filter(function(s){
+    var r=srsOf(s.id);return !r||r.dueAt<=now});
+  return base;
+}
+function earShortTitle(sc){return sc.title.split("與")[0]}
+function updateEarUI(){
+  var all=state.earScenes.length===SCENARIOS.length;
+  document.querySelectorAll("[data-ear-scene]").forEach(function(b){
+    var id=b.dataset.earScene;
+    b.setAttribute("aria-pressed",id==="all"?all:state.earScenes.indexOf(id)>=0)});
+  var base=earBaseList(),now=Date.now();
+  var favN=base.filter(function(s){return state.favs[s.id]}).length;
+  var dueN=base.filter(function(s){var r=srsOf(s.id);return !r||r.dueAt<=now}).length;
+  var labels={all:"全部句子（"+base.length+"）",fav:"★ 只播收藏（"+favN+"）",
+    due:"待複習（"+dueN+"）"};
+  document.querySelectorAll("[data-ear-mode]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.earMode===state.earMode);
+    b.textContent=labels[b.dataset.earMode]});
+  var gap=document.getElementById("earGap");
+  gap.value=state.earGap;
+  document.getElementById("earGapLbl").textContent=state.earGap;
+  var n=earList().length,count=document.getElementById("earCount");
+  if(!state.earScenes.length){
+    count.className="ear-count empty";
+    count.textContent="尚未選擇播放區塊 — 點上方場景（例如「🚗 搭車」）加入播放清單。";
+  }else if(!n){
+    count.className="ear-count empty";
+    count.textContent="將播放 0 句 — 所選區塊目前沒有符合的句子，換個播放範圍或多選幾個場景。";
+  }else{
+    count.className="ear-count";
+    var names=all?"全部八個場景":SCENARIOS.filter(function(sc){
+      return state.earScenes.indexOf(sc.id)>=0}).map(earShortTitle).join("、");
+    count.textContent="將播放 "+n+" 句（"+names
+      +(state.earMode==="fav"?"・只播收藏":state.earMode==="due"?"・待複習":"")+"）";
+  }
+}
+function earSelectionChanged(){
+  ProgressState.save();updateEarUI();
+  var hadQueue=earPlaying||earQueue.length>0;
+  if(earPlaying)stopEar();
+  earQueue=[];earIndex=0;earNavEnabled(false);
+  if(hadQueue){
+    var now=document.getElementById("earNow"),n=earList().length;
+    now.className="feedback show ok";
+    now.textContent=n?("已更換播放區塊，將播放 "+n+" 句，按「開始播放」重新開始。")
+      :"已更換播放區塊，目前沒有可播放的句子，請調整選擇。";}
+}
+(function initEarControls(){
+  var box=document.getElementById("earScenes");
+  box.innerHTML='<button type="button" class="chip" data-ear-scene="all" aria-pressed="false">全部場景（'+SENTENCES.length+' 句）</button>'
+    +SCENARIOS.map(function(sc){
+      var n=SENTENCES.filter(function(s){return s.scenarioId===sc.id}).length;
+      return '<button type="button" class="chip" data-ear-scene="'+sc.id+'" aria-pressed="false">'
+        +sc.icon+' '+esc(earShortTitle(sc))+'（'+n+' 句）</button>'}).join("");
+  box.querySelectorAll("[data-ear-scene]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.dataset.earScene;
+      if(id==="all")state.earScenes=SCENARIOS.map(function(sc){return sc.id});
+      else if(state.earScenes.indexOf(id)>=0)
+        state.earScenes=state.earScenes.filter(function(x){return x!==id});
+      else state.earScenes=SCENARIOS.map(function(sc){return sc.id})
+        .filter(function(x){return x===id||state.earScenes.indexOf(x)>=0});
+      earSelectionChanged();
+    })});
+  document.querySelectorAll("[data-ear-mode]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(state.earMode===b.dataset.earMode)return;
+      state.earMode=b.dataset.earMode;earSelectionChanged();})});
+  updateEarUI();
+})();
+function earWait(ms,token){return new Promise(function(res){
+  setTimeout(function(){res(token===earToken)},ms)})}
+function earSpeak(text,lang,rate,token){return new Promise(function(res){
+  if(token!==earToken)return res(false);
+  TTS.speak(text,lang,rate,function(){res(token===earToken)});
+  setTimeout(function(){res(token===earToken)},Math.max(4000,text.length*450/rate));
+})}
+function stopEar(){
+  if(!earPlaying)return;
+  earToken++;earPlaying=false;TTS.stop();
+  document.getElementById("earStart").disabled=false;
+  document.getElementById("earStop").disabled=true;
+  if(earQueue.length){earNavEnabled(true);renderEarNow("已停止")}
+  else document.getElementById("earNow").className="feedback";
+}
+/* 從指定句序開始（或跳到該句）播放；換 token 讓舊迴圈自行結束，
+   TTS.stop() 立刻中斷目前朗讀，不必等這一句播完。 */
+function earPlayFrom(index){
+  if(!earQueue.length)return;
+  earIndex=((index%earQueue.length)+earQueue.length)%earQueue.length;
+  earToken++;var token=earToken;earPlaying=true;
+  document.getElementById("earStart").disabled=true;
+  document.getElementById("earStop").disabled=false;
+  earNavEnabled(true);
+  renderEarNow("正在播放");
+  (async function(){
+    /* 跳句時先 cancel 再 speak，部分瀏覽器會吞掉緊接著的朗讀，留一小段間隔 */
+    if(!await earWait(60,token))return;
+    while(token===earToken){
+      var s=earQueue[earIndex],gap=+document.getElementById("earGap").value*1000;
+      renderEarNow("正在播放");
+      if(!await earSpeak(s.chinese,"zh-TW",1,token))break;
+      if(!await earWait(Math.max(600,gap),token))break;
+      if(!await earSpeak(thaiOf(s),"th-TH",0.75,token))break;
+      if(!await earWait(500,token))break;
+      if(!await earSpeak(thaiOf(s),"th-TH",1,token))break;
+      if(!await earWait(gap,token))break;
+      earIndex=(earIndex+1)%earQueue.length;
+    }
+  })();
+}
+function earJump(delta){
+  if(!earQueue.length)return;
+  TTS.stop();
+  earPlayFrom(earIndex+delta);
+}
+document.getElementById("earGap").addEventListener("input",function(e){
+  state.earGap=+e.target.value;ProgressState.save();
+  document.getElementById("earGapLbl").textContent=e.target.value});
+document.getElementById("earStop").addEventListener("click",stopEar);
+document.getElementById("earPrev").addEventListener("click",function(){earJump(-1)});
+document.getElementById("earReplay").addEventListener("click",function(){earJump(0)});
+document.getElementById("earNext").addEventListener("click",function(){earJump(1)});
+document.getElementById("earStart").addEventListener("click",function(){
+  var list=earList(),now=document.getElementById("earNow");
+  if(!list.length){earQueue=[];earIndex=0;earNavEnabled(false);
+    now.className="feedback show no";
+    now.textContent=!state.earScenes.length
+      ?"還沒選播放區塊，先點上方場景（例如「🚗 搭車」）再開始。"
+      :state.earMode==="fav"
+        ?"所選區塊裡還沒有收藏句子，先去句卡收藏幾句，或改選「全部句子」、多選幾個場景。"
+        :"所選區塊目前沒有待複習句子，改選「全部句子」或多選幾個場景。";return}
+  earQueue=list;
+  TTS.stop();
+  earPlayFrom(0);
+});
+
+/* ================= Phase 3：情境角色扮演（Mock LLM + STT 介面） =================
+   turn: {npc:[thai,zh,phon], kw:[關鍵字], options:[[thai,zh,good,feedback,native,nativeZh]]} */
+var SCRIPTS=[
+{id:"work-a",scenarioId:"work",title:"指派下屬趕報告",you:"主管",npc:"下屬",emergency:false,turns:[
+ {npc:["สวัสดีครับ มีอะไรให้ช่วยไหมครับ","你好，有什麼需要幫忙嗎？","sà-wàt-dii khráp mii à-rai hâi chûai mǎi khráp"],kw:["รายงาน","ตรวจ"],
+  options:[["กรุณาช่วยตรวจรายงานนี้ให้หน่อยครับ","請幫我檢查這份報告。",true,"禮貌又明確，กรุณา＋หน่อย 是主管最好用的開頭。","ช่วยดูรายงานนี้ให้หน่อยได้ไหมครับ","可以幫我看一下這份報告嗎？（更口語柔和）"],
+           ["ตรวจรายงานนี้เดี๋ยวนี้","現在馬上檢查這份報告。",false,"少了敬語尾，聽起來像命令，容易讓對方緊張。","กรุณาตรวจรายงานนี้ให้หน่อยครับ","請幫我檢查這份報告。"]]},
+ {npc:["ได้ครับ ต้องเสร็จเมื่อไหร่ครับ","好的，什麼時候要完成？","dâi khráp tâwng sèt mûea-rài khráp"],kw:["ก่อน","ห้าโมง","วันนี้"],
+  options:[["วันนี้ก่อนห้าโมงเย็นครับ","今天下午五點前。",true,"期限講得很清楚，對方好安排。","ขอวันนี้ก่อนห้าโมงเย็นนะครับ","希望今天五點前喔（นะ 讓語氣更軟）。"],
+           ["เร็วๆ หน่อย","快一點。",false,"太模糊，對方不知道到底多急。","วันนี้ก่อนห้าโมงเย็นได้ไหมครับ","今天五點前可以嗎？"]]},
+ {npc:["รับทราบครับ ถ้ามีปัญหาจะแจ้งครับ","收到，有問題會通知您。","ráp sâap khráp thâa mii pan-hǎa jà jâeng khráp"],kw:["ขอบคุณ"],
+  options:[["ขอบคุณมากครับ","謝謝你。",true,"一句感謝收尾，關係加分。","ขอบคุณมากครับ ทำงานได้ดีมาก","謝謝，做得很好。"],
+           ["โอเค","OK。",false,"可以，但少了感謝與敬語，稍嫌冷淡。","ขอบคุณมากครับ","謝謝你。"]]}]},
+{id:"work-b",scenarioId:"work",title:"突發：產線延遲要問原因",you:"主管",npc:"下屬",emergency:true,turns:[
+ {npc:["ขอโทษครับ งานจะล่าช้าครับ","抱歉，工作會延遲。","khǎw-thôot khráp ngaan jà lâa-cháa khráp"],kw:["ทำไม","ล่าช้า"],
+  options:[["ทำไมถึงล่าช้าครับ","為什麼會延遲？",true,"直接問原因但有敬語，不帶責備感。","เกิดอะไรขึ้นครับ ทำไมถึงล่าช้า","發生什麼事了？為什麼延遲？"],
+           ["ทำไมช้าขนาดนี้","為什麼這麼慢？",false,"ขนาดนี้（到這種程度）帶情緒，容易讓對方防衛。","ทำไมถึงล่าช้าครับ","為什麼會延遲？"]]},
+ {npc:["เครื่องจักรเสียครับ กำลังซ่อมครับ","機器壞了，正在修理。","khrûeang-jàk sǐa khráp gam-lang sâwm khráp"],kw:["เสร็จ","เมื่อไหร่","กี่โมง"],
+  options:[["จะซ่อมเสร็จกี่โมงครับ","幾點會修好？",true,"追問具體時間，方便你回報上層。","คาดว่าจะเสร็จกี่โมงครับ","預計幾點完成？"],
+           ["ซ่อมเร็วๆ","快點修。",false,"催促但沒拿到時間資訊。","จะซ่อมเสร็จกี่โมงครับ","幾點會修好？"]]},
+ {npc:["ประมาณบ่ายสามครับ","大約下午三點。","prà-maan bàai sǎam khráp"],kw:["แจ้ง","ปัญหา","ขอบคุณ"],
+  options:[["ถ้ามีปัญหา กรุณาแจ้งทันทีครับ ขอบคุณครับ","有問題請馬上通知，謝謝。",true,"交代回報機制＋感謝，處理得很完整。","มีอะไรแจ้งได้ตลอดนะครับ","有任何狀況隨時通知我喔。"],
+           ["โอเค รออยู่","好，我等著。",false,"少了回報交代，對方可能不敢主動講。","ถ้ามีปัญหา กรุณาแจ้งทันทีครับ","有問題請馬上通知。"]]}]},
+{id:"food-a",scenarioId:"food",title:"餐廳點餐：不辣少糖",you:"顧客",npc:"店員",emergency:false,turns:[
+ {npc:["สวัสดีค่ะ รับอะไรดีคะ","你好，要點什麼？","sà-wàt-dii khâ ráp à-rai dii khá"],kw:["ข้าว","ผัด","กะเพรา","เอา"],
+  options:[["เอาข้าวผัดกะเพราครับ","我要打拋炒飯。",true,"เอา＋菜名，點餐最直接的說法。","ขอข้าวผัดกะเพราหนึ่งจานครับ","請給我一盤打拋炒飯。"],
+           ["ข้าว","飯。",false,"太簡短，店員不知道你要哪一種。","เอาข้าวผัดกะเพราครับ","我要打拋炒飯。"]]},
+ {npc:["เผ็ดไหมคะ","要辣嗎？","phèt mǎi khá"],kw:["ไม่เผ็ด"],
+  options:[["ไม่เผ็ดครับ","不要辣。",true,"生存金句，講得乾脆清楚。","ขอไม่เผ็ดเลยนะครับ","完全不要辣喔（เลย＝完全）。"],
+           ["นิดหน่อย","一點點。",false,"泰國的一點點辣對外國人可能還是很辣。","ไม่เผ็ดครับ","不要辣。"]]},
+ {npc:["ทานที่นี่หรือกลับบ้านคะ","內用還是外帶？","thaan thîi nîi rǔe klàp bâan khá"],kw:["ที่นี่","กลับบ้าน"],
+  options:[["ทานที่นี่ครับ","在這裡吃。",true,"回答完整，店員馬上安排座位。","ทานที่นี่ครับ ขอน้ำด้วย","內用，再給我水。"],
+           ["ที่นี่","這裡。",false,"聽得懂，但補上 ทาน 更完整禮貌。","ทานที่นี่ครับ","在這裡吃。"]]}]},
+{id:"food-b",scenarioId:"food",title:"突發：7-Eleven 結帳三連問",you:"顧客",npc:"店員",emergency:true,turns:[
+ {npc:["รับถุงไหมคะ","要袋子嗎？","ráp thǔng mǎi khá"],kw:["รับ","ไม่รับ"],
+  options:[["ไม่รับครับ ขอบคุณครับ","不用，謝謝。",true,"不拿袋子＋道謝，很自然。","ไม่เป็นไรครับ","沒關係／不用了。"],
+           ["ไม่","不。",false,"單字回答太生硬，加 รับครับ 比較完整。","ไม่รับครับ","不用了。"]]},
+ {npc:["อุ่นไหมคะ","要加熱嗎？","ùn mǎi khá"],kw:["อุ่น"],
+  options:[["อุ่นครับ","要加熱。",true,"聽懂 อุ่น 並正確回應，過關。","อุ่นให้หน่อยครับ","幫我加熱一下。"],
+           ["ร้อน","熱。",false,"ร้อน 是「熱」，店員可能聽不懂你的意思。","อุ่นครับ","要加熱。"]]},
+ {npc:["มีสมาชิกไหมคะ ทั้งหมดหกสิบห้าบาทค่ะ","有會員嗎？總共 65 銖。","mii sà-maa-chík mǎi khá tháng-mòt hòk sìp hâa bàat khâ"],kw:["ไม่มี","สมาชิก"],
+  options:[["ไม่มีครับ จ่ายเงินสดครับ","沒有，付現金。",true,"先答會員再講付款方式，流程順暢。","ไม่มีสมาชิกครับ","我沒有會員。"],
+           ["หกสิบห้า","六十五。",false,"重複金額沒回答問題，店員會再問一次。","ไม่มีครับ","沒有。"]]}]},
+{id:"ride-a",scenarioId:"ride",title:"上車與指路",you:"乘客",npc:"司機",emergency:false,turns:[
+ {npc:["สวัสดีครับ ไปไหนครับ","你好，要去哪裡？","sà-wàt-dii khráp pai nǎi khráp"],kw:["ไป","โรงแรม","บริษัท"],
+  options:[["ไปบริษัทครับ ตามแผนที่เลยครับ","去公司，照地圖走就好。",true,"目的地＋照導航，司機最安心。","ไปตามแผนที่ได้เลยครับ","照地圖走就可以了。"],
+           ["ไปตรงนั้น","去那邊。",false,"太模糊，司機無法判斷。","ไปบริษัทครับ","去公司。"]]},
+ {npc:["เลี้ยวซ้ายหรือขวาครับ","左轉還是右轉？","líao sáai rǔe khwǎa khráp"],kw:["เลี้ยว","ซ้าย","ขวา","ตรงไป"],
+  options:[["ตรงไปก่อนครับ แล้วเลี้ยวซ้าย","先直走，然後左轉。",true,"先後順序講清楚，司機好反應。","ตรงไปครับ ข้างหน้าเลี้ยวซ้าย","直走，前面左轉。"],
+           ["ซ้าย","左。",false,"方向對了，但補 เลี้ยวซ้าย 更明確。","เลี้ยวซ้ายครับ","左轉。"]]},
+ {npc:["ถึงแล้วครับ","到了。","thǔeng láew khráp"],kw:["จอด","ตรงนี้","ขอบคุณ"],
+  options:[["จอดตรงนี้ครับ ขอบคุณครับ","停在這裡，謝謝。",true,"停車位置＋道謝，完美收尾。","จอดชิดขอบทางหน่อยครับ","請靠邊停一下。"],
+           ["หยุด","停。",false,"หยุด 是命令式停下，對司機太兇。","จอดตรงนี้ครับ","停在這裡。"]]}]},
+{id:"ride-b",scenarioId:"ride",title:"突發：司機找不到你",you:"乘客",npc:"司機（電話）",emergency:true,turns:[
+ {npc:["อยู่ตรงไหนครับ ผมหาไม่เจอ","你在哪裡？我找不到。","yùu trong nǎi khráp phǒm hǎa mâi joe"],kw:["หน้าประตู","อยู่"],
+  options:[["อยู่หน้าประตูครับ","我在門口。",true,"地標明確，司機馬上能定位。","รออยู่หน้าประตูใหญ่ครับ","我在大門口等。"],
+           ["อยู่ที่นี่","我在這裡。",false,"「這裡」對電話那頭沒有資訊量。","อยู่หน้าประตูครับ","我在門口。"]]},
+ {npc:["ใส่เสื้อสีอะไรครับ","穿什麼顏色的衣服？","sài sûea sǐi à-rai khráp"],kw:["เสื้อ","สี"],
+  options:[["ใส่เสื้อสีน้ำเงินครับ","穿藍色衣服。",true,"顏色講清楚，司機一眼能認。","เสื้อสีน้ำเงิน กางเกงสีดำครับ","藍上衣、黑褲子。"],
+           ["สีน้ำเงิน","藍色。",false,"可以，但補 เสื้อ 更完整。","ใส่เสื้อสีน้ำเงินครับ","穿藍色衣服。"]]},
+ {npc:["เห็นแล้วครับ กำลังไปครับ","看到了，正在過去。","hěn láew khráp gam-lang pai khráp"],kw:["ขอบคุณ","รอ"],
+  options:[["ขอบคุณครับ รออยู่ตรงนี้ครับ","謝謝，我在這裡等。",true,"確認位置不移動，避免又錯過。","ขอบคุณครับ ไม่ต้องรีบครับ","謝謝，不用趕。"],
+           ["เร็วๆ หน่อย","快一點。",false,"催促司機不安全也不禮貌。","ขอบคุณครับ รออยู่ครับ","謝謝，我等著。"]]}]},
+{id:"phone-a",scenarioId:"phone",title:"門市繳月租費",you:"顧客",npc:"門市人員",emergency:false,turns:[
+ {npc:["สวัสดีค่ะ ติดต่อเรื่องอะไรคะ","你好，要辦理什麼？","sà-wàt-dii khâ tìt-tàw rûeang à-rai khá"],kw:["จ่าย","ค่าโทรศัพท์"],
+  options:[["ต้องการจ่ายค่าโทรศัพท์ครับ","我想繳電話費。",true,"ต้องการ 開頭正式清楚。","มาจ่ายค่าโทรศัพท์ครับ","來繳電話費的。"],
+           ["จ่ายเงิน","付錢。",false,"太籠統，櫃檯不知道繳什麼。","ต้องการจ่ายค่าโทรศัพท์ครับ","我想繳電話費。"]]},
+ {npc:["ขอเบอร์โทรค่ะ","請給我電話號碼。","khǎw boe thoo khâ"],kw:["ศูนย์","แปด"],
+  options:[["ศูนย์แปดหนึ่ง สองสามสี่ ห้าหกเจ็ดแปดครับ","081-234-5678（範例號碼，分段唸）。",true,"3-3-4 分段唸，對方最好記。實際辦理時唸自己的號碼。","เบอร์ศูนย์แปดหนึ่งครับ","號碼是 081 開頭…（慢慢唸完）。"],
+           ["แปดหนึ่งสองสามสี่ห้าหกเจ็ดแปด","812345678（一口氣唸）。",false,"漏了開頭 0 又唸太快，容易抄錯。","ศูนย์แปดหนึ่ง สองสามสี่ ห้าหกเจ็ดแปดครับ","分段慢慢唸。"]]},
+ {npc:["ยอดสามร้อยห้าสิบบาทค่ะ","金額是 350 銖。","yâwt sǎam rói hâa sìp bàat khâ"],kw:["ยืนยัน","ใบเสร็จ","ขอบคุณ"],
+  options:[["ยืนยันยอดสามร้อยห้าสิบบาทครับ ขอใบเสร็จด้วยครับ","確認 350 銖，請給我收據。",true,"付款前複誦金額＋要收據，習慣很好。","ถูกต้องครับ ขอใบเสร็จครับ","正確，請給收據。"],
+           ["โอเค","OK。",false,"沒確認金額也沒拿收據，之後難核對。","ขอใบเสร็จครับ","請給我收據。"]]}]},
+{id:"phone-b",scenarioId:"phone",title:"突發：網路突然不能用",you:"顧客",npc:"客服",emergency:true,turns:[
+ {npc:["สวัสดีค่ะ มีปัญหาอะไรคะ","你好，有什麼問題？","sà-wàt-dii khâ mii pan-hǎa à-rai khá"],kw:["อินเทอร์เน็ต","ใช้ไม่ได้"],
+  options:[["อินเทอร์เน็ตใช้ไม่ได้กะทันหันครับ","網路突然不能用了。",true,"故障＋時間點講得很清楚。","เน็ตใช้ไม่ได้ตั้งแต่เช้าครับ","網路從早上就不能用了。"],
+           ["เน็ตเสีย","網路壞了。",false,"太口語簡短，客服還要追問細節。","อินเทอร์เน็ตใช้ไม่ได้ครับ","網路不能用了。"]]},
+ {npc:["ขอตรวจสอบยอดคงเหลือก่อนนะคะ","先幫您查餘額。","khǎw trùat-sàwp yâwt khong lǔea kòn ná khá"],kw:["ขอบคุณ","กรุณา","ช้าๆ"],
+  options:[["ขอบคุณครับ กรุณาพูดช้าๆ หน่อยครับ","謝謝，請慢慢說。",true,"聽不懂時主動請對方放慢，很實用。","ช้าๆ หน่อยครับ ฟังไม่ทัน","慢一點，我聽不來。"],
+           ["เร็วๆ หน่อยครับ","快一點。",false,"催客服只會讓自己更聽不懂。","กรุณาพูดช้าๆ ครับ","請慢慢說。"]]},
+ {npc:["แพ็กเกจหมดค่ะ ต้องเติมเงินค่ะ","方案用完了，需要儲值。","phék-kèt mòt khâ tâwng toem ngoen khâ"],kw:["เติมเงิน","ร้อย","แพ็กเกจ"],
+  options:[["เติมเงินหนึ่งร้อยบาทครับ","儲值一百銖。",true,"金額明確，馬上能處理。","มีแพ็กเกจสามสิบกิกะไบต์ต่อเดือนไหมครับ","有每月 30GB 的方案嗎？"],
+           ["เติม","儲值。",false,"沒講金額，客服無法操作。","เติมเงินหนึ่งร้อยบาทครับ","儲值一百銖。"]]}]},
+{id:"bank-a",scenarioId:"bank",title:"銀行存款與更新存摺",you:"顧客",npc:"櫃檯人員",emergency:false,turns:[
+ {npc:["สวัสดีค่ะ รับบัตรคิวแล้วหรือยังคะ","你好，抽號碼牌了嗎？","sà-wàt-dii khâ ráp bàt khiu láew rǔe yang khá"],kw:["บัตรคิว","ที่ไหน"],
+  options:[["ยังครับ รับบัตรคิวที่ไหนครับ","還沒，號碼牌在哪抽？",true,"先回答再反問位置，很順。","ขอโทษครับ บัตรคิวอยู่ตรงไหนครับ","不好意思，號碼牌在哪？"],
+           ["ไม่รู้","不知道。",false,"太直接，補上問題比較有禮貌。","รับบัตรคิวที่ไหนครับ","號碼牌在哪抽？"]]},
+ {npc:["ติดต่อเรื่องอะไรคะ","要辦理什麼業務？","tìt-tàw rûeang à-rai khá"],kw:["ฝากเงิน","สมุด"],
+  options:[["ต้องการฝากเงินและปรับสมุดบัญชีครับ","想存款並更新存摺。",true,"兩件業務一次講完，櫃檯好安排。","ฝากเงินครับ ปรับสมุดด้วย","存款，也要刷存摺。"],
+           ["ฝาก","存。",false,"單字太簡短，櫃檯還要再確認。","ต้องการฝากเงินครับ","我想存款。"]]},
+ {npc:["กรุณาตรวจสอบจำนวนเงินและชื่อค่ะ","請核對金額和姓名。","gà-rú-naa trùat-sàwp jam-nuan ngoen láe chûe khâ"],kw:["ถูกต้อง","ขอบคุณ"],
+  options:[["ถูกต้องครับ ขอบคุณครับ","正確，謝謝。",true,"核對後明確回覆，流程完整。","ชื่อถูกต้องครับ","姓名正確。"],
+           ["โอเค","OK。",false,"銀行場合建議明確說 ถูกต้อง。","ถูกต้องครับ","正確。"]]}]},
+{id:"bank-b",scenarioId:"bank",title:"突發：PromptPay 轉帳失敗",you:"顧客",npc:"櫃檯人員",emergency:true,turns:[
+ {npc:["สวัสดีค่ะ มีอะไรให้ช่วยคะ","你好，有什麼可以幫忙？","sà-wàt-dii khâ mii à-rai hâi chûai khá"],kw:["พร้อมเพย์","ไม่สำเร็จ","โอน"],
+  options:[["โอนพร้อมเพย์ไม่สำเร็จครับ","PromptPay 轉帳失敗了。",true,"問題一句講完，櫃檯馬上懂。","แอปโอนเงินไม่ได้ครับ","App 不能轉帳。"],
+           ["เงินหาย","錢不見了。",false,"這樣講會讓櫃檯以為是盜領，先講清楚是轉帳失敗。","โอนพร้อมเพย์ไม่สำเร็จครับ","PromptPay 轉帳失敗了。"]]},
+ {npc:["ขอตรวจสอบบัญชีค่ะ เข้าแอปได้ไหมคะ","幫您查帳戶，App 登入得了嗎？","khǎw trùat-sàwp ban-chii khâ khâo àep dâi mǎi khá"],kw:["เข้าแอปไม่ได้","ช่วย"],
+  options:[["เข้าแอปไม่ได้ครับ กรุณาช่วยหน่อยครับ","登入不了，請幫忙。",true,"回答問題＋請求協助，很完整。","เข้าไม่ได้ตั้งแต่เมื่อวานครับ","從昨天就登入不了。"],
+           ["ไม่ได้","不行。",false,"太簡短，補主詞和請求比較好。","เข้าแอปไม่ได้ครับ","App 登入不了。"]]},
+ {npc:["เรียบร้อยค่ะ เงินยังอยู่ในบัญชีค่ะ","處理好了，錢還在帳戶裡。","rîap-rói khâ ngoen yang yùu nai ban-chii khâ"],kw:["ขอบคุณ","ค่าธรรมเนียม"],
+  options:[["ขอบคุณมากครับ มีค่าธรรมเนียมไหมครับ","非常感謝，有手續費嗎？",true,"道謝＋確認費用，收尾專業。","ขอบคุณครับ สบายใจแล้ว","謝謝，放心了。"],
+           ["ดี","好。",false,"少了感謝，銀行場合建議完整道謝。","ขอบคุณมากครับ","非常感謝。"]]}]},
+{id:"hospital-a",scenarioId:"hospital",title:"看診：發燒肚子痛",you:"病人",npc:"醫生",emergency:false,turns:[
+ {npc:["สวัสดีครับ เป็นอะไรมาครับ","你好，哪裡不舒服？","sà-wàt-dii khráp pen à-rai maa khráp"],kw:["ไม่สบาย","ไข้","ปวดท้อง"],
+  options:[["ไม่สบายครับ มีไข้และปวดท้องครับ","不舒服，發燒又肚子痛。",true,"症狀一次講完，醫生馬上能判斷。","ไม่สบายครับ ปวดท้องและถ่ายท้องครับ","不舒服，肚子痛還拉肚子。"],
+           ["ไม่ดีครับ","不好。",false,"太籠統，醫生還要追問哪裡不舒服。","ไม่สบายครับ มีไข้ครับ","不舒服，發燒了。"]]},
+ {npc:["เป็นมากี่วันแล้วครับ","不舒服幾天了？","pen maa gìi wan láew khráp"],kw:["ตั้งแต่","เมื่อวาน"],
+  options:[["ไม่สบายตั้งแต่เมื่อวานครับ","從昨天開始不舒服。",true,"ตั้งแต่＋時間，回答得很精準。","ตั้งแต่เมื่อวานตอนเย็นครับ","從昨天傍晚開始。"],
+           ["นานแล้วครับ","很久了。",false,"太模糊，醫生需要具體時間。","ไม่สบายตั้งแต่เมื่อวานครับ","從昨天開始不舒服。"]]},
+ {npc:["แพ้ยาอะไรไหมครับ","對什麼藥過敏嗎？","pháe yaa à-rai mǎi khráp"],kw:["แพ้","ยา","อาหารทะเล"],
+  options:[["ไม่แพ้ยาครับ แต่แพ้อาหารทะเลครับ","藥物不過敏，但對海鮮過敏。",true,"過敏資訊講完整，用藥才安全。","แพ้ยาครับ นี่คือชื่อยาครับ","我對藥過敏，這是藥名。"],
+           ["ไม่รู้ครับ","不知道。",false,"過敏不能猜，有吃過的藥或食物反應都要講。","ไม่แพ้ยาครับ","藥物不過敏。"]]}]},
+{id:"hospital-b",scenarioId:"hospital",title:"突發：半夜掛急診",you:"病人",npc:"急診護理師",emergency:true,turns:[
+ {npc:["เกิดอะไรขึ้นคะ","發生什麼事了？","gòet à-rai khûen khá"],kw:["แน่นหน้าอก","หายใจ","ปวด"],
+  options:[["แน่นหน้าอก หายใจไม่สะดวกครับ","胸口悶、呼吸困難。",true,"關鍵症狀講清楚，急診會優先處理。","ปวดมากครับ ทนไม่ไหวครับ","痛得很厲害，受不了。"],
+           ["เจ็บครับ","痛。",false,"沒講部位，護理師無法判斷急迫性。","แน่นหน้าอกครับ","胸口悶。"]]},
+ {npc:["มีประกันไหมคะ","有保險嗎？","mii prà-kan mǎi khá"],kw:["ประกัน","มี"],
+  options:[["มีประกันครับ นี่คือบัตรประกันครับ","有保險，這是保險卡。",true,"先答保險再出示卡片，流程最順。","มีประกันครับ ขอใบรับรองแพทย์ด้วยครับ","有保險，也請開醫療證明。"],
+           ["ไม่มีเงินครับ","我沒錢。",false,"先回答保險問題，費用之後再確認。","มีประกันครับ","有保險。"]]},
+ {npc:["ต้องตรวจเลือดค่ะ รอผลประมาณหนึ่งชั่วโมงค่ะ","需要驗血，等結果約一小時。","tâwng trùat lûeat khâ raw phǒn prà-maan nùeng chûa-moong khâ"],kw:["ขอบคุณ","รอ"],
+  options:[["ขอบคุณครับ รออยู่ตรงนี้ครับ","謝謝，我在這裡等。",true,"確認等候位置，不會錯過叫號。","ขอบคุณครับ ผลออกแล้วแจ้งหน่อยครับ","謝謝，結果出來請通知我。"],
+           ["เร็วๆ หน่อยครับ","快一點。",false,"催促急診人員沒有幫助，先配合檢查。","ขอบคุณครับ รออยู่ครับ","謝謝，我等著。"]]}]},
+{id:"police-a",scenarioId:"police",title:"錢包不見去報案",you:"民眾",npc:"警察",emergency:false,turns:[
+ {npc:["ติดต่อเรื่องอะไรครับ","要辦理什麼？","tìt-tàw rûeang à-rai khráp"],kw:["แจ้งความ","กระเป๋าเงิน","หาย"],
+  options:[["ต้องการแจ้งความครับ กระเป๋าเงินหายครับ","我要報案，錢包不見了。",true,"แจ้งความ＋遺失物，警察馬上懂。","กระเป๋าเงินถูกขโมยครับ","錢包被偷了。"],
+           ["เงินหายครับ","錢不見了。",false,"先講報案和遺失物，資訊比較完整。","ต้องการแจ้งความครับ","我要報案。"]]},
+ {npc:["หายที่ไหน เมื่อไหร่ครับ","在哪裡不見的？什麼時候？","hǎai thîi nǎi mûea-rài khráp"],kw:["ตลาด","วันนี้","ตอนเช้า"],
+  options:[["ที่ตลาดครับ วันนี้ตอนเช้าครับ","在市場，今天早上。",true,"地點時間都具體，筆錄好寫。","ที่ตลาดครับ ประมาณเก้าโมงเช้าครับ","在市場，大約早上九點。"],
+           ["ไม่รู้ครับ","不知道。",false,"盡量回想最後看到錢包的時間地點。","ที่ตลาดครับ วันนี้ครับ","在市場，今天。"]]},
+ {npc:["ขอพาสปอร์ตครับ","請出示護照。","khǎw pháat-sà-pàwt khráp"],kw:["นี่คือ","พาสปอร์ต","ขอบคุณ"],
+  options:[["นี่คือพาสปอร์ตครับ ขอบคุณครับ","這是我的護照，謝謝。",true,"遞證件＋道謝，配合度很好。","นี่คือพาสปอร์ตครับ ขอเอกสารแจ้งความด้วยครับ","這是護照，也請給我報案證明。"],
+           ["ไม่มีครับ","沒有。",false,"報案需要證件，先出示護照或工作證。","นี่คือพาสปอร์ตครับ","這是我的護照。"]]}]},
+{id:"police-b",scenarioId:"police",title:"突發：車禍現場處理",you:"駕駛",npc:"警察",emergency:true,turns:[
+ {npc:["มีใครบาดเจ็บไหมครับ","有人受傷嗎？","mii khrai bàat-jèp mǎi khráp"],kw:["บาดเจ็บ","ไม่มี"],
+  options:[["ไม่มีใครบาดเจ็บครับ แต่รถเสียหายครับ","沒人受傷，但車子損壞了。",true,"先確認傷亡再講車損，順序正確。","มีคนบาดเจ็บครับ ช่วยเรียกรถพยาบาลหน่อยครับ","有人受傷，請叫救護車。"],
+           ["ไม่เป็นไรครับ","沒關係。",false,"車禍現場要明確回答有沒有人受傷。","ไม่มีใครบาดเจ็บครับ","沒人受傷。"]]},
+ {npc:["ขอดูใบขับขี่ครับ","請出示駕照。","khǎw duu bai khàp-khìi khráp"],kw:["นี่คือ","ใบขับขี่","ประกันรถ"],
+  options:[["นี่คือใบขับขี่ครับ มีประกันรถด้วยครับ","這是駕照，我也有車險。",true,"證件＋保險一起交代，處理更快。","นี่คือใบขับขี่และเอกสารประกันครับ","這是駕照和保險文件。"],
+           ["ลืมครับ","忘了帶。",false,"開車務必帶駕照，先誠實說明再配合。","นี่คือใบขับขี่ครับ","這是我的駕照。"]]},
+ {npc:["คู่กรณีฝ่าไฟแดงครับ รอประกันก่อนนะครับ","對方闖紅燈，先等保險公司。","khûu-gà-ra-nii fàa fai-daeng khráp raw prà-kan kòn ná khráp"],kw:["ขอบคุณ","รอ"],
+  options:[["ขอบคุณครับ รออยู่ตรงนี้ครับ","謝謝，我在這裡等。",true,"留在現場等保險，責任才釐得清。","ขอบคุณครับ ขอเอกสารแจ้งความด้วยครับ","謝謝，也請給我報案證明。"],
+           ["กลับบ้านได้ไหมครับ","可以回家了嗎？",false,"保險到場前不要離開現場。","ขอบคุณครับ รออยู่ครับ","謝謝，我等著。"]]}]},
+{id:"repair-a",scenarioId:"repair",title:"冷氣不冷打電話叫修",you:"住戶",npc:"師傅（電話）",emergency:false,turns:[
+ {npc:["สวัสดีครับ มีอะไรให้ช่วยครับ","你好，有什麼需要幫忙？","sà-wàt-dii khráp mii à-rai hâi chûai khráp"],kw:["แอร์","ไม่เย็น","ช่าง"],
+  options:[["แอร์ไม่เย็นครับ ช่วยส่งช่างมาซ่อมให้หน่อยครับ","冷氣不冷，請派師傅來修理。",true,"症狀＋請求一次講完。","แอร์น้ำหยดครับ","冷氣漏水。"],
+           ["แอร์เสียครับ","冷氣壞了。",false,"講具體症狀，師傅才知道帶什麼零件。","แอร์ไม่เย็นครับ","冷氣不冷了。"]]},
+ {npc:["วันนี้บ่ายสองไปได้ไหมครับ","今天下午兩點可以過去嗎？","wan-níi bàai sǎwng pai dâi mǎi khráp"],kw:["ได้","อยู่บ้าน","รอ"],
+  options:[["ได้ครับ อยู่บ้านรอครับ","可以，我在家等。",true,"確認時間＋在家等候，很清楚。","ได้ครับ ถึงแล้วโทรมาหน่อยครับ","可以，到了請打電話給我。"],
+           ["เร็วๆ หน่อยครับ","快一點。",false,"先確認約定時間，不要只催促。","ได้ครับ อยู่บ้านรอครับ","可以，我在家等。"]]},
+ {npc:["ค่าซ่อมประมาณแปดร้อยบาทครับ","修理費大約八百銖。","khâa sâwm prà-maan pàet rói bàat khráp"],kw:["ประเมินราคา","ก่อนซ่อม"],
+  options:[["กรุณาประเมินราคาก่อนซ่อมครับ","請先報價再修理。",true,"先報價再動工，避免事後爭議。","อะไหล่ต้องจ่ายเพิ่มไหมครับ","零件要另外付錢嗎？"],
+           ["โอเคครับ","OK。",false,"先確認總價含不含零件，再答應。","กรุณาประเมินราคาก่อนซ่อมครับ","請先報價再修理。"]]}]},
+{id:"repair-b",scenarioId:"repair",title:"突發：半夜水管漏水",you:"住戶",npc:"管理室",emergency:true,turns:[
+ {npc:["สวัสดีค่ะ มีอะไรคะ","你好，有什麼事？","sà-wàt-dii khâ mii à-rai khá"],kw:["ท่อน้ำ","รั่ว"],
+  options:[["ท่อน้ำรั่วครับ น้ำไหลเยอะมากครับ","水管漏水，水流很多。",true,"問題＋嚴重程度，管理室能判斷急迫性。","ท่อน้ำรั่วครับ ช่วยส่งช่างมาหน่อยครับ","水管漏水，請派師傅來。"],
+           ["น้ำเยอะครับ","水很多。",false,"要講清楚是水管漏水，對方才知道派誰。","ท่อน้ำรั่วครับ","水管漏水了。"]]},
+ {npc:["ปิดวาล์วน้ำก่อนนะคะ ช่างกำลังไปค่ะ","先關水閥，師傅正在過去。","pìt waa nám kòn ná khá châng gam-lang pai khâ"],kw:["ขอบคุณ","รอ","หน้าประตู"],
+  options:[["ขอบคุณครับ รออยู่หน้าประตูครับ","謝謝，我在門口等。",true,"先關水閥止漏，再等師傅，處理正確。","ปิดวาล์วแล้วครับ ขอบคุณครับ","已經關水閥了，謝謝。"],
+           ["ไม่รู้ครับ","不知道。",false,"先照指示關水閥，止住漏水最重要。","ขอบคุณครับ รออยู่ครับ","謝謝，我等著。"]]},
+ {npc:["ช่างถึงแล้วค่ะ","師傅到了。","châng thǔeng láew khâ"],kw:["ถอดรองเท้า","ระวัง","พื้นลื่น"],
+  options:[["กรุณาถอดรองเท้าก่อนเข้ามาครับ ระวังพื้นลื่นครับ","請脫鞋進來，小心地板滑。",true,"禮貌＋安全提醒，一次到位。","เข้ามาได้เลยครับ ระวังพื้นลื่นครับ","請進，小心地板滑。"],
+           ["เข้ามาเลยครับ","直接進來。",false,"漏水現場要提醒地板滑，也別忘了脫鞋。","ระวังพื้นลื่นครับ","小心地板滑。"]]}]}
+];
+var ScriptFeedback={
+  feedback:function(script,turn,text){
+    var polite=/ครับ|ค่ะ|คะ/.test(text);
+    var hit=turn.kw.filter(function(k){return text.indexOf(k)>=0});
+    var good=turn.options.filter(function(o){return o[2]})[0];
+    var msg="";
+    if(hit.length)msg+="關鍵字用對了（"+hit.join("、")+"），對方聽得懂。";
+    else msg+="這句沒有用到本輪關鍵字（"+turn.kw.join("、")+"），對方可能要猜。";
+    msg+=polite?" 有加敬語尾，禮貌度很好。":" 記得句尾加 ครับ／ค่ะ，禮貌度會差很多。";
+    return{feedback:msg,native:good[4],nativeZh:good[5],ok:hit.length>0&&polite};
+  }
+};
+function adaptGender(text){
+  if(state.gender==="male")return text;
+  var t=text.replace(/ครับ/g,"ค่ะ");
+  if(/ไหม|เท่าไหร่|ที่ไหน|อะไร/.test(t))t=t.replace(/ค่ะ(?=\s|$)/,"คะ");
+  return t;
+}
+var curScript=0,roleTurn=0,roleLog=[],rolePending=null,roleScore=0,
+    roleAnswered=0,roleEnded=false;
+function startScript(i){
+  curScript=i;roleTurn=0;roleLog=[];rolePending=null;roleScore=0;
+  roleAnswered=0;roleEnded=false;
+  pushNpc();renderRole();
+}
+function pushNpc(){
+  var sc=SCRIPTS[curScript];
+  if(roleTurn<sc.turns.length){
+    var n=sc.turns[roleTurn].npc;
+    roleLog.push({who:sc.npc,thai:n[0],zh:n[1],phon:n[2]});
+  }
+}
+function renderRole(){
+  document.getElementById("roleChips").innerHTML=SCRIPTS.map(function(sc,i){
+    return '<button class="chip" data-script-idx="'+i+'" aria-pressed="'+(i===curScript)+'">'
+      +(sc.emergency?"⚠ ":"")+esc(sc.title)+'</button>'}).join("");
+  document.querySelectorAll("[data-script-idx]").forEach(function(b){
+    b.addEventListener("click",function(){startScript(+b.dataset.scriptIdx)})});
+  var sc=SCRIPTS[curScript],box=document.getElementById("roleBox");
+  var html='<span class="tag'+(sc.emergency?" red":"")+'">'+esc(scenTitle(sc.scenarioId))
+    +(sc.emergency?"・突發狀況":"")+'</span>'
+    +'<h3>'+esc(sc.title)+'</h3>'
+    +'<p>你扮演「'+esc(sc.you)+'」，對方是「'+esc(sc.npc)+'」。模式：內建腳本，點選項回覆，或自由打字由內建規則給回饋。</p>'
+    +'<div class="chat">';
+  roleLog.forEach(function(m){
+    var me=m.who==="你";
+    html+='<div class="bubble '+(me?"me":"npc")+'"><span class="who">'+esc(m.who)+'</span>'
+      +'<span class="th thai">'+esc(m.thai)+'</span>'
+      +(m.phon?'<br><span class="tr">'+esc(m.phon)+'</span>':"")
+      +(m.zh?'<br><span class="tr">'+esc(m.zh)+'</span>':"")
+      +' <button class="btn small ghost" data-say="'+esc(m.thai)+'" aria-label="播放這句">▶</button></div>';
+  });
+  html+='</div>';
+  if(rolePending){
+    html+='<div class="feedback show '+(rolePending.ok?"ok":"no")+'"><b>回饋：</b>'+esc(rolePending.feedback)
+      +'<br><b>更道地的說法：</b><span class="thai" style="font-size:1.15rem;font-weight:800">'
+      +esc(adaptGender(rolePending.native))+'</span>（'+esc(rolePending.nativeZh)+'）'
+      +' <button class="btn small" data-say="'+esc(adaptGender(rolePending.native))+'">▶ 聽</button></div>'
+      +'<div style="margin-top:12px"><button class="btn primary" id="roleNext">'
+      +(roleTurn+1<sc.turns.length?"繼續下一輪":"看結果")+'</button></div>';
+  }else if(!roleEnded&&roleTurn<sc.turns.length){
+    var turn=sc.turns[Math.min(roleTurn,sc.turns.length-1)];
+    html+='<p style="font-weight:900;color:var(--ink)">輪到你回覆（第 '+(roleAnswered+1)+' 輪 / 共 '+sc.turns.length+' 輪）：</p>';
+    {
+      turn.options.forEach(function(o,i){
+        html+='<button class="opt" data-opt="'+i+'"><span class="th thai">'+esc(adaptGender(o[0]))
+          +'</span><br><span style="color:var(--muted)">'+esc(o[1])+'</span></button>';});
+    }
+    html+='<label class="f" for="roleFree">或自己打泰文／按麥克風說泰語</label>'
+      +'<div class="num-input"><input id="roleFree" class="thai" placeholder="พิมพ์ภาษาไทย…" autocomplete="off">'
+      +'<button class="btn" id="roleMic" aria-label="語音輸入">🎤</button>'
+      +'<button class="btn primary" id="roleSend">送出</button></div>'
+      +'<p id="sttMsg" role="status" style="color:var(--muted)"></p>'
+      +'<div class="mic-help hidden" id="sttMicHelp" role="alert"></div>';
+  }else{
+    html+='<div class="feedback show ok"><b>腳本完成！</b>本組答得道地 '
+      +roleScore+' / '+Math.max(roleAnswered,1)+' 輪。換一組腳本，或重練這組把句子唸順。</div>'
+      +'<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">'
+      +'<button class="btn primary" id="roleRestart">重練這組</button>'
+      +'<button class="btn" id="roleNextScript">下一組腳本</button></div>';
+  }
+  box.innerHTML=html;
+  box.querySelectorAll("[data-say]").forEach(function(b){
+    b.addEventListener("click",function(){TTS.stop();TTS.speak(b.dataset.say,"th-TH",0.9)})});
+  box.querySelectorAll("[data-opt]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var o=sc.turns[roleTurn].options[+b.dataset.opt];
+      answerRole(adaptGender(o[0]),{feedback:o[3],native:o[4],nativeZh:o[5],ok:o[2]});
+    })});
+  var next=document.getElementById("roleNext");
+  if(next)next.addEventListener("click",function(){
+    rolePending=null;roleTurn++;
+    pushNpc();
+    renderRole()});
+  var send=document.getElementById("roleSend");
+  if(send)send.addEventListener("click",function(){
+    var text=document.getElementById("roleFree").value.trim();
+    if(!text){document.getElementById("sttMsg").textContent=
+      "先輸入一句泰文，或點上方選項。";return}
+    answerRole(text,ScriptFeedback.feedback(sc,sc.turns[roleTurn],text));
+  });
+  var freeInput=document.getElementById("roleFree");
+  if(freeInput)freeInput.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();if(send)send.click()}});
+  var mic=document.getElementById("roleMic");
+  if(mic)mic.addEventListener("click",startSTT);
+  var rs=document.getElementById("roleRestart");
+  if(rs)rs.addEventListener("click",function(){startScript(curScript)});
+  var ns=document.getElementById("roleNextScript");
+  if(ns)ns.addEventListener("click",function(){startScript((curScript+1)%SCRIPTS.length)});
+}
+function answerRole(text,fb){
+  if(typeof stopRoleSTT==="function")stopRoleSTT();
+  roleLog.push({who:"你",thai:text,zh:"",phon:""});
+  roleAnswered++;
+  if(fb.ok)roleScore++;
+  rolePending=fb;renderRole();
+}
+/* iPhone／iPad Safari 麥克風相容：
+   iOS 的 webkitSpeechRecognition 不支援 continuous 連續聆聽，且每次
+   start() 都必須由使用者點按觸發——停頓後用計時器自動重啟（Android
+   Chrome 的做法）在 iPhone 上會啟動失敗或一直中斷。因此 iOS 改為
+   單次聆聽：一次說完整句，說完停頓即自動結束比對，不自動重啟。
+   LINE／FB 等內建瀏覽器與主畫面捷徑（standalone）常直接擋麥克風。 */
+var IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)
+  ||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var IS_IOS_INAPP=IS_IOS&&/Line\/|FBAN|FBAV|Instagram|MicroMessenger/.test(navigator.userAgent);
+var IS_IOS_STANDALONE=IS_IOS&&(navigator.standalone===true
+  ||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches));
+/* 本頁若被包在公開連結的外層框架（iframe）裡，外層沒授權 microphone 時，
+   內層程式再怎麼寫都會被瀏覽器擋下（NotAllowedError），程式端無法自行開啟。 */
+var IS_EMBEDDED=false;
+try{IS_EMBEDDED=window.self!==window.top}catch(e){IS_EMBEDDED=true}
+function isMicPermissionCode(code){
+  return code==="not-allowed"||code==="service-not-allowed"
+    ||code==="NotAllowedError"||code==="SecurityError";
+}
+function micErrorTitle(code){
+  if(code==="service-not-allowed")
+    return "瀏覽器不允許語音辨識使用麥克風（權限被擋，service-not-allowed）";
+  if(code==="audio-capture"||code==="NotFoundError"||code==="OverconstrainedError")
+    return "抓不到麥克風聲音（audio-capture）";
+  return "瀏覽器沒有錄音權限（麥克風權限被拒）";
+}
+function iosMicSteps(){
+  return ["先確認開啟方式：若本頁嵌在外層框架內（例如 muse.ai 公開連結的檢視器），麥克風會被外層擋住，Safari 不會跳出權限詢問，改任何設定都無效。請改用能直接在 Safari 開啟的版本（向傳連結給你的人索取），也不要在 LINE／FB 內建瀏覽器或主畫面捷徑裡錄音。",
+    "若已是直接在 Safari 分頁開啟仍被拒：到 iPhone／iPad「設定」→「App」→「Safari」→「麥克風」，改為「允許」或「詢問」。",
+    "改完重新整理頁面，再按一次錄音；選「詢問」時，Safari 跳出詢問要按「允許」。"];
+}
+function micHelpHTML(code){
+  var html="<b>"+esc(micErrorTitle(code))+"。</b>";
+  if(IS_IOS){
+    html+="這是權限被擋，不是你唸錯。請照順序檢查：<ol>"
+      +iosMicSteps().map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ol>";
+    if(IS_IOS_INAPP)html+="<p>偵測到目前是在 App 內建瀏覽器開啟：先複製連結改用 Safari 分頁開，這一步沒做，改設定也沒用。</p>";
+    if(IS_IOS_STANDALONE)html+="<p>偵測到目前是從主畫面捷徑開啟：先改用 Safari 分頁開本頁，再檢查上面設定。</p>";
+    if(IS_EMBEDDED)html+="<p>偵測到本頁目前嵌在外層框架內：麥克風就是被外層擋住，Safari 不會跳出權限詢問，改設定也沒用，本頁程式無法自行開啟。請把這個訊息回報給傳連結給你的人，請對方改給能直接在 Safari 開啟的版本；在那之前，先用聽示範、打字或點選項練習，其他功能不受影響。</p>";
+  }else{
+    html+="<p>請在瀏覽器網址列／網站設定允許麥克風，重新整理頁面後再按一次；之前若按過「封鎖」，瀏覽器不會再跳出詢問，必須到網站設定改成允許。</p>";
+    if(IS_EMBEDDED)html+="<p>若已允許仍被擋，可能是外層頁面沒有把麥克風授權給內嵌的本頁，本頁程式無法自行開啟；請改用能直接在瀏覽器開啟的版本，或先用打字／點選項練習。</p>";
+  }
+  return html;
+}
+function showMicHelp(id,code){
+  var box=document.getElementById(id);
+  if(box){box.innerHTML=micHelpHTML(code);box.classList.remove("hidden")}
+}
+function hideMicHelp(id){
+  var box=document.getElementById(id);
+  if(box){box.classList.add("hidden");box.innerHTML=""}
+}
+
+/* STT Service（Web Speech Recognition，th-TH）
+   continuous 連續聆聽：中途停頓不會自動停止，說完再按一次麥克風結束
+   （或停頓 6 秒自動結束）；瀏覽器自行中斷時自動重啟續聽。 */
+var roleRecog=null,roleWant=false,roleFinal="",roleInterim="",
+    roleSilenceTimer=null,roleEmptyEnds=0,roleFatal=false;
+function roleMsg(t){var m=document.getElementById("sttMsg");if(m)m.textContent=t}
+function roleMicUI(listening){
+  var b=document.getElementById("roleMic");
+  if(b)b.textContent=listening?"■ 說完":"🎤";
+}
+function roleHeard(){return (roleFinal+roleInterim).trim()}
+function stopRoleSTT(){
+  roleWant=false;
+  if(roleSilenceTimer){clearTimeout(roleSilenceTimer);roleSilenceTimer=null}
+  if(roleRecog){try{roleRecog.stop()}catch(e){} roleRecog=null}
+  roleMicUI(false);
+}
+function finishRoleSTT(){
+  var heard=roleHeard();
+  stopRoleSTT();
+  var input=document.getElementById("roleFree");
+  if(input&&heard)input.value=heard;
+  roleMsg(heard?"辨識完成，確認後按送出。":"沒有聽到聲音，請再試一次或改用打字。");
+}
+function launchRoleRecog(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var rec=new SR();roleRecog=rec;
+  rec.lang="th-TH";rec.interimResults=true;rec.continuous=!IS_IOS;rec.maxAlternatives=1;
+  rec.onstart=function(){roleMicUI(true)};
+  rec.onresult=function(e){
+    var finals="",interim="";
+    for(var i=0;i<e.results.length;i++){
+      if(e.results[i].isFinal)finals+=e.results[i][0].transcript;
+      else interim+=e.results[i][0].transcript;
+    }
+    /* 重啟續聽時 e.results 從頭算，把先前累積的接在前面 */
+    roleFinal=(roleFinalBase+finals);roleInterim=interim;roleEmptyEnds=0;
+    var input=document.getElementById("roleFree");
+    if(input)input.value=roleHeard();
+    if(roleSilenceTimer)clearTimeout(roleSilenceTimer);
+    roleSilenceTimer=setTimeout(function(){if(roleWant)finishRoleSTT()},6000);
+  };
+  rec.onspeechstart=function(){
+    if(roleSilenceTimer){clearTimeout(roleSilenceTimer);roleSilenceTimer=null}};
+  rec.onerror=function(e){
+    if(e.error==="no-speech"||e.error==="aborted")return;
+    roleFatal=true;roleWant=false;
+    if(isMicPermissionCode(e.error)||e.error==="audio-capture"){
+      roleMsg(micErrorTitle(e.error)+"。照下方說明檢查開啟方式與權限後再按麥克風，或先改用打字。");
+      showMicHelp("sttMicHelp",e.error);
+    }else roleMsg("辨識失敗（"+e.error+"），請再試一次或改用打字。");
+  };
+  rec.onend=function(){
+    if(roleRecog!==rec)return;
+    roleRecog=null;
+    if(IS_IOS&&roleWant&&!roleFatal){finishRoleSTT();return}
+    if(roleWant&&!roleFatal){
+      roleFinalBase=roleFinal+roleInterim;roleFinal=roleFinalBase;roleInterim="";
+      if(++roleEmptyEnds>8){
+        if(roleHeard()){finishRoleSTT();return}
+        roleWant=false;roleMicUI(false);
+        roleMsg("辨識一直中斷，請檢查麥克風與網路，或改用打字。");return}
+      setTimeout(function(){if(roleWant&&!roleRecog)launchRoleRecog()},250);
+    }else roleMicUI(false);
+  };
+  try{rec.start()}catch(err){roleWant=false;roleMicUI(false);
+    if(IS_IOS){roleMsg("麥克風無法啟動，多半是瀏覽器沒有錄音權限。照下方步驟檢查後再試，或先改用打字。");
+      showMicHelp("sttMicHelp","not-allowed");}
+    else roleMsg("無法啟動麥克風辨識，請稍後再試。")}
+}
+var roleFinalBase="";
+function startSTT(){
+  if(roleWant){finishRoleSTT();return}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){roleMsg(IS_IOS?"這個開啟方式不支援語音辨識（常見於 LINE／FB 內建瀏覽器或主畫面捷徑）。照下方步驟改用 Safari 分頁開啟，或先改用打字。"
+    :"這個瀏覽器不支援語音辨識，請改用打字或點選項。");
+    if(IS_IOS)showMicHelp("sttMicHelp","not-allowed");return}
+  hideMicHelp("sttMicHelp");
+  TTS.stop();
+  roleWant=true;roleFatal=false;roleEmptyEnds=0;
+  roleFinal="";roleFinalBase="";roleInterim="";
+  roleMsg(IS_IOS?"聆聽中…請一次說完整句，說完停頓一下會自動結束（iPhone 不支援中途停頓續聽）。"
+    :"聆聽中…慢慢說，中途停頓不會中斷；說完再按一次麥克風（或停頓 6 秒自動結束）。");
+  launchRoleRecog();
+}
+/* ================= Phase 3：關鍵字認讀卡 ================= */
+var READ_CATS=[
+ {id:"menu",title:"菜單菜名",cards:[
+  ["ข้าวผัด","炒飯","khâo phàt"],["ต้มยำกุ้ง","冬蔭功（酸辣蝦湯）","tôm-yam kûng"],
+  ["ผัดไทย","泰式炒河粉","phàt thai"],["ส้มตำ","青木瓜沙拉","sôm-tam"]]},
+ {id:"bankbtn",title:"轉帳按鈕",cards:[
+  ["โอนเงิน","轉帳","oon ngoen"],["ยอดคงเหลือ","餘額","yâwt khong lǔea"],
+  ["ยืนยัน","確認","yuen-yan"],["ยกเลิก","取消","yók-lôek"]]},
+ {id:"thainum",title:"泰文數字",cards:[
+  ["๑๒๓","123","nùeng sǎwng sǎam"],["๔๕๖","456","sìi hâa hòk"],
+  ["๗๘๙","789","jèt pàet kâo"],["๕๐๐ บาท","500 銖","hâa rói bàat"]]},
+ {id:"store",title:"便利商店標示",cards:[
+  ["เปิด ๒๔ ชั่วโมง","24 小時營業","pòet yîi-sìp-sìi chûa-moong"],["ทางออก","出口","thaang àwk"],
+  ["ห้องน้ำ","洗手間","hâwng-náam"],["ลดราคา","特價／降價","lót raa-khaa"]]}];
+var readCat="menu",readCard=null,readScore={ok:0,total:0},readDone=false;
+function readPool(){return READ_CATS.filter(function(c){return c.id===readCat})[0].cards}
+function newReadCard(){
+  var pool=readPool(),next;
+  do{next=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&next===readCard);
+  readCard=next;readDone=false;renderRead();
+}
+function renderRead(){
+  document.getElementById("readCats").innerHTML=READ_CATS.map(function(c){
+    return '<button class="chip" data-readcat="'+c.id+'" aria-pressed="'+(c.id===readCat)+'">'
+      +esc(c.title)+'</button>'}).join("");
+  document.querySelectorAll("[data-readcat]").forEach(function(b){
+    b.addEventListener("click",function(){readCat=b.dataset.readcat;readCard=null;newReadCard()})});
+  if(!readCard){newReadCard();return}
+  document.getElementById("readCard").innerHTML=
+    '<p class="th thai">'+esc(readCard[0])+'</p>'
+    +'<button class="play slow" id="readPlay">▶ 聽發音</button>'
+    +'<p style="color:var(--muted)">這是什麼意思？</p>';
+  document.getElementById("readPlay").addEventListener("click",function(){
+    TTS.stop();TTS.speak(readCard[0].replace(/[๐-๙]/g,function(c){
+      return DIGITS[THAI_NUM.indexOf(c)][0]+" "}),"th-TH",0.85)});
+  var opts=readPool().map(function(c){return c[1]})
+    .sort(function(){return Math.random()-0.5});
+  document.getElementById("readChoices").innerHTML=opts.map(function(m){
+    return '<button class="choice" data-readchoice="'+esc(m)+'">'+esc(m)+'</button>'}).join("");
+  document.querySelectorAll("[data-readchoice]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(readDone)return;readDone=true;
+      var ok=b.dataset.readchoice===readCard[1];
+      readScore.total++;if(ok)readScore.ok++;
+      document.querySelectorAll("[data-readchoice]").forEach(function(x){
+        if(x.dataset.readchoice===readCard[1])x.classList.add("correct");
+        else if(x===b&&!ok)x.classList.add("wrong");});
+      var fb=document.getElementById("readFeedback");
+      fb.className="feedback show "+(ok?"ok":"no");
+      fb.innerHTML="<b>"+(ok?"認對了！":"正確意思："+esc(readCard[1]))+"</b> "
+        +"<span class='thai' style='font-weight:800'>"+esc(readCard[0])+"</span>（"+esc(readCard[2])+"）";
+      document.getElementById("readScore").textContent="答對 "+readScore.ok+" / "+readScore.total;
+    })});
+  document.getElementById("readFeedback").className="feedback";
+}
+document.getElementById("readNext").addEventListener("click",newReadCard);
+
+/* ================= Phase 3：泰語打字練習 ================= */
+var TYPE_TASKS=[
+ {scene:"叫車備註上車點",zh:"我在門口等，穿藍色衣服。",thai:"รออยู่หน้าประตู ใส่เสื้อสีน้ำเงิน",kw:["หน้าประตู","สีน้ำเงิน"]},
+ {scene:"叫車備註上車點",zh:"請停在便利商店前面。",thai:"จอดหน้าเซเว่น",kw:["จอด","เซเว่น"]},
+ {scene:"叫車備註上車點",zh:"我在公司大樓前面。",thai:"อยู่หน้าตึกบริษัท",kw:["หน้าตึก","บริษัท"]},
+ {scene:"公司 LINE 指派任務",zh:"請今天五點前完成。",thai:"กรุณาเสร็จวันนี้ก่อนห้าโมงเย็น",kw:["เสร็จ","ห้าโมง"]},
+ {scene:"公司 LINE 指派任務",zh:"如果有問題請告訴我。",thai:"ถ้ามีปัญหา กรุณาแจ้ง",kw:["ปัญหา","แจ้ง"]},
+ {scene:"公司 LINE 指派任務",zh:"謝謝，做得很好。",thai:"ขอบคุณมาก ทำงานได้ดีมาก",kw:["ขอบคุณ","ดีมาก"]}];
+var typeIdx=0,typeHintN=0;
+function renderType(){
+  document.getElementById("typeTasks").innerHTML=TYPE_TASKS.map(function(t,i){
+    return '<button class="chip" data-typetask="'+i+'" aria-pressed="'+(i===typeIdx)+'">'
+      +esc(t.scene)+" "+(i%3+1)+'</button>'}).join("");
+  document.querySelectorAll("[data-typetask]").forEach(function(b){
+    b.addEventListener("click",function(){typeIdx=+b.dataset.typetask;typeHintN=0;
+      document.getElementById("typeInput").value="";
+      document.getElementById("typeFeedback").className="feedback";renderType()})});
+  var t=TYPE_TASKS[typeIdx];
+  var hint=t.thai.slice(0,typeHintN)+(typeHintN<t.thai.length?"…":"");
+  document.getElementById("typePrompt").innerHTML=
+    '<span class="tag">'+esc(t.scene)+'</span>'
+    +'<p style="font-size:1.15rem;font-weight:900;margin:4px 0">請打出：'+esc(t.zh)+'</p>'
+    +'<p style="color:var(--muted);margin:0">關鍵字：'+t.kw.map(esc).join("、")
+    +(typeHintN?'　提示：<span class="thai" style="font-weight:800;color:var(--teal-d)">'+esc(hint)+'</span>':"")+'</p>';
+}
+var KBD_ROWS=[
+ "กขคงจฉชซฌญฎฏฐฑฒณ",
+ "ดตถทธนบปผฝพฟภมยร",
+ "ลวศษสหฬอฮะัาิีึืุู",
+ "เแโใไฤ่้๊๋์็ํๆฯ"];
+function renderKbd(){
+  var html=KBD_ROWS.map(function(row){
+    return '<div class="krow">'+row.split("").map(function(k){
+      return '<button class="key thai" data-key="'+k+'" aria-label="輸入 '+k+'">'+k+'</button>'}).join("")+'</div>'}).join("");
+  html+='<div class="krow"><button class="key wide" data-key=" ">空白</button>'
+    +'<button class="key wide" data-key="BACK">⌫ 刪除</button></div>';
+  document.getElementById("thaiKbd").innerHTML=html;
+  document.querySelectorAll("[data-key]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var inp=document.getElementById("typeInput");
+      if(b.dataset.key==="BACK")inp.value=inp.value.slice(0,-1);
+      else inp.value+=b.dataset.key;
+      inp.focus();})});
+}
+document.getElementById("typeCheck").addEventListener("click",function(){
+  var t=TYPE_TASKS[typeIdx],v=document.getElementById("typeInput").value.trim();
+  var hit=t.kw.filter(function(k){return v.indexOf(k)>=0});
+  var fb=document.getElementById("typeFeedback");
+  var ok=hit.length===t.kw.length;
+  fb.className="feedback show "+(ok?"ok":"no");
+  fb.innerHTML=ok
+    ?"<b>關鍵字全對！</b>正確句：<span class='thai' style='font-weight:800'>"+esc(t.thai)+"</span>，可以直接貼到叫車 App／LINE 用。"
+    :"<b>還差一點。</b>已打對："+(hit.join("、")||"無")+"；缺少："
+      +t.kw.filter(function(k){return hit.indexOf(k)<0}).join("、")
+      +"。按「提示一個字」慢慢拼，或先聽正確句再打。";
+});
+document.getElementById("typeHint").addEventListener("click",function(){
+  var t=TYPE_TASKS[typeIdx];
+  typeHintN=Math.min(t.thai.length,typeHintN+2);renderType();});
+document.getElementById("typePlay").addEventListener("click",function(){
+  TTS.stop();TTS.speak(TYPE_TASKS[typeIdx].thai,"th-TH",0.85)});
+document.getElementById("typeCopy").addEventListener("click",function(){
+  var t=TYPE_TASKS[typeIdx],fb=document.getElementById("typeFeedback");
+  var done=function(){fb.className="feedback show ok";
+    fb.innerHTML="已複製：<span class='thai' style='font-weight:800'>"+esc(t.thai)+"</span>"};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t.thai).then(done).catch(function(){
+      fb.className="feedback show no";fb.textContent="複製失敗，請長按選取："+t.thai;});
+  else{fb.className="feedback show no";fb.textContent="此瀏覽器不支援自動複製，請手動複製："+t.thai;}
+});
+
+
+/* ================= 跟讀錄音比對（STT 評分 + 錄音回放） =================
+   評分：th-TH 語音辨識轉文字 → 與目標句逐字比對（Levenshtein）+ 關鍵字覆蓋。
+   錄音回放：MediaRecorder 本地錄製、本地播放，不上傳。 */
+var pronSentence=null,pronMode="score",pronRecog=null,pronListening=false,pronGotResult=false;
+var pronRecorder=null,pronChunks=[],pronStream=null,pronAudioUrl=null,pronTimer=null,pronStartedAt=0;
+/* 連續聆聽狀態：pronWant＝使用者還想繼續說；停頓不會結束，
+   說完按按鈕（或停頓 6 秒）才比對。瀏覽器自行中斷時自動重啟續聽，
+   先前辨識到的片段保留累積，不會因為停頓被切掉後半句。 */
+var pronWant=false,pronFinishing=false,pronDone=true,pronFatal=false,
+    pronSegments=[],pronBaseSegments=[],pronInterim="",
+    pronSilenceTimer=null,pronCapTimer=null,pronEmptyEnds=0;
+var PRON_SILENCE_MS=6000,PRON_MAX_MS=60000;
+var pronTrainId=SENTENCES[0].id;
+
+function pronSR(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
+function normalizeThai(t){
+  return String(t||"")
+    .replace(/คับ/g,"ครับ").replace(/ค่ะ/g,"คะ")
+    .replace(/แอพ/g,"แอป").replace(/อีเมล์/g,"อีเมล")
+    .replace(/แพคเกจ/g,"แพ็กเกจ").replace(/อินเตอร์เน็ต/g,"อินเทอร์เน็ต")
+    .replace(/[\s​.,!?;:"'“”‘’()\[\]{}ๆฯ]/g,"");
+}
+function levDist(a,b){
+  var A=Array.from(a),B=Array.from(b),i,j;
+  var dp=[];for(i=0;i<=B.length;i++)dp[i]=i;
+  for(i=1;i<=A.length;i++){var prev=dp[0];dp[0]=i;
+    for(j=1;j<=B.length;j++){var tmp=dp[j];
+      dp[j]=Math.min(dp[j]+1,dp[j-1]+1,prev+(A[i-1]===B[j-1]?0:1));prev=tmp;}}
+  return dp[B.length];
+}
+function evaluatePron(sentence,transcript){
+  var target=thaiOf(sentence),nt=normalizeThai(target),nr=normalizeThai(transcript);
+  var charSim=nt.length?Math.max(0,1-levDist(nt,nr)/Math.max(nt.length,nr.length)):0;
+  var kwHit=sentence.keywords.map(function(k){
+    return{thai:k.thai,zh:k.zh,hit:nr.indexOf(normalizeThai(k.thai))>=0}});
+  var kwCov=kwHit.length?kwHit.filter(function(k){return k.hit}).length/kwHit.length:1;
+  var score=Math.round((charSim*0.8+kwCov*0.2)*100);
+  var politeTarget=/ครับ|ค่ะ|คะ/.test(target);
+  var politeHeard=/ครับ|คับ|ค่ะ|คะ/.test(transcript);
+  var grade,advice;
+  if(score>=90){grade="非常接近，泰國人聽得懂";
+    advice="發音已經很穩，可以用 1.0x 示範再跟讀一次，把速度練到自然。";}
+  else if(score>=75){grade="大致正確";
+    advice="主要意思傳達到了。對照下方漏掉的關鍵字，慢速跟讀兩次再試。";}
+  else if(score>=55){grade="部分正確";
+    advice="先按 0.75x 示範逐段跟讀，特別練紅色漏掉的關鍵字，再整句錄一次。";}
+  else{grade="差距較大，先慢速跟讀";
+    advice="先聽 0.75x 示範、看著拼音一句一句跟讀，順了再錄整句；也確認麥克風離嘴巴夠近、環境不要太吵。";}
+  if(politeTarget&&!politeHeard)advice+=" 另外句尾敬語（"+(state.gender==="male"?"ครับ":"ค่ะ／คะ")+"）沒有被聽到，記得補上，禮貌度差很多。";
+  return{score:score,charSim:Math.round(charSim*100),kwHit:kwHit,grade:grade,advice:advice,
+    politeTarget:politeTarget,politeHeard:politeHeard,transcript:transcript};
+}
+function pronBestText(){
+  var pr=pronSentence&&state.pron[pronSentence.id];
+  return pr?("這句最佳 "+pr.best+" 分・已練 "+pr.attempts+" 次"):"這句還沒練過跟讀";
+}
+function openPron(sentence){
+  pronSentence=sentence;stopEar();TTS.stop();stopPronAll();
+  document.getElementById("pronTag").textContent=scenTitle(sentence.scenarioId)+"・跟讀比對";
+  document.getElementById("pronZh").textContent=sentence.chinese;
+  document.getElementById("pronThai").textContent=thaiOf(sentence);
+  document.getElementById("pronPhon").textContent=phonOf(sentence);
+  document.getElementById("pronBest").textContent=pronBestText();
+  document.getElementById("pronHeardBox").classList.remove("show");
+  document.getElementById("pronResult").className="pron-result";
+  document.getElementById("pronResult").innerHTML="";
+  var audio=document.getElementById("pronAudio");
+  audio.classList.add("hidden");audio.removeAttribute("src");
+  if(pronAudioUrl){URL.revokeObjectURL(pronAudioUrl);pronAudioUrl=null}
+  setPronMode(pronSR()?"score":"record");
+  hideMicHelp("pronMicHelp");
+  var mic=document.getElementById("pronMic");
+  if(!pronSR()){
+    mic.disabled=true;
+    document.getElementById("pronMicLbl").textContent="此瀏覽器不支援辨識評分";
+    document.getElementById("pronStatus").textContent=IS_IOS
+      ?"這個開啟方式沒有語音辨識（常見於 LINE／FB 內建瀏覽器或主畫面捷徑），已幫你切到「錄音回放」；錄音同樣需要麥克風權限，照下方步驟改用 Safari 分頁開啟並允許麥克風。"
+      :"這個瀏覽器沒有泰語語音辨識（建議用 Chrome／Edge 或新版 Safari），已幫你切到「錄音回放」，一樣可以錄下來和示範音對照。";
+    if(IS_IOS)showMicHelp("pronMicHelp","not-allowed");
+  }else{
+    mic.disabled=false;
+    document.getElementById("pronMicLbl").textContent="🎤 錄音並比對";
+    document.getElementById("pronStatus").textContent=IS_IOS
+      ?"按麥克風、允許權限後，一次說完整句（包含句尾 "+(state.gender==="male"?"ครับ":"ค่ะ／คะ")+"），說完停頓一下會自動比對；iPhone 不支援中途停頓續聽，停太久會先結束，再按一次即可。"
+      :"按麥克風後慢慢說完整句（包含句尾 "+(state.gender==="male"?"ครับ":"ค่ะ／คะ")+"），中途停頓不會中斷；說完按「說完，按這裡比對」，或停頓 6 秒自動比對。第一次使用瀏覽器會要求麥克風權限。";
+  }
+  document.getElementById("pronRecStatus").textContent=
+    "錄下你跟讀的聲音，播回來和上方示範音交替聽，自己對照聲調與節奏。";
+  document.getElementById("pronOverlay").classList.add("open");
+  document.getElementById("pronClose").focus();
+}
+function closePron(){
+  var ov=document.getElementById("pronOverlay");
+  if(!ov||!ov.classList.contains("open"))return;
+  stopPronAll();TTS.stop();ov.classList.remove("open");
+}
+function setPronMode(mode){
+  pronMode=mode;stopPronAll();
+  document.querySelectorAll("[data-pron-mode]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.pronMode===mode)});
+  document.getElementById("pronScorePane").classList.toggle("hidden",mode!=="score");
+  document.getElementById("pronRecordPane").classList.toggle("hidden",mode!=="record");
+}
+document.querySelectorAll("[data-pron-mode]").forEach(function(b){
+  b.addEventListener("click",function(){setPronMode(b.dataset.pronMode)})});
+document.getElementById("pronClose").addEventListener("click",closePron);
+document.getElementById("pronPlay").addEventListener("click",function(){
+  if(pronSentence){stopPronAll();speakSentence(pronSentence,1)}});
+document.getElementById("pronPlaySlow").addEventListener("click",function(){
+  if(pronSentence){stopPronAll();speakSentence(pronSentence,0.75)}});
+
+function setMicUI(listening){
+  pronListening=listening;
+  var mic=document.getElementById("pronMic");
+  mic.classList.toggle("listening",listening);
+  if(!mic.disabled)document.getElementById("pronMicLbl").textContent=
+    listening?"■ 說完，按這裡比對":"🎤 錄音並比對";
+}
+function pronErrorText(code){
+  if(isMicPermissionCode(code))
+    return micErrorTitle(code)+"。這是權限被擋，不是發音問題：照下方說明檢查開啟方式與權限，處理後重新整理再按一次。"
+      +(IS_IOS?"":"（「錄音回放」同樣需要麥克風權限，沒開啟前也會被擋。）");
+  if(code==="no-speech")return "沒有聽到聲音。靠近麥克風、說大聲一點，再試一次。";
+  if(code==="audio-capture")
+    return micErrorTitle(code)+"。可能是麥克風權限被擋、目前的開啟方式不給麥克風，或麥克風被其他 App 佔用：照下方步驟檢查權限與開啟方式，確認裝置麥克風可用後再試。";
+  if(code==="network")return "語音辨識需要網路連線（瀏覽器的辨識服務連不上），請確認網路後再試，或改用錄音回放自己對照。";
+  if(code==="language-not-supported")return "這個瀏覽器的辨識不支援泰語（th-TH），請改用 Chrome／Edge，或用錄音回放自己對照。";
+  return "辨識中斷（"+code+"），請再試一次。";
+}
+function showPronResult(ev,confidence){
+  var box=document.getElementById("pronResult");
+  box.className="pron-result show"+(ev.score<55?" low":"");
+  var kw=ev.kwHit.map(function(k){
+    return '<span class="'+(k.hit?"ok":"miss")+'">'+(k.hit?"✓ ":"✗ ")
+      +'<span class="thai">'+esc(k.thai)+'</span> '+esc(k.zh)+'</span>'}).join("");
+  box.innerHTML='<div class="score-head"><span class="score-num">'+ev.score+'</span>'
+    +'<span class="score-grade">分・'+esc(ev.grade)+'</span></div>'
+    +'<div class="score-bar"><i style="width:'+ev.score+'%"></i></div>'
+    +'<div>逐字相似度 '+ev.charSim+'%'
+    +(confidence>0?"・辨識信心 "+Math.round(confidence*100)+"%":"")
+    +(ev.politeTarget?("・敬語尾 "+(ev.politeHeard?"✓ 有聽到":"✗ 沒聽到")):"")+'</div>'
+    +'<div style="font-weight:900;margin-top:8px">關鍵字檢查</div>'
+    +'<div class="kw-check">'+kw+'</div>'
+    +'<div><b>建議：</b>'+esc(ev.advice)+'</div>'
+    +'<div class="pron-row" style="justify-content:flex-start;margin-bottom:0">'
+    +'<button class="btn primary small" id="pronRetry">🎤 再錄一次</button>'
+    +'<button class="play slow" id="pronAgainSlow">▶ 慢速示範</button></div>';
+  document.getElementById("pronRetry").addEventListener("click",startPronRecognition);
+  document.getElementById("pronAgainSlow").addEventListener("click",function(){
+    if(pronSentence)speakSentence(pronSentence,0.75)});
+}
+function pronHeardText(){
+  return pronSegments.map(function(seg){return seg[0].transcript}).join("")+pronInterim;
+}
+function clearPronTimers(){
+  if(pronSilenceTimer){clearTimeout(pronSilenceTimer);pronSilenceTimer=null}
+  if(pronCapTimer){clearTimeout(pronCapTimer);pronCapTimer=null}
+}
+function updatePronHeard(){
+  var text=pronHeardText();
+  if(text){document.getElementById("pronHeardBox").classList.add("show");
+    document.getElementById("pronHeard").textContent=text;}
+}
+function schedulePronSilence(){
+  if(pronSilenceTimer)clearTimeout(pronSilenceTimer);
+  pronSilenceTimer=setTimeout(function(){
+    if(pronWant&&pronHeardText())finishPronRecognition();
+  },PRON_SILENCE_MS);
+}
+/* 使用者說完（按按鈕或停頓夠久）：停掉辨識，等最後片段送達後才評分 */
+function finishPronRecognition(){
+  if(pronDone||pronFinishing)return;
+  pronWant=false;pronFinishing=true;clearPronTimers();
+  document.getElementById("pronStatus").textContent="比對中…";
+  if(pronRecog){try{pronRecog.stop()}catch(e){}}
+  setTimeout(finalizePron,900); /* onend 沒回來時的保險 */
+}
+function finalizePron(){
+  if(pronDone)return;
+  pronDone=true;pronFinishing=false;pronWant=false;clearPronTimers();
+  if(pronRecog){try{pronRecog.stop()}catch(e){} pronRecog=null}
+  setMicUI(false);
+  var status=document.getElementById("pronStatus");
+  var segs=pronSegments.slice();
+  if(pronInterim)segs.push([{transcript:pronInterim,confidence:0}]);
+  if(!segs.length||!pronHeardText().trim()){
+    status.textContent="沒有辨識到聲音。靠近麥克風、說大聲一點，再錄一次；中途停頓沒關係，說完再按按鈕結束。";
+    return;
+  }
+  pronGotResult=true;
+  /* 每段取最佳候選組合與目標句比對（片段多時只取前 2 候選避免組合爆炸） */
+  var per=segs.length>2?2:5;
+  var lists=segs.map(function(seg){return seg.slice(0,per)});
+  var best=null,bestConf=0,combos=[[]];
+  lists.forEach(function(list){
+    var next=[];
+    combos.forEach(function(c){list.forEach(function(alt){next.push(c.concat([alt]))})});
+    combos=next;
+  });
+  combos.forEach(function(combo){
+    var text=combo.map(function(a){return a.transcript}).join("");
+    var ev=evaluatePron(pronSentence,text);
+    if(!best||ev.score>best.score){
+      best=ev;
+      var cs=combo.map(function(a){return a.confidence||0}).filter(function(c){return c>0});
+      bestConf=cs.length?cs.reduce(function(x,y){return x+y},0)/cs.length:0;
+    }
+  });
+  document.getElementById("pronHeardBox").classList.add("show");
+  document.getElementById("pronHeard").textContent=best.transcript;
+  var pr=state.pron[pronSentence.id]||{best:0,attempts:0,last:0};
+  pr.attempts++;pr.last=best.score;pr.best=Math.max(pr.best,best.score);
+  state.pron[pronSentence.id]=pr;
+  ProgressState.save();
+  document.getElementById("pronBest").textContent=pronBestText();
+  status.textContent="比對完成。可以再錄一次，或聽慢速示範修正後重錄。";
+  showPronResult(best,bestConf);
+  renderHome();renderScenarios();renderSos();renderPronTool();
+}
+function launchPronRecog(){
+  var SR=pronSR(),status=document.getElementById("pronStatus");
+  var rec=new SR();pronRecog=rec;
+  rec.lang="th-TH";rec.interimResults=true;rec.continuous=!IS_IOS;rec.maxAlternatives=IS_IOS?1:5;
+  rec.onstart=function(){setMicUI(true);
+    status.textContent=IS_IOS
+      ?"聆聽中…一次說完整句，說完停頓一下會自動比對（也可以按「說完，按這裡比對」）。"
+      :(pronHeardText()
+        ?"繼續聆聽中…把剩下的說完，說完按「說完，按這裡比對」。"
+        :"聆聽中…慢慢說完整句，中途停頓不會中斷；說完按「說完，按這裡比對」，或停頓 6 秒自動比對。");};
+  rec.onresult=function(e){
+    /* e.results 是本次聆聽的全部結果，每次重建片段，避免重複或漏字；
+       重啟續聽時把先前累積的片段接在前面。 */
+    var segs=[],interim="";
+    for(var i=0;i<e.results.length;i++){
+      var r=e.results[i];
+      if(r.isFinal){
+        var alts=[];
+        for(var j=0;j<r.length;j++)alts.push({transcript:r[j].transcript,confidence:r[j].confidence||0});
+        segs.push(alts);
+      }else interim+=r[0].transcript;
+    }
+    pronSegments=pronBaseSegments.concat(segs);
+    pronInterim=interim;pronEmptyEnds=0;
+    updatePronHeard();schedulePronSilence();
+  };
+  rec.onspeechstart=function(){
+    if(pronSilenceTimer){clearTimeout(pronSilenceTimer);pronSilenceTimer=null}};
+  rec.onerror=function(e){
+    if(e.error==="no-speech"||e.error==="aborted")return; /* 交給 onend 重啟續聽 */
+    if(e.error==="network"&&pronHeardText()){finishPronRecognition();return}
+    pronFatal=true;pronWant=false;pronDone=true;clearPronTimers();setMicUI(false);
+    if(IS_IOS){ /* iOS 辨識啟動不了時切錄音回放；權限被拒時回放同樣需要權限，
+                   所以指引框放在兩個分頁之外，切換後仍看得到 */
+      var msg=pronErrorText(e.error);
+      setPronMode("record");
+      document.getElementById("pronRecStatus").textContent=isMicPermissionCode(e.error)
+        ?msg+" 已自動切到「錄音回放」，但錄音回放同樣需要麥克風權限：先照下方說明處理開啟方式與權限，之後按「開始錄音」就能錄下來和示範音對照。"
+        :msg+" 已自動切到「錄音回放」：按「開始錄音」一樣能錄下來和示範音對照。";
+      if(isMicPermissionCode(e.error)||e.error==="audio-capture")
+        showMicHelp("pronMicHelp",e.error);
+      return;
+    }
+    status.textContent=pronErrorText(e.error);
+    if(isMicPermissionCode(e.error)||e.error==="audio-capture")
+      showMicHelp("pronMicHelp",e.error);
+  };
+  rec.onend=function(){
+    if(pronRecog!==rec)return;
+    pronRecog=null;
+    if(pronFinishing){finalizePron();return}
+    if(IS_IOS&&pronWant&&!pronFatal){
+      /* iOS 單次聆聽結束：有聽到就直接比對，沒聽到請使用者再按一次，
+         不用計時器自動重啟（iOS 會擋下非手勢觸發的 start）。 */
+      if(pronInterim)pronSegments=pronSegments.concat([[{transcript:pronInterim,confidence:0}]]);
+      pronInterim="";
+      if(pronHeardText().trim()){finalizePron();return}
+      pronWant=false;pronDone=true;clearPronTimers();setMicUI(false);
+      status.textContent="沒有聽到聲音。靠近麥克風、說大聲一點，再按一次麥克風，一次說完整句。";
+      return;
+    }
+    if(pronWant&&!pronFatal){
+      /* 瀏覽器在停頓時自行結束：保留已聽到的（含未定稿片段），自動重啟繼續聽 */
+      if(pronInterim)pronSegments=pronSegments.concat([[{transcript:pronInterim,confidence:0}]]);
+      pronBaseSegments=pronSegments;pronInterim="";
+      if(++pronEmptyEnds>10){
+        pronWant=false;pronDone=true;clearPronTimers();setMicUI(false);
+        status.textContent=pronHeardText()
+          ?"辨識一直中斷，先用已聽到的部分比對。"
+          :"辨識一直中斷，請檢查麥克風與網路後再試，或改用錄音回放。";
+        if(pronHeardText()){pronDone=false;finalizePron()}
+        return;
+      }
+      setTimeout(function(){if(pronWant&&!pronRecog)launchPronRecog()},250);
+    }else setMicUI(false);
+  };
+  try{rec.start()}catch(err){
+    pronWant=false;pronDone=true;clearPronTimers();setMicUI(false);
+    if(IS_IOS){
+      setPronMode("record");
+      document.getElementById("pronRecStatus").textContent=
+        "麥克風辨識無法啟動，多半是瀏覽器沒有錄音權限。已自動切到「錄音回放」，但回放同樣需要麥克風權限：先照下方說明處理開啟方式與權限，之後按「開始錄音」就能錄下來和示範音對照。";
+      showMicHelp("pronMicHelp","not-allowed");
+    }else status.textContent="無法啟動麥克風辨識，請稍後再試。";
+  }
+}
+function startPronRecognition(){
+  if(!pronSentence)return;
+  if(pronFinishing)return;
+  if(pronWant){finishPronRecognition();return}
+  var SR=pronSR(),status=document.getElementById("pronStatus");
+  if(!SR){status.textContent=IS_IOS?"這個開啟方式不支援語音辨識（常見於 LINE／FB 內建瀏覽器或主畫面捷徑），請照下方步驟改用 Safari 分頁開啟，或切到「錄音回放」自己對照。"
+    :"這個瀏覽器不支援泰語語音辨識，請切到「錄音回放」自己對照，或換 Chrome／Edge。";
+    if(IS_IOS)showMicHelp("pronMicHelp","not-allowed");return}
+  hideMicHelp("pronMicHelp");
+  TTS.stop();stopPronRecording();
+  pronWant=true;pronFinishing=false;pronDone=false;pronFatal=false;
+  pronGotResult=false;pronSegments=[];pronBaseSegments=[];pronInterim="";pronEmptyEnds=0;
+  document.getElementById("pronHeardBox").classList.remove("show");
+  document.getElementById("pronHeard").textContent="";
+  var box=document.getElementById("pronResult");
+  box.className="pron-result";box.innerHTML="";
+  clearPronTimers();
+  pronCapTimer=setTimeout(function(){
+    if(!pronWant)return;
+    if(pronHeardText())finishPronRecognition();
+    else{pronWant=false;pronDone=true;clearPronTimers();setMicUI(false);
+      if(pronRecog){try{pronRecog.stop()}catch(e){} pronRecog=null}
+      status.textContent="等了 60 秒還沒聽到聲音，已停止。準備好再按一次麥克風。";}
+  },PRON_MAX_MS);
+  launchPronRecog();
+}
+document.getElementById("pronMic").addEventListener("click",startPronRecognition);
+
+/* 錄音回放（MediaRecorder，本地播放） */
+function setRecUI(recording,elapsed){
+  var btn=document.getElementById("pronRecBtn");
+  btn.classList.toggle("listening",recording);
+  document.getElementById("pronRecLbl").textContent=recording
+    ?("■ 停止錄音"+(elapsed!=null?"（"+elapsed+" 秒）":"")):"● 開始錄音";
+}
+function stopPronRecording(){
+  if(pronTimer){clearInterval(pronTimer);pronTimer=null}
+  if(pronRecorder&&pronRecorder.state!=="inactive")pronRecorder.stop();
+  else if(pronStream){pronStream.getTracks().forEach(function(t){t.stop()});pronStream=null}
+  setRecUI(false);
+}
+function startPronRecording(){
+  var status=document.getElementById("pronRecStatus");
+  if(pronRecorder&&pronRecorder.state==="recording"){stopPronRecording();return}
+  if(!window.isSecureContext){
+    status.textContent=IS_IOS?"目前不是安全連線，iPhone 不會開放麥克風。請用 https 連結並以 Safari 開啟本頁。"
+      :"目前不是安全連線，瀏覽器不會開放麥克風。請用 https 連結開啟本頁。";return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+    status.textContent=IS_IOS?"這個開啟方式不支援錄音（常見於 LINE／FB 內建瀏覽器或主畫面捷徑），請照下方步驟改用 Safari 分頁開啟並允許麥克風。"
+      :"這個瀏覽器不支援錄音回放，請改用辨識評分，或換 Chrome／Edge／新版 Safari。";
+    if(IS_IOS)showMicHelp("pronMicHelp","not-allowed");return}
+  hideMicHelp("pronMicHelp");
+  TTS.stop();
+  pronWant=false;
+  if(pronRecog){try{pronRecog.stop()}catch(e){} pronRecog=null}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    pronStream=stream;pronChunks=[];
+    /* iOS Safari 只支援 audio/mp4，Android Chrome 多為 webm：挑裝置支援的格式 */
+    var mime=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"]
+      .filter(function(m){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)})[0];
+    try{pronRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}
+    catch(e){pronRecorder=new MediaRecorder(stream)}
+    pronRecorder.ondataavailable=function(e){if(e.data.size)pronChunks.push(e.data)};
+    pronRecorder.onstop=function(){
+      if(pronStream){pronStream.getTracks().forEach(function(t){t.stop()});pronStream=null}
+      if(pronTimer){clearInterval(pronTimer);pronTimer=null}
+      setRecUI(false);
+      var blob=new Blob(pronChunks,{type:pronRecorder.mimeType||"audio/webm"});
+      if(pronAudioUrl)URL.revokeObjectURL(pronAudioUrl);
+      pronAudioUrl=URL.createObjectURL(blob);
+      var audio=document.getElementById("pronAudio");
+      audio.src=pronAudioUrl;audio.classList.remove("hidden");
+      status.textContent="錄好了。按播放聽自己的，再按上方示範音交替對照聲調與節奏；不滿意就再錄一次。";
+    };
+    pronRecorder.start();pronStartedAt=Date.now();setRecUI(true,0);
+    status.textContent="錄音中…把整句泰語說出來，說完按停止（最長 30 秒）。";
+    pronTimer=setInterval(function(){
+      var sec=Math.floor((Date.now()-pronStartedAt)/1000);
+      setRecUI(true,sec);
+      if(sec>=30)stopPronRecording();
+    },250);
+  }).catch(function(err){
+    var name=err&&err.name;
+    if(isMicPermissionCode(name)){
+      status.textContent=micErrorTitle(name)+"。這是權限被擋，不是錄音功能壞掉：照下方說明檢查開啟方式與權限，處理後重新整理再按「開始錄音」。";
+      showMicHelp("pronMicHelp",name);
+    }else if(name==="NotFoundError"||name==="OverconstrainedError"){
+      status.textContent=micErrorTitle(name)+"。照下方步驟檢查權限與開啟方式，並確認裝置麥克風可用、沒有其他 App 正在使用麥克風後再試。";
+      showMicHelp("pronMicHelp","audio-capture");
+    }else status.textContent="無法取得麥克風，請確認裝置麥克風可用、且沒有其他 App 正在使用麥克風後再試。";
+  });
+}
+document.getElementById("pronRecBtn").addEventListener("click",startPronRecording);
+function stopPronAll(){
+  pronWant=false;pronFinishing=false;pronDone=true;clearPronTimers();
+  if(pronRecog){try{pronRecog.stop()}catch(e){} pronRecog=null}
+  setMicUI(false);
+  stopPronRecording();
+}
+
+/* 特訓頁跟讀入口 */
+function renderPronTool(){
+  var sel=document.getElementById("pronSelect");
+  if(!sel)return;
+  sel.innerHTML=SCENARIOS.map(function(sc){
+    return '<optgroup label="'+esc(sc.title)+'">'
+      +SENTENCES.filter(function(x){return x.scenarioId===sc.id}).map(function(x){
+        return '<option value="'+x.id+'">'+esc(x.chinese)+'</option>'}).join("")
+      +'</optgroup>'}).join("");
+  sel.value=pronTrainId;
+  var s=byId(pronTrainId),pr=state.pron[s.id];
+  document.getElementById("pronPreview").innerHTML=
+    '<span class="tag">'+esc(scenTitle(s.scenarioId))+'</span>'
+    +'<p class="th thai" style="font-size:1.35rem;font-weight:800;margin:2px 0">'+esc(thaiOf(s))+'</p>'
+    +'<p style="color:var(--teal-d);font-weight:800;margin:0">'+esc(phonOf(s))+'</p>'
+    +(pr?'<p class="pron-badge">🎤 跟讀最佳 '+pr.best+' 分・已練 '+pr.attempts+' 次</p>':"");
+}
+document.getElementById("pronSelect").addEventListener("change",function(e){
+  pronTrainId=e.target.value;renderPronTool()});
+document.getElementById("pronRandom").addEventListener("click",function(){
+  var next;do{next=SENTENCES[Math.floor(Math.random()*SENTENCES.length)]}
+  while(next.id===pronTrainId);
+  pronTrainId=next.id;renderPronTool();});
+document.getElementById("pronTrainSlow").addEventListener("click",function(){
+  speakSentence(byId(pronTrainId),0.75)});
+document.getElementById("pronOpen").addEventListener("click",function(){
+  openPron(byId(pronTrainId))});
+
+/* ================= 初始化 ================= */
+function renderAll(){
+  renderHome();renderScenarios();renderSos();renderReview();renderProgress();renderPronTool();
+  updateEarUI();
+  if(roleLog.length)renderRole();
+}
+TTS.init();
+syncControls();
+buildQueue();
+newNumQuestion();
+renderTones();newToneQuestion();
+startScript(0);
+newReadCard();
+renderType();renderKbd();
+renderAll();
+</script>
+</body>
+</html>
