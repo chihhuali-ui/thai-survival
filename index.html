@@ -2111,7 +2111,7 @@ document.getElementById("typeCopy").addEventListener("click",function(){
 /* ================= 跟讀錄音比對（STT 評分 + 錄音回放） =================
    評分：th-TH 語音辨識轉文字 → 與目標句逐字比對（Levenshtein）+ 關鍵字覆蓋。
    錄音回放：MediaRecorder 本地錄製、本地播放，不上傳。 */
-var pronSentence=null,pronMode="score",pronRecog=null,pronListening=false,pronGotResult=false;
+var pronStartWatchdog=null;var pronSentence=null,pronMode="score",pronRecog=null,pronListening=false,pronGotResult=false;
 var pronRecorder=null,pronChunks=[],pronStream=null,pronAudioUrl=null,pronTimer=null,pronStartedAt=0;
 /* 連續聆聽狀態：pronWant＝使用者還想繼續說；停頓不會結束，
    說完按按鈕（或停頓 6 秒）才比對。瀏覽器自行中斷時自動重啟續聽，
@@ -2331,7 +2331,7 @@ function launchPronRecog(){
   var SR=pronSR(),status=document.getElementById("pronStatus");
   var rec=new SR();pronRecog=rec;
   rec.lang="th-TH";rec.interimResults=true;rec.continuous=!IS_IOS;rec.maxAlternatives=IS_IOS?1:5;
-  rec.onstart=function(){setMicUI(true);
+  rec.onstart=function(){if(pronStartWatchdog){clearTimeout(pronStartWatchdog);pronStartWatchdog=null}setMicUI(true);
     status.textContent=IS_IOS
       ?"聆聽中…一次說完整句，說完停頓一下會自動比對（也可以按「說完，按這裡比對」）。"
       :(pronHeardText()
@@ -2403,7 +2403,14 @@ function launchPronRecog(){
       setTimeout(function(){if(pronWant&&!pronRecog)launchPronRecog()},250);
     }else setMicUI(false);
   };
+  if(pronStartWatchdog)clearTimeout(pronStartWatchdog);
+  pronStartWatchdog=setTimeout(function(){
+    if(pronRecog===rec&&pronWant){try{rec.abort()}catch(e){}
+      pronRecog=null;pronWant=false;pronDone=true;clearPronTimers();setMicUI(false);
+      status.textContent="麥克風沒有真正啟動（iPhone 偶爾會卡住）。再按一次麥克風就好，不用重新整理。";}
+  },3000);
   try{rec.start()}catch(err){
+    if(pronStartWatchdog){clearTimeout(pronStartWatchdog);pronStartWatchdog=null}
     pronWant=false;pronDone=true;clearPronTimers();setMicUI(false);
     if(IS_IOS){
       setPronMode("record");
