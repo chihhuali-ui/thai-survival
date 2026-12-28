@@ -8,7 +8,7 @@
 
 ## Android APK 下載
 
-- APK 下載連結（v1.1）：https://raw.githubusercontent.com/chihhuali-ui/thai-survival/main/thai-survival.apk
+- APK 下載連結（v1.2）：https://raw.githubusercontent.com/chihhuali-ui/thai-survival/main/thai-survival.apk
 - 倉庫內檔案：thai-survival.apk
 
 ## 安裝說明
@@ -18,4 +18,4 @@
 
 ## 更新紀錄
 
-- 請見 [CHANGELOG.md](CHANGELOG.md)
+- 請見[CHANGELOG.md](CHANGELOG.md)
